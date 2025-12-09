@@ -1,0 +1,11 @@
+<!--{include file="moudel/system/msclass.html" offset="text" width=220 height=185 onelink=3 margin=10 max=12 data=$detailmore}-->
+
+
+
+offset：别名
+width：图片宽度
+height：图片高度
+onelink: 一行个数
+margin:左右隔距
+max: 调用多少个
+data:数据源

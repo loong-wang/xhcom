@@ -1,0 +1,9 @@
+<?php
+$lang['bottom_home']='首页';
+$lang['bottom_tel']='电话';
+$lang['bottom_sms']='短讯';
+$lang['bottom_contact']='联系';
+$lang['more']='更多';
+$lang['detail_sys']="详细内容";
+$lang['hitphotos']="点击更多图集";
+?>

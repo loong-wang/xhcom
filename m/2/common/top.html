@@ -1,0 +1,42 @@
+<div id="top">
+<script>
+		window.onload = function () {
+
+			var oWin = document.getElementById("window");
+
+			var oLay = document.getElementById("overlay");
+
+			var oBtn = document.getElementById("popmenu");
+
+			var oClose = document.getElementById("close");
+
+			oBtn.onclick = function () {
+				oLay.style.display = "block";
+				oWin.style.display = "block"
+			};
+
+			oLay.onclick = function () {
+				oLay.style.display = "none";
+				oWin.style.display = "none"
+			}
+
+		};
+</script>
+	<div style="margin-bottom:55px;">
+		<div id="toolbar">
+			<div class="fixed-black"><a class="ui-btn-back" href="javascript:history.go(-1)"></a><a class="ui-btn-home ui-btn-center"
+				href="index.php"></a><a class="ui-btn-menu" id="popmenu"><!--{$minfo.title}--></a>
+			</div>
+		</div>
+		<div id="overlay"></div>
+		<div id="window">
+			<ul class="windowlist">
+<!--{section name=loop loop=$product_dir}-->
+<li><a href="<!--{$product_dir[loop].phoneurl}-->"><span><!--{$product_dir[loop].title}--></span></a></li>
+<!--{/section}-->
+				<div class="clear"></div>
+			</ul>
+		</div>
+	</div>
+</div>
+

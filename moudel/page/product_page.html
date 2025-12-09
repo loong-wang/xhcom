@@ -1,0 +1,60 @@
+<!--{setconf title="产品样式" pic="images/product_page.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+
+
+
+p.back{ text-align:left; background:url(../images/system/ycel.gif) no-repeat left; text-indent:70px; height:44px; line-height:44px; margin-top:10px;}
+p.back a{ color:#FFF;}
+div.tonext{ line-height:180%; font-size:12px; display:block; clear:both;}
+
+
+.pagepro{ width:100%; float:left; margin-top:1%;}
+.proleft{float:left;}
+.proleft .proimage{ max-width:100%; border:1px solid #ccc;}
+
+
+.proright{float:right;}
+.proright h1{ font-size:1.5em; padding:0; margin:0;padding-bottom:1em;}
+.proright .bewrite{ font-size:12px; line-height:180%; margin:0.5em 0 2em;}
+.proright .bewrite h2,h3.desc{ width:100%;margin:0; padding:0; line-height:normal;font-size:1.2em;border-bottom:1px solid #ccc; margin-bottom:0.5em;}
+.proright .bewrite h2 b,h3.desc b{ border:1px solid #ccc;border-bottom:0; padding:4px; padding-bottom:0;}
+
+h3.desc{ margin-top:2em; font-size:1.5em;}
+
+</style>
+
+<div class="pagepro">
+ <div class="proleft"><!--{include file=$disk|cat:"/moudel/system/pics.html" midpic_width="400" midpic_height="600" smallpic="200" small_pic_size="4"}-->
+<div class="clearfix"></div> 
+<!--{include file=$disk|cat:"/moudel/addons/baidu_share.html"}-->
+ </div>
+<div class="proright">
+<h1><!--{$view.title}--></h1>
+<!--{if $view.bewrite}--><div class="bewrite"><h2><b><!--{$lang.sys_pagebewrite}--></b></h2><!--{$view.bewrite}--></div><!--{/if}-->
+<!--{include file=$disk|cat:"/moudel/addons/extend_list.html" assign="extend"}-->
+<!--{if $extend}-->
+<div class="bewrite"><h2><b><!--{$lang.sys_pageextend}--></b></h2>
+<!--{$extend}-->
+</div>
+<!--{/if}-->
+</div>
+</div>	
+<div class="clearfix"></div>
+<h3 class="desc"><b><!--{$lang.sys_pagecontent}--></b></h3>
+<!--{$view.content}-->
+<div class="clearfix"></div>
+<div class="hei20"></div>
+
+<div class="clearfix"></div>
+<h3 class="desc"><b><!--{$lang.sys_morelink}--></b></h3>
+<!--{include file=$disk|cat:"/moudel/system/msclass.html" offset="text" width=240 height=180 onelink=3 margin=10 max=12 data=$detailmore}-->
+<div class="clearfix"></div>
+<div class="hei20"></div>
+<p class="back font12"><a href="<!--{$minfo.route}-->"><!--{$lang.sys_backlist}--></a></p>
+<div class="hei20"></div>
+<!--{if $minfo.addform and $view.isform}--><!--{include file=$minfo.addform}--><div class="hei20"></div><!--{/if}-->
+<div class="tonext"><!--{$lang.pre}--><!--{if $nexttitle}--><a href="<!--{$nextmyurl}-->" title="<!--{$nexttitle}-->"><!--{$nexttitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></div>
+<div class="tonext"><!--{$lang.next}--><!--{if $pretitle}--><a href="<!--{$premyurl}-->" title="<!--{$pretitle}-->"><!--{$pretitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></div>
+<script language="javascript">
+$(".proright").width($(".pagepro").width()-$(".proleft").width()-30);
+</script>

@@ -1,0 +1,9 @@
+<!--{foreach from=$data item=newview name=foo}-->
+<ul class="f6">
+  <li><a target="_blank" href="<!--{$newview.route}-->"><!--{if $newview.children}--> - <!--{/if}--><!--{$newview.name}--></a>
+  <!--{if $newview.children}-->
+   <!--{include file="moudel/system/sitemap_ul.html" data=$newview.children}-->
+  <!--{/if}-->
+  </li>
+</ul>
+<!--{/foreach}-->

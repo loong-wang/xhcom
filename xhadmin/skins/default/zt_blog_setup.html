@@ -1,0 +1,163 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<title>网站配置</title>
+<link href="skins/default/images/css.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+.STYLE3 {color: #990000}
+.STYLE4 {color: #006600}
+-->
+</style>
+<script language="javascript" src="../include/ajax/jquery.pack.js"></script>
+<script language="javascript" type="text/javascript"> 
+function showContent(contentid,ctrlid,opentext,closetext) {
+	var content=document.getElementById(contentid);
+	if (ctrlid!='') {var ctrl=document.getElementById(ctrlid);}
+	if (content.style.display=='') {
+		content.style.display='none';
+		if (ctrlid!='') {ctrl.innerHTML=opentext;}
+		
+	} else {
+		content.style.display='';
+		if (ctrlid!='') {ctrl.innerHTML=closetext;}
+		
+	}
+}
+</script>
+<script type="text/javascript">
+<!--
+var maxWidth=150;
+var maxHeight=150;
+var fileTypes=["jpg","gif"];
+var outImage="previewField";
+var defaultPic="http://bbs.myphp.cn/images/default/logo.gif";
+var globalPic;
+
+function preview(what){
+	var source=what.value;
+	var ext=source.substring(source.lastIndexOf(".")+1,source.length).toLowerCase();
+	for (var i=0; i<fileTypes.length; i++) if (fileTypes[i]==ext) break;
+	globalPic=new Image();
+	if (i<fileTypes.length) globalPic.src=source;
+	else {
+		globalPic.src=defaultPic;
+		what.outerHTML = what.outerHTML.replace(/value=\w/g,"");
+		alert("文件类型错误，允许的图片文件后缀是: "+fileTypes.join(", "));
+	}
+	setTimeout("applyChanges()",200);
+}
+
+function applyChanges(){
+	var field=document.getElementById(outImage);
+	var x=parseInt(globalPic.width);
+	var y=parseInt(globalPic.height);
+	if (x>maxWidth) {
+		y*=maxWidth/x;
+		x=maxWidth;
+	}
+	if (y>maxHeight) {
+		x*=maxHeight/y;
+		y=maxHeight;
+	}
+	field.style.display=(x<1 || y<1)?"none":"";
+	field.src=globalPic.src;
+	field.width=x;
+	field.height=y;
+}
+function submitcheck() {
+	var sname = getbyid('blogname');
+	if(sname) {
+		if (chklength(sname.value) == "") {
+			alert("您输入的Blog名字长度不符合要求，请检查确认。");
+			sname.focus();
+			return false;
+		}
+	}
+	var at = getbyid('url');
+	if(at) {
+		if (chklength(at.url) == "") {
+			alert("您输入博客地址长度不符合要求，请检查确认。");
+			at.focus();
+			return false;
+		}
+	}
+	return true;
+}
+//-->
+</script>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="setup"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="theform" id="theform" method="post" onsubmit="return submitcheck();" action="blog_setup.php?act=setupsave" enctype="multipart/form-data" class="block">
+          <TD><TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=3 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/layout_edit.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 博客配置</TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD width="145" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">Blog名称：</div></TD>
+              <TD width="653" colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input type="text" name="blogname" id="blogname" size="30" value="<!--{$edit.blogname}-->" />
+                <br />
+                <span class="tips">请为自己的Blog起一个简短好听的名字，字数不能超过20个汉字</span></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">Blog地址：</div></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input type="text" name="url" id="url" size="30" value="<!--{$edit.url}-->" />
+                示例 ：http://www.myphp.cn </TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">Blog图片：</div></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF>
+			  <img alt="Blog图片预览" id="previewField" src="../upload/system/<!--{$edit.photo}-->" width="100" height="100" class="avatar" style="float: left; margin-right: 20px;" >
+				<p><input type="file" name="photo" id="photo"></p>
+				<p><font size="2">提示：您选择的图片类型最好为jpg、png、gif格式，并且不宜过大。您选择太大的图片的话，系统会自动截取图片部分作为您的头像图片。</font></p>
+				<p>
+				  <label style="color: #B1770A;"></label>
+				</p>			  </TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">公告简介：</div></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="bewrite" id="bewrite" rows="5" style="width:90%;"><!--{$edit.bewrite}--></textarea>
+			  <p id="announcementtips" class="tips">简介将显示在您个人Blog的所有页面上，长度不能超过250个汉字</p>			  </TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">博客访问量：</div></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input type="text" name="hits" id="hits" size="30" value="<!--{$edit.hits}-->" /></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="提交" type=submit class=fmButton value="提交保存" />
+				&nbsp;
+				<input type=RESET value="重置" class=fmButton /></TD>
+            </TR>
+          </TABLE></TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+</table>
+<!--{/if}-->
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ Processed in  <!--{$ptime}--> second(s) </font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</BODY></HTML>

@@ -1,0 +1,84 @@
+
+<script src="<!--{$root}-->/js/formValidator-4.1.1.js" type="text/javascript"></script>
+<script src="<!--{$root}-->/js/formValidatorRegex.js" type="text/javascript"></script>
+<script type="text/javascript">
+$(document).ready(function(){
+	$.formValidator.initConfig({theme:"baidu",mode:"AutoTip",submitOnce:true,formID:"user_form_0",
+		submitAfterAjaxPrompt : 'Please wait...'
+	});
+		$("#mail").formValidator({onEmpty:"<!--{$lang.system_member_notice_email}-->",onFocus:"<!--{$lang.system_member_notice_email_info}-->",tipCss:{height:36,width:320}}).inputValidator({min:6,max:60,onError:"<!--{$lang.system_member_notice_email}-->"}).regexValidator({regExp:"email",dataType:"enum",onError:"<!--{$lang.system_member_notice_email_type}-->"});
+	
+	$.formValidator.reloadAutoTip();
+});
+</script>
+
+
+
+
+<form id="user_form_0" class="user_form" method="post" action="member.php?act=editsave">
+<div class="div">
+<p>
+<label id="label_mail" for="mail"><!--{$lang.system_member_reg_email}--></label>
+<input id="mail" class="user_input" type="text" name="email" tabindex="4" value="<!--{$edit.email}-->">
+</p>
+
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_truename}--></label>
+<input id="truename" class="user_input" type="text" name="truename" value="<!--{$edit.truename}-->">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_gender}--></label>
+<select name="gender"  class="user_input" id="gender">
+<option value="0" <!--{if $edit.gender==0}-->selected<!--{/if}-->><!--{$lang.system_member_reg_option_gender_op1}--></option>
+<option value="1" <!--{if $edit.gender==1}-->selected<!--{/if}-->><!--{$lang.system_member_reg_option_gender_op2}--></option>
+</select>
+
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_city}--></label>
+<input id="city" class="user_input" type="text" name="city" value="<!--{$edit.city}-->">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_tel}--></label>
+<input id="telephone" class="user_input" type="text" name="telephone" value="<!--{$edit.telephone}-->">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_mob}--></label>
+<input id="mobile" class="user_input" type="text" name="mobile" value="<!--{$edit.mobile}-->">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_address}--></label>
+<input id="address" class="user_input" type="text" name="address" value="<!--{$edit.address}-->">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_postid}--></label>
+<input id="postid" class="user_input" type="text" name="postid" value="<!--{$edit.postid}-->">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_homepage}--></label>
+<input id="homepage" class="user_input" type="text" name="homepage" value="<!--{$edit.homepage}-->">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_qq}--></label>
+<input id="qq" class="user_input" type="text" name="qq" value="<!--{$edit.qq}-->">
+</p>
+
+
+<p>
+<label id="label_username" for="username"></label>
+<input name="submit" type="submit" class="user_submit" id="user_submit"  tabindex="6" value="<!--{$lang.system_member_edit_editbut}-->">
+</p>
+</div>
+
+
+</form>
+<iframe id="pass_reg_iframe_0" style="display:none;" src="javascript:''" name="pass_reg_iframe_0"></iframe>

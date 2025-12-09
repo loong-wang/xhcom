@@ -1,0 +1,25 @@
+RewriteEngine On
+RewriteBase /en
+
+DirectoryIndex default.php
+
+
+RewriteRule ^search.php$ /search.php [L]
+RewriteRule ^sitemap.php$ /sitemap.php?language=en [L]
+
+
+RewriteCond %{QUERY_STRING} ^act=([^?]*) [NC]
+RewriteRule ^member.php$ /member.php?language=en&act=%1 [L]
+RewriteRule ^member.php$ /member.php?language=en [L]
+
+
+RewriteRule ^index.php$ /index.php?language=en [L]
+
+
+RewriteRule ^([^?]*)p-([^?]*) /main.php?act=page&route=$2&language=en [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+
+RewriteCond %{REQUEST_URI} !.*\.(ico|gif|jpg|jpeg|png|js|css)
+RewriteRule ^([^?]*) /main.php?route=$1&language=en [L,QSA]

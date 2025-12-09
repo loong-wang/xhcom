@@ -1,0 +1,31 @@
+$parm=array("aaa","bbb","ccc");    //参数形式，最多三个，要与报备ID一致；
+
+
+sendsms("13751713244",1946,5569,$parm,300);
+
+//第一个参数是手机号码
+//第二个参数是后台签名报备ID
+//第三个参数是后台模板报备ID
+//第四个参数是参数形式
+//第五个参数是多少秒内，同一台电脑不重复发送，可为空
+
+
+
+
+更新文件：
+adminc
+adminc/sms
+adminc/sms.php
+adminc/skins/defalut/main.html
+
+include/common.inc.php
+include/filter.php
+include/config.php   (末处加include_once(dirname(__FILE__).'/smsapi.php');)
+include/smsapi.php
+
+
+index.php   (头部加session_start();)
+main.php   (头部加session_start();)
+
+
+

@@ -1,0 +1,231 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<!--根据用户选择是否调用可视化代码库-->
+<!--{if $html==1 or $html==2}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<!--{/if}-->
+
+
+<script src="js/date-time/bootstrap-datepicker.min.js"></script>
+<script src="js/date-time/bootstrap-timepicker.min.js"></script>
+<link rel="stylesheet" href="skins/default/images/datepicker.css" />
+<link rel="stylesheet" href="skins/default/images/bootstrap-timepicker.css" />
+
+
+
+</HEAD>
+<BODY>
+<div class="col-xs-12 col-lg-10">
+<ul class="nav nav-tabs">
+<li <!--{if $act!="create"}-->class="active"<!--{/if}-->><a href="javascript:;;"><!--{$view.cn_fname}--></a></li>
+</ul>
+
+
+
+<!--{if $act=="list"}-->
+<FORM id="defaultForm" name="templetser" action="" method="get" target="_blank">
+<input name="act" type="hidden" id="act" value="excle">
+<input name="fid" type="hidden" id="fid" value="<!--{$view.fid}-->">
+<div class="panel panel-info">
+<div class="panel-heading">数据导出</div>
+<div class="panel-body">
+
+
+
+
+<div class="form-group clearfix">
+                <label for="dtp_input2" class="col-md-2 control-label pull-left">筛选时间段</label>
+                <div class="form_date input-group date col-md-2 pull-left">
+                    <input name="stime" class="date-picker form-control" size="16" type="text" value="" readonly  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择初始日期">
+                </div>
+				<label for="dtp_input2" class="pull-left control-label">&nbsp;&nbsp;-&nbsp;&nbsp;</label>
+                <div class="form_date input-group date col-md-2 pull-left">
+                    <input name="etime" class="date-picker form-control" size="16" type="text" value="" readonly  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择结束日期">
+                </div>
+				<div class="pull-left col-xs-12 col-sm-3 col-lg-2"><button class="btn btn-default"><i class="fa fa-search"></i> 导出EXCLE</button></div>
+</div>
+
+
+
+</div>
+</div>
+</FORM>
+
+
+
+<form action="form.php?act=groupconfirm&url=<!--{$url}-->" method="post">
+<div class="cleatfix">
+			<div class="panel panel-info">
+		<div class="panel-heading">表单内容</div>
+		<div class="panel-body">
+		
+<!--{section name=loop loop=$form_list}-->	
+<div class="row">
+
+ <div class="col-sm-1"><input name="moderate[]" type="checkbox" id="moderate" value="<!--{$form_list[loop].id}-->"></div>
+ <div class="col-sm-1"><!--{$form_list[loop].id}--></div>
+ <div class="col-sm-2"><!--{$form_list[loop].fotitle}--></div>
+ <div class="col-sm-5"><!--{$form_list[loop].content}--></div>
+ <div class="col-sm-2"><!--{$form_list[loop].addtime}--></div>
+ <div class="col-sm-1">
+<!--{if $form_list[loop].passed==1}-->已审核<!--{else}-->
+<!--{if $smarty.session.groupid==1 or $smarty.session.groupid==5}--><a href="form.php?act=passed&id=<!--{$form_list[loop].id}-->&url=<!--{$url}-->">审核</a><!--{/if}-->
+<!--{/if}-->
+<BR />
+<!--{if $smarty.session.groupid==1 or $smarty.session.groupid==5}--><a href="form.php?act=delconfirm&id=<!--{$form_list[loop].id}-->&url=<!--{$url}-->">删除</a><!--{/if}-->
+
+ </div>
+</div>
+<hr />
+<!--{/section}-->
+
+
+
+</div>
+</div></div>
+
+<input name="button" type="button" class="btn btn-primary col-lg-1" value="全选"  onclick='CheckAll(this.form,3)'>
+<input type="submit" class="btn btn-danger" value="提交" /> 
+<input name="operation" type="radio" value="del" checked="checked" /><font color="#FF5B5B"> 删除</font>
+<div class="pull-right"><!--{$page}--></div>
+
+</form>
+
+
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+
+
+
+<form id="defaultForm" name="edit" enctype="multipart/form-data" method="post" action="contact.php?act=editsave&url=<!--{$url}-->" onSubmit="return echeck()">
+
+<input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+<div class="panel panel-default">
+<div class="panel-heading">编辑首页横幅</div>
+			<div class="panel-body">
+			
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="cn_title" type="text" class="form-control" id="cn_title"  value="<!--{$edit.cn_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="tk_title" type="text" class="form-control" id="tk_title"  value="<!--{$edit.tk_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="en_title" type="text" class="form-control" id="en_title" value="<!--{$edit.en_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">链接：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="link" type="text" class="form-control" id="link"  value="<!--{$edit.link}-->" data-rule-required="true" data-msg-required="请输入链接"   />
+<span class="help-block">使用外部链接请填写</span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">排序：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="compositor" type="text" class="form-control" id="compositor" value="<!--{$edit.compositor}-->"  />
+<span class="help-block">最大6位整数，升序排列,支持负数</span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">是否显示</label>
+<div class="col-sm-9 col-xs-12">
+<select name="available"  class="form-control" id="available">
+<option value="1" <!--{if $edit.available==1}-->selected<!--{/if}-->>显示</option>
+<option value="0" <!--{if $edit.available==0}-->selected<!--{/if}-->>不显示</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">图片： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="cn_pic" type="file" class="form-control" id="cn_pic" size="50" onchange="PreviewImage(this,'imgView_cn','divNewPreview_cn')"/>
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.cn_pic!=''}-->../upload/system/<!--{$edit.cn_pic}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView_cn" />
+<div id="divNewPreview_cn"></div>
+</div>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">图片： <font color="#006666">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="tk_pic" type="file" class="form-control" id="tk_pic" size="50" onchange="PreviewImage(this,'imgView_tk','divNewPreview_tk')"/>
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.tk_pic!=''}-->../upload/system/<!--{$edit.tk_pic}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView_tk" />
+<div id="divNewPreview_tk"></div>
+</div>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">图片： <font color="#9A6801">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="en_pic" type="file" class="form-control" id="en_pic" size="50" onchange="PreviewImage(this,'imgView_en','divNewPreview_en')"/>
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.en_pic!=''}-->../upload/system/<!--{$edit.en_pic}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView_en" />
+<div id="divNewPreview_en"></div>
+</div>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+</div>
+</form>
+<!--{/if}-->
+<!--{if $act=="view"}-->
+<!--{/if}-->
+</div>
+<script type="text/javascript">
+$(document).ready(function() {   
+$('.date-picker').datepicker();
+});
+</script>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

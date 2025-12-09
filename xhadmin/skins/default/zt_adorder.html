@@ -1,0 +1,372 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,height=device-height" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1" />
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<!--根据用户选择是否调用可视化代码库-->
+<script src="js/date-time/bootstrap-datepicker.min.js"></script>
+<script src="js/date-time/bootstrap-timepicker.min.js"></script>
+<link rel="stylesheet" href="skins/default/images/datepicker.css" />
+<link rel="stylesheet" href="skins/default/images/bootstrap-timepicker.css" />
+</HEAD>
+<BODY>
+<div class="col-xs-12 col-lg-10">
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<FORM name="templetser" action="" method="get">
+<input name="act" type="hidden" id="act" value="<!--{$act}-->">
+<input name="ser" type="hidden" id="ser" value="1">
+<div class="panel panel-info">
+<div class="panel-heading"><!--{$title}--></div>
+<div class="panel-body">
+
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">筛选时间段</label>
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 col-sm-3 pull-left">
+                    <input name="stime" class="form-control" size="16" type="text" value="<!--{$stime}-->"  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择初始日期">
+                </div><label for="dtp_input2" class="pull-left control-label">-</label>
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 pull-left col-sm-3">
+                    <input name="etime" class="form-control" size="16" type="text" value="<!--{$etime}-->"  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择结束日期">
+                </div>
+</div>
+
+
+
+
+
+<div class="form-group clearfix">
+
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">搜索关键词</label>
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="status" id="status">
+<option value="">请选择</option>
+<!--{if $act=='pr'}-->
+<!--{assign var="feedback_st" value=$order_st}-->
+<!--{/if}-->
+<!--{foreach from=$feedback_st name=foo key=k item=v}-->
+<option <!--{if $status!='' and $status==$k}-->selected="selected"<!--{/if}--> value="<!--{$k}-->"><!--{$v}--></option> 
+<!--{/foreach}-->
+</select>	
+</div>
+
+</div>
+
+
+
+<div class="form-group clearfix">
+
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">筛选状态</label>
+<div class="col-sm-6 col-lg-4 col-xs-12">
+<input name="keyword" type="text" class="form-control" value="<!--{$keyword}-->" placeholder=" <!--{$keywordplace}-->" >
+</div>
+
+</div>
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label"></label>
+<div class=" col-xs-12 col-sm-3 col-lg-2"><button class="btn btn-default"><i class="fa fa-search"></i> 搜索</button></div>
+</div>
+
+
+
+
+
+
+
+</div>
+</div>
+</FORM>
+
+
+<!--{if $act=='dz'}-->
+<!--{assign var="order_st" value=$feedback_st}-->
+<table width="100%" border="1" cellspacing="10" cellpadding="10">
+<thead>
+<tr>
+<th style="text-align:center;">ID</th>
+<th style="text-align:center;">姓名</th>
+<th style="text-align:center;">电话</th>
+<th style="text-align:center;">QQ</th>
+<th style="text-align:center;">选择省市</th>
+<th style="text-align:center;">定制要求</th>
+<th style="text-align:center;">备注</th>
+<th style="text-align:center;">提交时间</th>
+<th style="text-align:center;">状态</th>
+</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$order_list}-->
+<tr align="center">
+<td><!--{$order_list[loop].id}--></td>
+<td><!--{$order_list[loop].name}--></td>
+<td><!--{$order_list[loop].telphone}--></td>
+<td><!--{$order_list[loop].qq}--></td>
+<td><!--{$order_list[loop].pandc}--></td>
+<td><!--{$order_list[loop].request}--></td>
+<td><!--{$order_list[loop].remark}--></td>
+<td><!--{$order_list[loop].addtime|date_format:'%Y-%m-%d %H:%M:%S'}--></td>
+<td>
+<!--{$order_list[loop].feedtext}--><Br /><a id="<!--{$order_list[loop].id}-->" rel="<!--{$order_list[loop].status}-->" href="javascript:;;" data-toggle="popover" data-placement="left">更改</a>
+</td>
+
+
+
+</tr>
+<!--{/section}-->	
+</tbody>
+</table>
+<!--{/if}-->
+
+
+
+<!--{if $act=='jb'}-->
+<!--{assign var="order_st" value=$feedback_st}-->
+<table width="100%" border="1" cellspacing="10" cellpadding="10">
+<thead>
+<tr>
+<th style="text-align:center;">ID</th>
+<th style="text-align:center;">客服微信名称</th>
+<th style="text-align:center;">客户电话(微信号)</th>
+<th style="text-align:center;">顾问电话</th>
+<th style="text-align:center;">事件描述</th>
+<th style="text-align:center;">提交时间</th>
+<th style="text-align:center;">状态</th>
+
+</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$order_list}-->
+<tr align="center">
+<td><!--{$order_list[loop].id}--></td>
+<td><!--{$order_list[loop].name}--></td>
+<td><!--{$order_list[loop].wechat}--></td>
+<td><!--{$order_list[loop].phone}--></td>
+<td><!--{$order_list[loop].remark}--></td>
+<td><!--{$order_list[loop].addtime|date_format:'%Y-%m-%d %H:%M:%S'}--></td>
+<td>
+<!--{$order_list[loop].feedtext}--><Br /><a id="<!--{$order_list[loop].id}-->" rel="<!--{$order_list[loop].status}-->" href="javascript:;;" data-toggle="popover" data-placement="left">更改</a>
+</td>
+</tr>
+<!--{/section}-->	
+</tbody>
+</table>
+<!--{/if}-->
+
+<!--{if $act=='ts'}-->
+<!--{assign var="order_st" value=$feedback_st}-->
+<table width="100%" border="1" cellspacing="10" cellpadding="10">
+<thead>
+<tr>
+<th style="text-align:center;">ID</th>
+<th style="text-align:center;">业务员购买</th>
+<th style="text-align:center;">投诉内容(建议)</th>
+<th style="text-align:center;">顾客诉求</th>
+<th style="text-align:center;">联系方式</th>
+<th style="text-align:center;">提交时间</th>
+<th style="text-align:center;">状态</th>
+</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$order_list}-->
+<tr align="center">
+<td><!--{$order_list[loop].id}--></td>
+<td><!--{$order_list[loop].name}--></td>
+<td><!--{$order_list[loop].remark}--></td>
+<td><!--{$order_list[loop].request}--></td>
+<td><!--{$order_list[loop].contact}--></td>
+<td><!--{$order_list[loop].addtime|date_format:'%Y-%m-%d %H:%M:%S'}--></td>
+
+<td>
+<!--{$order_list[loop].feedtext}--><Br /><a id="<!--{$order_list[loop].id}-->" rel="<!--{$order_list[loop].status}-->" href="javascript:;;" data-toggle="popover" data-placement="left">更改</a>
+</td>
+</tr>
+<!--{/section}-->	
+</tbody>
+</table>
+<!--{/if}-->
+
+
+
+<!--{if $act=='hs'}-->
+<!--{assign var="order_st" value=$feedback_st}-->
+<table width="100%" border="1" cellspacing="10" cellpadding="10">
+<thead>
+<tr>
+<th style="text-align:center;">ID</th>
+<th style="text-align:center;">待出售号码</th>
+<th style="text-align:center;">抵消</th>
+<th style="text-align:center;">号码价格</th>
+<th style="text-align:center;">顾客电话</th>
+<th style="text-align:center;">备注信息</th>
+<th style="text-align:center;">提交时间</th>
+<th style="text-align:center;">状态</th>
+</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$order_list}-->
+<tr align="center">
+<td><!--{$order_list[loop].id}--></td>
+<td><!--{$order_list[loop].mobile}--></td>
+<td><!--{$order_list[loop].dixiao}--></td>
+<td><!--{$order_list[loop].price}--></td>
+<td><!--{$order_list[loop].phone}--></td>
+<td><!--{$order_list[loop].remark}--></td>
+<td><!--{$order_list[loop].addtime|date_format:'%Y-%m-%d %H:%M:%S'}--></td>
+
+<td>
+<!--{$order_list[loop].feedtext}--><Br /><a id="<!--{$order_list[loop].id}-->" rel="<!--{$order_list[loop].status}-->" href="javascript:;;" data-toggle="popover" data-placement="left">更改</a>
+</td>
+</tr>
+<!--{/section}-->	
+</tbody>
+</table>
+<!--{/if}-->
+
+
+
+<!--{if $act=='pr'}-->
+<table width="100%" border="1" cellspacing="10" cellpadding="10">
+<thead>
+<tr>
+<th style="text-align:center;">ID</th>
+<th style="text-align:center;">姓名</th>
+<th style="text-align:center;">联系电话</th>
+<th style="text-align:center;">预定号码</th>
+<th style="text-align:center;">预定价格</th>
+<th style="text-align:center;">收货地址</th>
+<th style="text-align:center;">备注</th>
+<th style="text-align:center;">来源</th>
+<th style="text-align:center;">订金</th>
+<th style="text-align:center;">客户支付</th>
+<th style="text-align:center;">平台</th>
+<th style="text-align:center;">订单/交易号</th>
+<th style="text-align:center;">付款方式</th>
+<th style="text-align:center;">提交时间</th>
+<th style="text-align:center;" width="90">状态</th>
+<th style="text-align:center;" width="90">历史</th>
+</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$order_list}-->
+<tr align="center">
+<td><!--{$order_list[loop].id}--></td>
+<td><!--{$order_list[loop].name}--></td>
+<td><!--{$order_list[loop].phone}--></td>
+<td><!--{$order_list[loop].mobile|nl2br}--></td>
+<td><!--{if $order_list[loop].face==1}-->-<!--{else}--><!--{$order_list[loop].price}--><!--{/if}--></td>
+<td><!--{$order_list[loop].address}--></td>
+<td><!--{$order_list[loop].remark}--></td>
+<td><!--{$order_list[loop].form}--></td>
+<td><!--{if $order_list[loop].face==1}-->-<!--{else}--><!--{$order_list[loop].pre_amount}--><!--{/if}--></td>
+<td><!--{if $order_list[loop].face==1}-->-<!--{else}--><!--{$order_list[loop].total_amount}--><!--{/if}--></td>
+<td><!--{$order_list[loop].pt}--></td>
+<td><!--{$order_list[loop].tradeno}--><br /><!--{$order_list[loop].tradenopay}--></td>
+
+<td>
+<!--{if $order_list[loop].paymethod==1}-->来店自取
+<!--{elseif $order_list[loop].paymethod==2}-->货到付款
+<!--{elseif $order_list[loop].paymethod==3}-->扫码支付
+<!--{elseif $order_list[loop].paystatus==0}-->在线支付
+<!--{/if}-->
+</td>
+
+<td><!--{$order_list[loop].addtime|date_format:'%Y-%m-%d %H:%M'}--></td>
+<td>
+<!--{if $order_list[loop].face==1}-->面议号码<Br /><!--{/if}-->
+
+<!--{$order_list[loop].statustext}--><Br /><a id="<!--{$order_list[loop].id}-->" rel="<!--{$order_list[loop].status}-->" href="javascript:;;" data-toggle="popover" data-placement="left">更改</a>
+
+</td>
+<td>
+<button class="btn btn-primary" data-toggle="modal" data-target="#myModal" data-whatever="<!--{$order_list[loop].processed|nl2br}-->">点击查看</button>
+
+</td>
+</tr>
+<!--{/section}-->	
+</tbody>
+</table>
+
+
+
+<!-- 模态框（Modal） -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" 
+						aria-hidden="true">×
+				</button>
+				<h4 class="modal-title" id="myModalLabel">
+查看历史操作</h4>
+			</div>
+			<div class="modal-body"></div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" 
+						data-dismiss="modal">关闭
+				</button>
+				
+			</div>
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+
+
+<!--{/if}-->
+<script>
+
+
+$('#myModal').on('show.bs.modal', function (event) {
+  var button = $(event.relatedTarget);
+  var recipient = button.data('whatever');
+  var modal = $(this)
+  modal.find('.modal-body').html(recipient);
+})
+
+$(function () {
+            $('[data-toggle="popover"]').each(function () {
+                var element = $(this);
+                var id = element.attr('id');
+				var rel = element.attr('rel');
+                var txt = "修改状态";
+                element.popover({
+                    trigger: 'click',
+                    placement: 'left', //top, bottom, left or right
+                    title: txt,
+                    html: 'true',
+                    content: ContentMethod(rel,id)
+            });
+			});
+});
+function ContentMethod(rel,id) {
+            html= '<form method="post" action="adorder.php?act=<!--{$act}-->&id='+id+'"><div class="controls"><select name="status" class="input-xlarge valtype" data-valtype="option">'
+			<!--{foreach from=$order_st name=foo key=k item=v}-->
+			html=html+'<option value="<!--{$k}-->"';
+			if(<!--{$k}-->==rel) html=html+' selected="selected" ';
+			html=html+'><!--{$v}--></option>';
+			<!--{/foreach}-->
+			html=html+'</select><input type="submit" value="提交"></div></form>';
+			return html;
+}		
+		
+		
+	
+</script>
+
+<br />
+<div class="pull-right"><!--{$page}--></div>
+		
+		
+		
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

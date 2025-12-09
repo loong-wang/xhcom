@@ -1,0 +1,37 @@
+
+function mksql($sql,$lastsql=array(),$joinon=array(),$count=0){
+$result="select ";
+if(empty($count)){
+ foreach ($sql as $key => $value){
+ $v=explode(",",$value[0]);
+  foreach ($v as $key_2 => $value_2){
+   $result=$result."$value[1].".$value_2;
+     if($key_2!=sizeof($v)-1) $result=$result.",";
+  }
+ if($key!=sizeof($sql)-1) $result=$result.",";
+ }
+ }else{
+ $result.=" count(*) as total ";
+ }
+$result.=" from ".$sql[0][1]; 
+ foreach ($joinon as $key => $value){
+ $result=$result." left join ".$value;
+ }
+if($lastsql[0]) $result=$result." where ".$lastsql[0];
+if($lastsql[1] and !$count) $result=$result." order by ".$lastsql[1];
+if($lastsql[2] and !$count) $result=$result." limit ".$lastsql[2];
+return $result;
+}
+
+
+$sql=array();
+$sql_1=array("id,cn_title as title","php_product");
+$sql_2=array("cn_title as dtitle","php_product_dir");
+$sql_3=array("username as uname","php_members");
+$sql_4=array("title as gname","php_groups");
+array_push($sql,$sql_1,$sql_2,$sql_3,$sql_4);
+$joinon=array("php_product_dir on php_product.did = php_product_dir.id","php_members on php_product.uid =  php_members.uid","php_groups on php_groups.id =  php_members.groupid");
+$lastsql=array("php_product.id>100","id desc","0,100");
+
+
+echo mksql($sql,$lastsql,$joinon);

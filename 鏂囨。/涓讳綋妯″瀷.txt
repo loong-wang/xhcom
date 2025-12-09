@@ -1,0 +1,35 @@
+
+
+<div class="system_center">
+ <div class="system_2_left"><!--{include file="common/left.html"}--></div>
+ <div class="system_2_middle">
+  <!--{include file="common/here.html"}-->
+  <!--{if $act=='list'}--><!--{include file=$minfo.extend}--><!--{/if}-->
+  <!--{if $act=='page'}--><!--{include file=$minfo.pagepage}--><!--{/if}-->
+ </div>
+</div>
+
+
+
+
+
+<div class="system_center">
+ <div class="system_3_right">right</div>
+ <div class="system_3_left"><!--{include file="common/left.html"}--></div>
+ <div class="system_3_middle">
+  <!--{include file="common/here.html"}-->
+  <!--{if $act=='list'}--><!--{include file=$minfo.extend}--><!--{/if}-->
+  <!--{if $act=='page'}--><!--{include file=$minfo.pagepage}--><!--{/if}--></div>
+</div>
+
+
+
+
+<div class="system_center">
+ <div class="system_2_right"><!--{include file="common/left.html"}--></div>
+ <div class="system_2_middle">
+  <!--{include file="common/here.html"}-->
+  <!--{if $act=='list'}--><!--{include file=$minfo.extend}--><!--{/if}-->
+  <!--{if $act=='page'}--><!--{include file=$minfo.pagepage}--><!--{/if}-->
+ </div>
+</div>

@@ -1,0 +1,9 @@
+.system_2_left,
+.system_2_right,
+.system_3_right,
+.system_3_left{ display:none;}
+.system_2_middle,
+.system_3_middle{
+width:100%;
+margin:0;
+}

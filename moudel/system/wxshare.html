@@ -1,0 +1,106 @@
+<script src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
+<script>
+window.onload=function(){
+var ajaxurl =  '<!--{$root}-->/wxshare.php';
+var query = new Object();
+var urll = location.href.split('#')[0];
+query.urll = $.trim(urll);
+query.post_type = "json";
+$.ajax({
+url: ajaxurl,
+data:query,
+type: "POST",
+dataType: "json",
+success: function(ress){
+console.log(ress);
+wx.config({
+debug: false,
+appId: ress.appid,
+timestamp: ress.timestamp,
+nonceStr: ress.nonceStr,
+signature: ress.signature,
+jsApiList: ['onMenuShareTimeline','onMenuShareAppMessage','onMenuShareQQ','onMenuShareQZone','onMenuShareWeibo']
+});
+<!--{assign var=imgurl value=$view.pic|default:$top.pic|default:$defpic}-->
+wx.ready(function () {
+wx.onMenuShareTimeline({
+title: '<!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title|default:$lang.top_home}-->-<!--{$setup.name}-->',
+link: urll,
+imgUrl: '<!--{insert name="tool_cutimg" width=100 height=100 filename=$imgurl}-->',
+success: function () {
+},
+cancel: function () {
+    }
+});
+wx.onMenuShareAppMessage({
+title: '<!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title|default:$lang.top_home}-->-<!--{$setup.name}-->',
+desc: '<!--{$view.descrition|mbtruncate:200|default:$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->',
+link: urll,
+imgUrl: '<!--{insert name="tool_cutimg" width=100 height=100 filename=$imgurl}-->',
+type: '',
+dataUrl: '',
+success: function () {
+},
+cancel: function () {
+}
+});
+wx.onMenuShareQQ({
+title: '<!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title|default:$lang.top_home}-->-<!--{$setup.name}-->',
+desc: '<!--{$view.descrition|mbtruncate:200|default:$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->',
+link: urll,
+imgUrl: '<!--{insert name="tool_cutimg" width=100 height=100 filename=$imgurl}-->',
+success: function () {
+},
+cancel: function () {
+}
+});
+wx.onMenuShareQZone({
+title: '<!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title|default:$lang.top_home}-->-<!--{$setup.name}-->',
+desc: '<!--{$view.descrition|mbtruncate:200|default:$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->',
+link: urll,
+imgUrl: '<!--{insert name="tool_cutimg" width=100 height=100 filename=$imgurl}-->',
+success: function () {
+},
+cancel: function () {
+}
+});
+wx.onMenuShareWeibo({
+title: '<!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title|default:$lang.top_home}-->-<!--{$setup.name}-->',
+desc: '<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->',
+link: urll,
+imgUrl: '<!--{insert name="tool_cutimg" width=100 height=100 filename=$imgurl}-->',
+success: function () {
+},
+cancel: function () {
+}
+});
+});
+
+
+//wx.updateAppMessageShareData({
+//title: '<!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title|default:$lang.top_home}-->-<!--{$setup.name}-->',
+//desc: '<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->',
+//link: urll,
+//imgUrl: '<!--{insert name="tool_cutimg" width=100 height=100 filename=$imgurl}-->',
+//success: function () {
+//}
+//});
+//
+//wx.updateTimelineShareData({
+//title: '<!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title|default:$lang.top_home}-->-<!--{$setup.name}-->',
+//link: urll,
+//imgUrl: '<!--{insert name="tool_cutimg" width=100 height=100 filename=$imgurl}-->',
+// success: function () {
+//}
+//});
+
+
+
+
+}
+,error:function(){
+console.log("ERROR");
+}
+});
+}
+</script>

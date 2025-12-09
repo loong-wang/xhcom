@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title><!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$setup.key}-->" />
+<meta name="description" content="<!--{$setup.other}-->"/>
+<meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="stylesheet" href="<!--{$root}-->/m/3/css/amazeui.min.css" type="text/css" />
+<link rel="stylesheet" href="<!--{$root}-->/m/3/css/app.css" type="text/css" />
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+<body>
+<script src="http://cdnjs.gtimg.com/cdnjs/libs/wxmoment/0.0.2/wxmoment.min.js"></script>
+<!--{if $phone.isvar}--><script language="javascript">new WxMoment.OrientationTip();</script><!--{/if}-->
+<header data-am-widget="header" class="am-header am-header-default am-no-layout ft-header">
+<div class="logo">
+<a href="index.html"><img src="<!--{$root}-->/upload/system/<!--{$phone.logo}-->" alt="" title=""></a>
+</div>
+<!--{include file="m/3/common/guide.html"}-->
+</header>
+<div style="height: 60px;"></div>
+<div class="am-slider am-slider-default" data-am-flexslider id="demo-slider-0">
+<ul class="am-slides">
+<!--{section name=loop loop=$contact_list}-->
+<li><img src="<!--{$root}-->/upload/system/<!--{$contact_list[loop].pic}-->" /></li>
+<!--{/section}-->	
+</ul>
+</div>
+<div class="dh am-cf">
+<ul>
+<!--{section name=loop loop=$product_dir}-->
+<a href="<!--{$product_dir[loop].phoneurl}-->"><li <!--{if $smarty.section.loop.first}-->class="h200"<!--{/if}--> <!--{if $smarty.section.loop.last}-->class="w200"<!--{/if}-->><i class="iconfont">&#xe606;</i><span><!--{$product_dir[loop].title}--></span></li></a>
+<!--{/section}-->
+</ul>
+</div>
+<!--{section name=loop loop=$app_index}-->
+<div class="jianju"></div>
+<div data-am-widget="titlebar" class="am-titlebar am-titlebar-default" >
+<h2 class="am-titlebar-title ">  <!--{$app_index[loop].title}--> </h2>
+<nav class="am-titlebar-nav"> <a href="<!--{$app_index[loop].route}-->" class="">more &raquo;</a> </nav>
+</div>	
+<!--{if $app_index[loop].type=="info"}-->
+<div class="am-titlebar-default" style="line-height:180%;"><!--{$app_index[loop].informatoin}--></div>
+<!--{/if}-->
+<!--{if $app_index[loop].type=="pic"}-->
+<ul data-am-widget="gallery" class="am-gallery am-avg-sm-2 am-avg-md-3 am-avg-lg-4 am-gallery-imgbordered" data-am-gallery="{  }" >
+<!--{section name=loop2 loop=$app_index[loop].article}-->
+<li>
+<div class="am-gallery-item">
+<a href="<!--{$app_index[loop].article[loop2].myurl}-->" class="">
+<img src="<!--{insert name="tool_image" width=299 height=299 filename=$app_index[loop].article[loop2].pic}-->"/>
+<h3 class="am-gallery-title"><!--{$app_index[loop].article[loop2].title}--></h3>
+</a>
+</div>
+</li>
+<!--{/section}-->
+</ul>
+<!--{/if}-->
+<!--{if $app_index[loop].type=="news"}-->
+<div data-am-widget="list_news" class="am-list-news am-list-news-default" >
+<div class="am-list-news-bd" >
+<ul class="am-list" >
+<!--{section name=loop2 loop=$app_index[loop].article}-->
+<li class="am-g am-list-item-dated">
+<a href="<!--{$app_index[loop].article[loop2].myurl}-->" class="am-list-item-hd "><!--{$app_index[loop].article[loop2].title}--></a>
+<span class="am-list-date"><!--{$app_index[loop].article[loop2].time}--></span>
+</li>
+<!--{/section}-->
+</ul>
+</div>
+</div>
+<!--{/if}-->
+<!--{/section}-->
+<!--{include file="m/3/common/bottom.html"}-->
+</body>
+</html>

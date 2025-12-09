@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+
+<form action="<!--{$action}-->" method="post">
+<div class="container-fluid">
+				<div class="jumbotron clearfix alert alert-success">
+			<div class="row">
+				<div class="col-xs-12 col-sm-3 col-lg-2">
+					<i class="fa fa-5x fa-check-circle"></i>
+				</div>
+				<div class="col-xs-12 col-sm-8 col-md-9 col-lg-10">
+										<h2></h2>
+					<p><!--{$message}--></p>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input name="Submit3" type="button"  class="btn btn-danger" onClick="javascript:history.go(-1)" value="取消并返回">
+</div>
+									</div>
+					</div>
+		</div>
+</div>
+</form>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

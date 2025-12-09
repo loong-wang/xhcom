@@ -1,0 +1,75 @@
+<!--套用部分-->
+<form action="?act=addsave" method="post"  onSubmit="return Validator.Validate(this,2)">
+<!--{$lang.form_help}-->
+<Br /><Br />
+<table width="316" border="0" cellspacing="0" cellpadding="0" class="brandtable" align="center">
+
+<tr>
+            <th width="120">
+                <!--{$lang.form_name}--><span class="c5F3100"><!--{$lang.form_mustfull}-->:</span>            </th>
+            <td width="198">
+                <input name="apply_name" type="text" maxlength="20" id="apply_name" class="iambg"  dataType="Require" msg="<!--{$lang.form_name_notice}-->" />            </td>
+            
+        </tr>
+		
+		
+<tr>
+<th><!--{$lang.form_sex}-->:</th>
+<td><INPUT type=radio checked="checked" value=<!--{$lang.form_sex_male}--> name=apply_sex><!--{$lang.form_sex_male}--> 
+<input type=radio value=<!--{$lang.form_sex_female}--> name=apply_sex><!--{$lang.form_sex_female}--></td>
+</tr>
+
+<tr>
+            <th>
+                <!--{$lang.form_tel}--><span class="c5F3100"><!--{$lang.form_mustfull}-->:</span>            </th>
+            <td>
+                <input name="apply_tel" type="text" maxlength="15" id="apply_tel" class="iambg"  dataType="Require" msg="<!--{$lang.form_tel_notice}-->"/>            </td>
+        </tr>
+<tr>
+<th><!--{$lang.form_email}-->:</th>
+<td><input name="apply_email" type="text" maxlength="20" id="apply_email" class="iambg" /></td>
+</tr>
+		
+<tr>
+<th><!--{$lang.form_type}--><span class="c5F3100"><!--{$lang.form_mustfull}-->:</span></th>
+<td>
+<INPUT type=radio CHECKED value="<!--{$lang.form_type_option_1}-->" name=ftype><!--{$lang.form_type_option_1}--> 
+<input type=radio value="<!--{$lang.form_type_option_2}-->" name=ftype><!--{$lang.form_type_option_2}--> 
+<INPUT type=radio value="<!--{$lang.form_type_option_3}-->" name=ftype><!--{$lang.form_type_option_3}-->
+<INPUT type=radio value="<!--{$lang.form_type_option_4}-->" name=ftype><!--{$lang.form_type_option_4}--></td>
+</tr>		
+		
+
+		
+<tr>
+<th><!--{$lang.form_subject}-->:</th>
+<td><input name="apply_title" type="text" maxlength="20" id="apply_title" class="iambg" /></td>
+</tr>
+
+
+<tr>
+<th><!--{$lang.form_content}--><span class="c5F3100"><!--{$lang.form_mustfull}-->:</span></th>
+<td><textarea name="content" rows="2" cols="20" id="" class="iambg" dataType="Require" msg="<!--{$lang.form_content_notice}-->"></textarea></td>
+</tr>
+
+
+
+<tr>
+<th><!--{$lang.form_code}--><span class="c5F3100"><!--{$lang.form_mustfull}-->:</span></th>
+<td>
+<input dataType="Require"  msg="<!--{$lang.form_code_notice}-->" class="width60 iambg" name="validate" onclick="javascript:this.value='';" /> <img src="<!--{$root}-->/include/auth/getimg.php" style="cursor: 'pointer';" onClick="regetImage(this);" /></td>
+</tr>
+
+
+<tr>
+<th height="12"><th>
+</tr>
+		
+        
+        <tr>
+            <th>            </th>
+            <td>
+                <input type="submit" name="brand1$Button1" value="<!--{$lang.form_submit}-->" onclick="return check();" id="brand1_Button1" class="greenbg" />            </td>
+        </tr>
+    </table>
+</form>

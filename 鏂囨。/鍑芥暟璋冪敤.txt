@@ -1,0 +1,54 @@
+<!--{insert assign="artvalue" name="getlist" type="article" pid=478 num=3 title_num=20 text_num=200 addon="news"}-->
+
+
+<!--{foreach from=$artvalue item=newview name=foo}-->
+
+<a href="<!--{$newview.myurl}-->"><!--{$newview.title}--></a>
+<img src='<!--{insert name="tool_image" width=113 height=79 filename=$newview.pic}-->'>
+<!--{$newview.descrition}-->
+<!--{$newview.time}-->
+
+<!--{/foreach}-->
+
+
+
+
+
+
+调用指定栏目ID(配合上述调用也可以调用出对应内容)
+
+
+<!--{insert assign="artvalue" name="getlist" type="list" pid=315 showhid=1}-->
+
+
+<!--{foreach from=$artvalue item=newview name=foo}-->
+<a href="<!--{$newview.route}-->"><!--{$newview.title}--></a>
+<img src='<!--{insert name="tool_image" width=113 height=79 filename=$newview.pic}-->'>
+
+<!--{foreach from=$newview.submenu item=newview_two name=foo_two}-->
+<a href="<!--{$newview_two.route}-->"><!--{$newview_two.title}--></a>
+<img src='<!--{insert name="tool_image" width=113 height=79 filename=$newview_two.pic}-->'>
+
+
+<!--{foreach from=$newview_two.threearray item=newview_three name=foo_three}-->
+<a href="<!--{$newview_three.route}-->"><!--{$newview_three.title}--></a>
+<img src='<!--{insert name="tool_image" width=113 height=79 filename=$newview_three.pic}-->'>
+<!--{/foreach}-->
+
+
+<!--{/foreach}-->
+
+
+<!--{/foreach}-->
+
+
+
+
+
+
+<!--{insert assign="artvalue" name="getID" prodir=$prodir pid=529}-->
+<!--{$artvalue.title}-->
+<!--{$artvalue.route}-->
+
+
+

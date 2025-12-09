@@ -1,0 +1,9 @@
+<tr>
+<td><input value="<!--{$attr.type}-->" type="hidden" name="type_<!--{$id}-->" /><input value="<!--{$attr.inner_id}-->" type="hidden" name="inner_id_<!--{$id}-->" /><!--{if $submenu==1}--><div style="padding-left:50px;height:30px;line-height:30px;background:url('./resource/images/bg_repno.gif') no-repeat -245px -545px;"><!--{/if}--><input  class="form-control" name="name_<!--{$id}-->" value="<!--{$defaultitle|default:$attr.name}-->" <!--{if $defaultitle}--> readonly=""<!--{/if}--> /><!--{if $submenu==1}--></div><!--{/if}--></td>
+<td><select class="form-control" name="event_<!--{$id}-->">
+<option value="">请选择</option>
+<!--{if !$defaultitle}--><option <!--{if $attr.event=='view'}-->selected="selected"<!--{/if}--> value="view">连接</option><!--{/if}-->
+<option <!--{if $attr.event=='click'}-->selected="selected"<!--{/if}--> value="click">事件</option></select></td>
+<td id="content_<!--{$id}-->"><!--{$attr.content}--></td>
+<td><a class="add_project" href="javascript:;;" rel="<!--{$id}-->">编辑</a> <a class="reset_project" href="javascript:;;" rel="<!--{$id}-->">重置</a></td>
+</tr>

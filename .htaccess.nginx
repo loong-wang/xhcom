@@ -1,0 +1,16 @@
+rewrite ^/sitemap.html$ /sitemap.php last;
+	rewrite ^/googlebase.xml$ /index.php?route=feed/google_base last;
+	rewrite ^/account.html$ /index.php?route=account/account last;
+	rewrite ^/p-([^?]*) /main.php?act=page&route=$1 last;
+if (!-f $request_filename){
+	set $rule_4 1$rule_4;
+}
+if (!-d $request_filename){
+	set $rule_4 2$rule_4;
+}
+if ($uri !~ ".*\.(ico|gif|jpg|jpeg|png|js|css)"){
+	set $rule_4 3$rule_4;
+}
+if ($rule_4 = "321"){
+	rewrite ^/([^?]*) /main.php?route=$1 last;
+}

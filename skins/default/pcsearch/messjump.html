@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>页面跳转...</title>
+<style type="text/css" media="screen">
+body {margin: 0px; padding:0px;font-size:16px;}
+div{margin-left:auto; margin-right:auto;}
+a {text-decoration: none; color: #1064A0;}
+a:hover {color: #0078D2;}
+img { border:none; }
+h1,h2,h3,h4 {
+/*	display:block;*/
+	margin:0;
+	font-weight:normal;
+}
+h1{font-size:44px; color:#0188DE; padding:20px 0px 10px 0px;}
+h2{color:#0188DE; font-size:14px; padding:10px 0px 40px 0px;}
+
+#page{width:910px; padding:20px 20px 40px 20px; margin-top:80px;}
+.button{width:180px; height:28px; margin-left:0px; margin-top:10px; background:#009CFF; border-bottom:4px solid #0188DE; text-align:center;}
+.button a{width:180px; height:28px; display:block; font-size:14px; color:#fff; }
+.button a:hover{ background:#5BBFFF;}
+</style>
+</head>
+<script language="javascript">function redirect(url) {
+window.location.replace(url);
+}</script>
+<body>
+
+
+<div id="page" style="border-style:dashed;border-color:#e4e4e4;line-height:30px;">
+	<h1><!--{$lang.system_msgtitle}-->~</h1>
+	<h2><!--{$lang.system_msgnotice}--></h2>
+	<font color="#666666"><!--{$message}--></font><br /><br />
+	<div class="button"><a href="<!--{$jumpurl}-->"><!--{$lang.system_msgbut}--></a></div>
+</div>
+<script>setTimeout("redirect('<!--{$jumpurl}-->');", 5*1000);</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!--{setconf title="视频样式" pic="images/videopage.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+
+.xwnr h1{font-size:24px; font-weight:700; line-height:150%;}
+.xwnr h3,.xwnr h4{ font-weight:normal; font-size:12px; padding:0; margin:0; height:30px; line-height:30px;}
+
+.xwnr p.back{ text-align:left; background:url(../images/system/ycel.gif) no-repeat left; text-indent:70px; height:44px; line-height:44px; margin-top:10px;}
+.xwnr p.back a{ color:#FFF;}
+.xwnr div.tonext{ line-height:180%; font-size:12px; display:block; clear:both;}
+
+h5.desc{ width:100%;margin:0; padding:0; line-height:normal;font-size:1.2em;border-bottom:1px solid #ccc; margin-bottom:0.5em;}
+h5.desc b{ border:1px solid #ccc;border-bottom:0; padding:4px; padding-bottom:0;}
+</style>
+<div class="xwnr">
+<h3><!--{$view.time}--></h3>
+<h1><!--{$view.title}--></h1>
+<h4><!--{$lang.sys_author}--><!--{$view.author}-->&nbsp;&nbsp;&nbsp;&nbsp;<!--{$lang.sys_hits}--><!--{$view.hits}--></h4>
+<div class="clearfix"></div>
+<!--{include file=$disk|cat:"/moudel/addons/baidu_share.html"}-->
+<div class="clearfix"></div>
+<div class="hei20"></div>
+
+<!--{insert name="get_parms" did=$view.id langs=$language exid=1 assign="video"}-->
+<!--{if $video}-->
+<embed src="<!--{$video}-->" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash"></embed>
+<!--{/if}-->
+<div class="hei20"></div>
+<div class="clearfix"></div>
+<h5 class="desc"><b><!--{$lang.sys_pagevideo}--></b></h5>
+<!--{$view.content}-->
+<div class="clearfix"></div>
+<div class="hei20"></div>
+<p class="back font12"><a href="<!--{$minfo.route}-->"><!--{$lang.sys_backlist}--></a></p>
+<div class="hei20"></div>
+<!--{if $minfo.addform and $view.isform}--><!--{include file=$minfo.addform}--><div class="hei20"></div><!--{/if}-->
+<div class="tonext"><!--{$lang.pre}--><!--{if $nexttitle}--><a href="<!--{$nextmyurl}-->" title="<!--{$nexttitle}-->"><!--{$nexttitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></div>
+<div class="tonext"><!--{$lang.next}--><!--{if $pretitle}--><a href="<!--{$premyurl}-->" title="<!--{$pretitle}-->"><!--{$pretitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></div>
+</div>
+

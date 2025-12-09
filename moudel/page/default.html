@@ -1,0 +1,57 @@
+<!--{setconf title="默认样式" pic="images/page.jpg" filename=$smarty.template}--><!--{/setconf}-->
+
+<style>
+
+.xwnr h1{font-size:24px; font-weight:700; line-height:150%;}
+
+.xwnr h3,.xwnr h4{ font-weight:normal; font-size:12px; padding:0; margin:0; height:30px; line-height:30px;}
+
+
+
+.xwnr p.back{ text-align:left; height:44px; line-height:44px; margin-top:10px;}
+
+.xwnr p.back a{ color:#FFF;color: #FFF;
+  
+    padding-left: 70px;
+    padding-right: 30px;
+    display: inline-block;}
+    .xwnr p.back .fa-plus{padding-left: 40px;}
+.xwnr div.tonext{ line-height:180%; font-size:12px; display:block; clear:both;}
+
+</style>
+
+<div class="xwnr">
+
+<h3><!--{$view.time}--></h3>
+
+<h1><!--{$view.title}--></h1>
+
+<h4><!--{$lang.sys_author}--><!--{$view.author}-->&nbsp;&nbsp;&nbsp;&nbsp;<!--{$lang.sys_hits}--><!--{$view.hits}--></h4>
+
+<div class="clearfix"></div>
+
+<!--{include file=$disk|cat:"/moudel/addons/baidu_share.html"}-->
+
+<div class="hei20"></div>
+
+<div class="clearfix"></div>
+
+<!--{$view.content}-->
+
+<div class="clearfix"></div>
+
+<div class="hei20"></div>
+
+<p class="back font12"><a href="<!--{$minfo.route}-->"><!--{$lang.sys_backlist}--><i class="fa fa-plus" aria-hidden="true"></i></a></p>
+
+<div class="hei20"></div>
+
+<!--{if $minfo.addform and $view.isform==-1}--><!--{include file=$minfo.addform}--><!--{/if}-->
+
+<!--{if $view.isform}--><!--{include file=$view.isform}--><!--{/if}-->
+
+<div class="tonext"><!--{$lang.pre}--><!--{if $nexttitle}--><a href="<!--{$nextmyurl}-->" title="<!--{$nexttitle}-->"><!--{$nexttitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></div>
+
+<div class="tonext"><!--{$lang.next}--><!--{if $pretitle}--><a href="<!--{$premyurl}-->" title="<!--{$pretitle}-->"><!--{$pretitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></div>
+
+</div>

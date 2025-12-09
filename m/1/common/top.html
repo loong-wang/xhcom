@@ -1,0 +1,27 @@
+<script src="http://cdnjs.gtimg.com/cdnjs/libs/wxmoment/0.0.2/wxmoment.min.js"></script>
+<!--{if $phone.isvar}--><script language="javascript">new WxMoment.OrientationTip();</script><!--{/if}-->
+<script language="javascript" src="<!--{$root}-->/m/1/js/jquery-1.7.2.min.js"></script>
+<script language="javascript" src="<!--{$root}-->/m/1/js/global.js"></script>
+<style>
+.navdefault li a{background:<!--{$phone.color|default:'#0075C2'}-->;}
+.footer div a{background:<!--{$phone.color|default:'#0075C2'}-->;}
+.pagination a{background:<!--{$phone.color|default:'#0075C2'}-->;}
+#banner-nav a.this{background:<!--{$phone.color|default:'#0075C2'}-->;}
+.box1 h1{border-left:4px solid <!--{$phone.color|default:'#0075C2'}-->;}
+.pop-box{border:solid 1px <!--{$phone.color|default:'#0075C2'}-->;}
+.pop-box h4{background:<!--{$phone.color|default:'#0075C2'}-->;}
+dd.news h2{background:<!--{$phone.color|default:'#0075C2'}-->;}
+
+
+</style>
+<!--{if $phone.logo}--><img class="head" src="<!--{$root}-->/upload/system/<!--{$phone.logo}-->"><!--{/if}-->
+<!--{if $product_dir}-->
+<div class="navdefault">
+	<ul>
+<!--{section name=loop loop=$product_dir}-->
+<li><a href="<!--{$product_dir[loop].route}-->"><!--{$product_dir[loop].title}--></a></li>
+<!--{/section}-->
+	</ul>
+</div>
+<!--{/if}-->
+

@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>巨腾信息科技有限公司管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+</HEAD>
+<BODY >
+
+<div class="col-xs-12 col-lg-10">
+
+<ul class="nav nav-tabs">
+<li <!--{if $act=="list" or $id}-->class="active"<!--{/if}-->><a href="sms.php?model=sign">管理</a></li>
+<!--{if $size<$maxsize}--><li <!--{if $act=="ctrl" and !$id}-->class="active"<!--{/if}-->><a href="sms.php?model=sign&act=ctrl">添加</a></li><!--{/if}-->
+</ul>
+
+
+<div class="alert alert-danger">
+注意事项：<BR />
+1)：签名必须报备，报务状态有以下：0：已通过；1：待审核；2：已拒绝<br />
+2)：带有签名格式的短信内容如：【腾讯科技】你的增值电信业务营业许可证：B1.B2-20130326<Br />
+3)：腾讯科技，此4字即为签名，不需要包括【】符号；<Br />
+4)：签名一旦添加成功，即不可修改，建议进行删除并重新添加操作；<br />
+5)：签名审核若被拒绝，请将审核结果转述给巨腾科技，以取得进一步方案或建议。
+</div>
+<!--{if $act=="list"}-->
+<div class="input-group clearfix form-group">
+<a id="addbut" class="btn btn-primary" href="sms.php?model=sign&act=ctrl"><i class="fa fa-plus"></i> 添加签名 (<!--{$size}-->/<!--{$maxsize}-->)</a>
+<!--{if $size>=$maxsize}-->
+<script type="text/javascript">
+$('#addbut').addClass('disabled');
+$('#addbut').prop('disabled', true);
+</script>
+<!--{/if}-->
+</div>
+
+
+<div class="cleatfix">
+<div class="panel panel-info">
+<div class="panel-heading">签名管理</div>
+<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-hover">
+<thead>
+<tr>
+<th class="row-hover">报备ID<i></i></th>
+<th class="row-hover">签名<i></i></th>
+<th style="width:300px;">审核结果<i></i></th>
+<th style="width:180px;">提交或审核时间<i></i></th>
+<th style="width:80px;">状态<i></i></th>
+<th style="width:60px;">操作</th>
+</tr>		
+</thead>
+<tbody>
+<!--{section name=loop loop=$signlist}-->
+<tr>
+<td><!--{$signlist[loop].id}--></td>
+<td><!--{$signlist[loop].content}--></td>
+<td><!--{if $signlist[loop].sreply}--><pre><!--{$signlist[loop].sreply}--></pre><!--{/if}--></td>
+<td><!--{$signlist[loop].time|date_format:'%Y-%m-%d %H:%M:%S'}--></td>
+<td>
+<!--{if $signlist[loop].spassed==0}--><button type="button" class="btn btn-success">通过</button><!--{/if}-->
+<!--{if $signlist[loop].spassed==1}--><button type="button" class="btn btn-warning">待审核</button><!--{/if}-->
+<!--{if $signlist[loop].spassed==2}--><button type="button" class="btn btn-danger">已拒绝</button><!--{/if}-->
+</td>
+<td class="manage-menu"><a href="javascript:;;"  onclick="delthis('sms.php?model=sign&act=del&id=<!--{$signlist[loop].id}-->');">删除</a></td>
+</tr>
+<!--{/section}-->
+				
+</tbody>
+</table>
+</div>
+</div>
+</div></div>
+<script language="javascript">
+function delthis(url){
+var result = confirm('确认要删除此签名吗？');  
+if(result){}else{return;}
+location.href=url;
+}
+</script>
+<!--{/if}-->
+<!--{if $act=="ctrl"}-->
+<form id="defaultForm" name="create" enctype="multipart/form-data" method="post" action="sms.php?model=sign&act=ctrlsave">
+<div class="panel panel-default">
+<div class="panel-heading">添加签名</div>
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">签名： </label>
+<div class="col-sm-9 col-xs-12">
+
+<div class="input-group">
+<input name="title" type="text" class="form-control" id="title" value=""  onfocus="fed_inputMaxLength(this,8,'catchask_con_counter_num')" data-rule-required="true" data-msg-required="请输入签名" />
+<span class="input-group-addon catchask_con_counter_num counter_num">还能输入<strong>8</strong>字</span>
+</div>
+<span class="help-block"></span>
+</div>
+</div>
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+</div>
+</form>
+
+<script language="javascript">
+//输入框输入长度限制改进2，此方法绑定在input,textarea的onfocus事件上，参数分别人：this, maxlength,显示剩余字数的span的id.  
+function fed_inputMaxLength(target,maxlength,counterId){  
+    if($(target).attr('fed_max_length')==null){  
+        $(target).attr('fed_max_length',maxlength);  
+        var counter = $(target).siblings('.'+counterId).children('strong'); 
+        if ($.support.msie) { //IE浏览器  
+            $(target).unbind("propertychange").bind("propertychange", function(e) {  
+                e.preventDefault();  
+                textareaMaxProc1(target, maxlength);  
+                counter.html(maxlength-$(target).val().length);  
+            });  
+            target.attachEvent("onpropertychange", function(e) {  
+                //e.preventDefault();  
+                textareaMaxProc1(target, maxlength);  
+                counter.html(maxlength-$(target).val().length);  
+            });  
+            
+        }else { //ff浏览器  
+            target.addEventListener("input",function(e) {  
+                e.preventDefault();  
+                textareaMaxProc1(target, maxlength);  
+                counter.html(maxlength-$(target).val().length);  
+            },false);   
+        }  
+        $('target').unbind("keypress").bind("keypress", function(event) {  
+            var code;  
+            if(typeof event.charCode =="number" ){ //charCode只在keypress事件后才包含值，此时keyCode可能有值也可能没有，Ie没有charCode属性。  
+                code = event.charCode;  
+            }else{  
+                code = event.keyCode;  
+            }  
+            if(code > 9 && !event.ctrlKey && $(target).val().length>=maxlength){  
+                event.preventDefault();  
+            }else if(event.ctrlKey && $(target).val().length>=maxlength && code==118){  
+                event.preventDefault();  
+            }  
+        });  
+    }  
+}
+function textareaMaxProc1(textArea, total){  
+    var max;  
+    max=total;  
+    if($(textArea).val().length > max){  
+        $(textArea).val($(textArea).val().substring(0,max));  
+    }  
+}  
+</script>
+
+<script type="text/javascript">
+$(function(){
+$("#defaultForm").validate({
+submitHandler:function(form){
+$('input[type=submit]').addClass('disabled'); // Disables visually
+$('input[type=submit]').val('正在上传'); // Disables visually
+$('input[type=submit]').prop('disabled', true); // Disables visually + functionall 
+form.submit();
+}    
+});
+});
+</script>
+<!--{/if}-->
+
+
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

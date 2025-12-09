@@ -1,0 +1,1465 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+
+
+
+
+
+
+<title><!--{$subroot.truename|default:$setup.name}--></title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="<!--{$root}-->/css/app.css"  rel="stylesheet" type="text/css" />
+
+
+
+
+
+
+
+<link rel="stylesheet" href="<!--{$root}-->/3party/css/vendor.css"  media="all">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="<!--{$root}-->/3party/css/layui.css"  media="all">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="<!--{$root}-->/css/style.css"  media="all">
+
+
+
+
+
+<link rel="stylesheet" href="<!--{$root}-->/css/modernforms.css">
+
+<link rel="stylesheet" href="<!--{$root}-->/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="<!--{$root}-->/css/themes/theme-indigo.css">
+
+
+
+
+
+
+
+
+
+
+
+<script src="<!--{$root}-->/js/jquery-1.11.0.js" type="text/javascript" charset="utf-8"></script>
+
+
+
+
+
+
+
+<script src="<!--{$root}-->/js/citys.js" type="text/javascript" charset="utf-8"></script>
+
+
+
+
+
+
+
+<script type="text/javascript" src="<!--{$root}-->/js/jquery.qrcode.min.js"></script>
+
+
+
+
+
+
+
+<style>
+
+
+
+
+
+
+
+.bigpic{ font-weight:700; font-size:16px;}
+
+.main-top-left h3{    font-size: 25px; color: #ffffff;
+
+    font-weight: bold;}
+
+    .main-mid h3{
+
+      font-size: 30px;
+
+      font-weight: bold;
+
+      color: #ffffff;
+
+    }
+
+.mainpage{ width:1195px; margin:0 auto;}
+
+.modern-container{
+
+max-width:100% !important;
+
+}
+
+.pu span{ font-size:24px !important;}
+
+
+
+.main-mid-search-btn[data-v-b5fcebf8]
+
+{
+
+    color: #fff;
+
+    background:#3F51B5;
+
+    background-repeat: repeat-x;
+
+    border: none;
+
+}
+
+
+
+.main-mid-search-input[data-v-b5fcebf8]
+
+{
+
+  border: 1px solid #3F51B5;
+
+}
+
+
+
+
+
+</style>
+
+
+
+
+
+
+
+<body class="mdn-bg">
+
+
+
+
+
+
+
+<div id="app"><div class="home" data-v-b5fcebf8=""><div class="mainer" style="width:100%;" data-v-b5fcebf8="">
+
+
+
+
+
+
+
+<div class="main-top" data-v-b5fcebf8=""><div class="main-top-item" data-v-b5fcebf8=""><div class="main-top-left" data-v-b5fcebf8=""><h3><!--{$subroot.truename|default:$setup.name}--></h3></div><div class="main-top-right" data-v-b5fcebf8="">
+
+
+
+
+
+
+
+<ul class="layui-nav" lay-filter="component-nav" style="background:none;">
+
+              <li class="layui-nav-item" style="border-bottom:0;">
+
+                <a href="javascript:;" onClick="funcode();"><img alt="" src="<!--{$root}-->/upload/system/images/tel.png" data-v-b5fcebf8="">手机选号</a>
+
+              </li>
+
+
+
+
+
+
+
+</ul>
+
+
+
+
+
+
+
+</div></div></div>
+
+
+
+
+
+<form id="layui-form" class="layui-form" action="" onSubmit="return false;">
+
+
+
+<div class="main-mid" data-v-b5fcebf8="">
+
+<h3>号码交易 尽在<!--{$subroot.truename|default:$setup.name}--></h3>
+
+
+
+
+
+<div class="main-mid-search" data-v-b5fcebf8="">
+
+
+
+
+
+
+
+<input class="main-mid-search-input" placeholder="请输入你喜欢的数字" id="" name="keyword" data-v-b5fcebf8="" type="text"><button class="main-mid-search-btn" data-v-b5fcebf8=""><i style="color: rgb(255, 255, 255); font-size: 24px;" class="el-icon-search" data-v-b5fcebf8=""></i></button></div>
+
+
+
+</div>
+
+
+
+<div id="output" style=" display:none;"></div>
+
+
+
+<div class="mainpage">
+
+<div class="modern-forms">
+
+<div class="modern-container">
+
+                  <fieldset>
+
+
+
+
+
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<legend>搜索号码</legend>
+
+<div class="form-row">
+
+<div class="col col-4">
+
+                                <div class="field-group mdn-select">
+
+                                    <select name="company">
+
+                                        <option value="">请选择</option>
+
+                                        <option value="移动">移动</option>
+
+                                        <option value="联通">联通</option>
+
+                                        <option value="电信">电信</option>
+
+                                        <option value="虚商">虚商</option>
+
+                                    </select>
+
+                                    <label class="mdn-label">运营商</label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+                            </div>
+
+							
+
+                            <div class="col col-2">
+
+                                <div class="field-group mdn-select">
+
+                                    <select name="province" id="Province" lay-filter="Province"><option value="">请选择</option></select> 
+
+                                    <label class="mdn-label">归属地</label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>
+
+                            </div>
+
+							
+
+                            <div class="col col-2">
+
+                                <div class="field-group mdn-select">
+
+                                    <select class="layui-input" name="city" id="City" lay-filter="City"><option value="">请选择</option></select>
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>
+
+                            </div>
+
+							
+
+							
+
+                            <div class="col col-4">
+
+                                <div class="field-group mdn-select">
+
+<select name="partten"><option value="">请选择</option><!--{foreach from=$partten_list item=newview name=foo}--><option value="<!--{$newview.key}-->"><!--{$newview.value}--></option><!--{/foreach}--></select>
+
+                                    <label class="mdn-label">号码规律</label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>
+
+                            </div>
+
+							
+
+                            
+
+							
+
+							
+
+							
+
+</div>
+
+
+
+
+
+
+
+<div class="form-row">
+
+
+
+  
+
+<div class="col col-4">
+
+                                <div class="field-group mdn-select">
+
+                                   <select name="sr"><option value="">请选择</option><!--{foreach from=$sratt item=newview name=foo}--><option value="<!--{$newview.srid}-->"><!--{$newview.srvalue}--></option><!--{/foreach}--></select>
+
+                                    <label class="mdn-label">生日号码</label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+                            </div>
+
+							
+
+                            <div class="col col-4">
+
+                                <div class="field-group mdn-select">
+
+                                    <select name="ql"><option value="">请选择</option><!--{foreach from=$qlatt item=newview name=foo}--><option value="<!--{$newview.qlid}-->"><!--{$newview.qlvalue}--></option><!--{/foreach}--></select>
+
+                                    <label class="mdn-label">情侣号码</label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col col-4">
+
+                                <div class="field-group mdn-select">
+
+<select name="orderby"><option value="">默认排序</option><option value="1">价格从高到低</option><option value="2">价格从低到高</option><option value="3">按更新时间</option></select>
+
+                                    <label class="mdn-label">排序方式</label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>
+
+                            </div>
+
+
+
+</div>
+
+
+
+
+
+<legend>精准搜索</legend>
+
+
+
+
+
+
+
+<div class="form-row">
+
+<div id="searchNum">
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d1" autocomplete="off" class="layui-input layui-disabled" value="1">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar">&nbsp;</span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d2" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d3" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d4" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d5" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d6" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d7" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d8" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d9" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d10" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+<div class="col" style="width:4.165%;">
+
+                                <div class="field-group">
+
+<input style="height: 34px;line-height: 34px;" type="text" name="d11" maxlength="1" autocomplete="off" class="layui-input" value="">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+                                </div>  
+
+</div>
+
+
+
+<div class="col" style="width:4.165%;"></div>
+
+</div>
+
+
+
+<div class="col col-1">价格区间</div>
+
+ <div class="col col-1">
+
+                                <div class="field-group">
+
+								<input type="text" name="price1_min" placeholder="￥" autocomplete="off" class="layui-input">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+									<span class="mdn-msg msg-hidden right">输入价格下值</span>
+
+                                </div>
+
+                            </div>
+
+ <div class="col col-1">
+
+                                <div class="field-group">
+
+								<input type="text" name="price1_max" placeholder="￥" autocomplete="off" class="layui-input">
+
+                                    <label class="mdn-label"></label>
+
+                                    <span class="mdn-bar"></span>
+
+									<span class="mdn-msg msg-hidden right">输入价格上值</span>
+
+                                </div>
+
+ </div>
+
+							
+
+							
+
+														
+
+<div class="col col-4">
+
+
+
+</div>
+
+							
+
+							
+
+							
+
+</div>
+
+</fieldset>
+
+<fieldset>
+
+                            <div class="form-row">
+
+                                <div class="col col-12">
+
+                                    <div class="mdn-group">
+
+                                        <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[0]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带0</span>                                       
+
+                                        </label>
+
+                                       
+
+									    <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[2]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带2</span>                                       
+
+                                        </label>
+
+										 <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[3]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带3</span>                                       
+
+                                        </label>
+
+										 <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[4]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带4</span>                                       
+
+                                        </label>
+
+										 <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[5]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带5</span>                                       
+
+                                        </label>
+
+										 <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[6]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带6</span>                                       
+
+                                        </label>
+
+										 <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[7]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带7</span>                                       
+
+                                        </label>
+
+										 <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[8]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带8</span>                                       
+
+                                        </label>
+
+										 <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[9]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">不带9</span>                                       
+
+                                        </label>
+
+										 <label class="mdn-option">
+
+                                            <input type="checkbox" name="nolike[best]">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">风水号</span>                                       
+
+                                        </label>
+										
+										<label class="mdn-option">
+
+                                            <input type="checkbox" name="isrecom">
+
+                                            <span class="mdn-checkbox"></span> 
+
+                                            <span class="option-label">特价号</span>                                       
+
+                                        </label>
+										
+										
+
+                                    </div><!-- end .mdn-group section -->
+
+                                </div><!-- end col-4 -->
+
+                                
+
+								
+
+                                <!-- end col-4 -->                            
+
+                            </div><!-- end form-row -->
+
+                                           
+
+                    </fieldset>
+
+   
+
+                      
+
+                    
+
+                        
+
+                    <div class="mdn-footer">
+
+                        <button type="submit" class="mdn-button btn-primary">筛选号码</button>
+
+						<button id="reset" type="reset" class="mdn-button">重置</button>
+
+                    </div>
+
+  
+
+</div>
+
+</div>
+
+</div>
+
+	
+
+<div class="mainpage">
+
+<div class="dp_hmlist" >
+
+<ul id="addtable">
+
+</ul>
+
+</div>
+
+<div class="loadings"></div>	
+
+</div>
+
+</form>
+
+<script>
+
+loadmore=true;
+
+function CityBind() {
+
+ var provice = $("#Province").find("option:selected").attr("rel");
+
+ provice=(typeof(provice) == 'undefined')?"":provice;
+
+ if (provice == "") {
+
+ return;
+
+ }
+
+ $("#City").html("");
+
+ var str = "<option value=''>请选择</option>";
+
+ $.ajax({
+
+ type: "POST",
+
+ url: "/ajax.php?act=city",
+
+ data: { "parentid": provice},
+
+ dataType: "JSON",
+
+ async: false,
+
+ success: function (data) {
+
+  $.each(data, function (i, item) {
+
+  str += "<option value=" + item.text + ">" + item.text + "</option>";
+
+  })
+
+  $("#City").append(str);
+
+ },
+
+ error: function () { alert("Error"); }
+
+ });
+
+}
+
+function ProviceBind() {
+
+ var str =$("#Province").html;
+
+ $.ajax({
+
+ type: "POST",
+
+ url: "/ajax.php?act=city",
+
+ dataType: "JSON",
+
+ async: false,
+
+ success: function (data) {
+
+  $.each(data, function (i, item) {
+
+  str += "<option rel="+item.id+" value=" + item.text + ">" + item.text + "</option>";
+
+  })
+
+  $("#Province").append(str);
+
+ },
+
+ error: function () { alert("Error"); }
+
+ });
+
+}
+
+
+
+$("#reset").click(function(){
+
+$('input[name=\"keyword\"]').val("");
+
+$("#City").html("<option value=''>请选择</option>");
+
+});
+
+
+
+
+
+$("#Province").change(function(){
+
+  CityBind();
+
+});
+
+
+
+$(window).scroll(function () {
+
+            var srollPos = $(window).scrollTop()+0.5;    //滚动条距顶部距离(页面超出窗口的高度)
+
+            if (srollPos>=($(document).height()-$(window).height()) && loadmore) {
+
+			   page++;
+
+               cusflow(addparm);
+
+            }
+
+});
+
+
+
+		
+
+function loadshow(txt){
+
+ $(".loadings").html(txt);
+
+ txt==""?$(".loadings").hide():$(".loadings").show();
+
+ 
+
+}
+
+
+
+
+
+function cusflow(addparm){
+
+loadshow("请稍等，正在加载中...");
+
+window.addparm=addparm;
+
+      $.get('<!--{$root}-->/ajax.php?page='+page+'&pages='+pages,window.addparm, function(res){
+
+	  res= JSON.parse(res);
+
+	  pages=res.pages;
+
+	  if(pages==0){loadmore=false; loadshow("没有更多了...");return;}
+
+  $.each(res.data, function(index, item){
+
+      newwidth="";
+
+      if(index+1) newwidth=' style="width:198px;" ';
+
+	  $("#addtable").append("<li "+newwidth+"><a href='mob.php?id="+item.id+"' class='ifbtn' data-type='iframe'><div class='dp_sjhm'><span class='pu'>"+item.mobile+"</span></div><div class='dp_hmsm'>"+item.area+" <span class='red'>"+item.price1+"</span></div><div class='dp_ckxq color_bg'>查看详情</div></a></li>");	  
+
+  });
+
+  
+
+  if(pages<=page){loadmore=false; loadshow("没有更多了...");}
+
+}
+
+)
+
+}
+
+
+
+$('.layui-form').submit(function(){
+
+    pages="";
+
+	page=1;
+
+	loadmore=true;
+
+	$("#addtable").empty();
+
+	field = $(this).serializeArray();
+
+	cusflow(field);
+
+});
+
+
+
+
+
+$("#searchNum").find("input").keyup(function(event){
+
+            switch(event.which){
+
+                case 8://back
+
+                $(this).parents(".col").prev().find("input:not(.layui-disabled)").focus();break;
+
+                case 37://left
+
+                $(this).parents(".col").prev().find("input:not(.layui-disabled)").focus();break;
+
+                case 39://right
+
+                $(this).parents(".col").next().find("input").focus();break;
+
+                default:
+
+                    var t=$(this).val();
+
+                    var reg=/[\d]/g;
+
+                    if (reg.test(t)){
+
+                        $(this).parents(".col").next().find("input").focus();
+
+                        $("#txtKeyword").val('');
+
+                    }
+
+                    else{
+
+                        t=t.replace(/[^\d]/g,'');
+
+                        $(this).val(t);
+
+                    }
+
+                    break;
+
+            }
+
+});
+
+
+
+
+
+(function() {
+
+    $.MsgBox = {
+
+        Alert: function(title, msg) {
+
+            GenerateHtml("alert", title, msg);
+
+            btnOk(); //alert只是弹出消息，因此没必要用到回调函数callback
+
+            btnNo();
+
+        },
+
+        Confirm: function(title, msg, callback) {
+
+            GenerateHtml("confirm", title, msg);
+
+            btnOk(callback);
+
+            btnNo();
+
+        }
+
+    }
+
+    //生成Html
+
+    var GenerateHtml = function(type, title, msg) {
+
+        var _html = "";
+
+        _html += '<div id="mb_box"></div><div id="mb_con"><span id="mb_tit">' + title + '</span>';
+
+        _html += '<a id="mb_ico">x</a><div id="mb_msg">' + msg + '</div><div id="mb_btnbox">';
+
+        if (type == "alert") {
+
+            _html += '<input id="mb_btn_ok" type="button" value="确定" />';
+
+        }
+
+        if (type == "confirm") {
+
+            _html += '<input id="mb_btn_ok" type="button" value="确定" />';
+
+            _html += '<input id="mb_btn_no" type="button" value="取消" />';
+
+        }
+
+        _html += '</div></div>';
+
+        //必须先将_html添加到body，再设置Css样式
+
+        $("body").append(_html);
+
+        //生成Css
+
+        GenerateCss();
+
+    }
+
+
+
+    //生成Css
+
+    var GenerateCss = function() {
+
+        $("#mb_box").css({
+
+            width: '100%',
+
+            height: '100%',
+
+            zIndex: '99999',
+
+            position: 'fixed',
+
+            filter: 'Alpha(opacity=60)',
+
+            backgroundColor: 'black',
+
+            top: '0',
+
+            left: '0',
+
+            opacity: '0.6'
+
+        });
+
+        $("#mb_con").css({
+
+            zIndex: '999999',
+
+            width: '600px',
+
+            position: 'fixed',
+
+            backgroundColor: 'White',
+
+            borderRadius: '15px'
+
+        });
+
+        $("#mb_tit").css({
+
+            display: 'block',
+
+            fontSize: '14px',
+
+            color: '#444',
+
+            padding: '10px 15px',
+
+            backgroundColor: '#DDD',
+
+            borderRadius: '15px 15px 0 0',
+
+            borderBottom: '3px solid #3F51B5',
+
+            fontWeight: 'bold'
+
+        });
+
+        $("#mb_msg").css({
+
+            padding: '20px',
+
+            lineHeight: '20px',
+
+            borderBottom: '1px dashed #DDD',
+
+            fontSize: '13px'
+
+        });
+
+        $("#mb_ico").css({
+
+            display: 'block',
+
+            position: 'absolute',
+
+            right: '10px',
+
+            top: '9px',
+
+            border: '1px solid Gray',
+
+            width: '18px',
+
+            height: '18px',
+
+            textAlign: 'center',
+
+            lineHeight: '16px',
+
+            cursor: 'pointer',
+
+            borderRadius: '12px',
+
+            fontFamily: '微软雅黑'
+
+        });
+
+        $("#mb_btnbox").css({
+
+            margin: '15px 0 10px 0',
+
+            textAlign: 'center'
+
+        });
+
+        $("#mb_btn_ok,#mb_btn_no").css({
+
+            width: '85px',
+
+            height: '30px',
+
+            color: 'white',
+
+            border: 'none'
+
+        });
+
+        $("#mb_btn_ok").css({
+
+            backgroundColor: '#3F51B5'
+
+        });
+
+        $("#mb_btn_no").css({
+
+            backgroundColor: 'gray',
+
+            marginLeft: '20px'
+
+        });
+
+        //右上角关闭按钮hover样式
+
+        $("#mb_ico").hover(function() {
+
+            $(this).css({
+
+                backgroundColor: 'Red',
+
+                color: 'White'
+
+            });
+
+        }, function() {
+
+            $(this).css({
+
+                backgroundColor: '#DDD',
+
+                color: 'black'
+
+            });
+
+        });
+
+        var _widht = document.documentElement.clientWidth; //屏幕宽
+
+        var _height = document.documentElement.clientHeight; //屏幕高
+
+        var boxWidth = $("#mb_con").width();
+
+        var boxHeight = $("#mb_con").height();
+
+        //让提示框居中
+
+        $("#mb_con").css({
+
+            top: (_height - boxHeight) / 2 + "px",
+
+            left: (_widht - boxWidth) / 2 + "px"
+
+        });
+
+    }
+
+    //确定按钮事件
+
+    var btnOk = function(callback) {
+
+        $("#mb_btn_ok").click(function() {
+
+            $("#mb_box,#mb_con").remove();
+
+            if (typeof(callback) == 'function') {
+
+                callback();
+
+            }
+
+        });
+
+    }
+
+    //取消按钮事件
+
+    var btnNo = function() {
+
+        $("#mb_btn_no,#mb_ico").click(function() {
+
+            $("#mb_box,#mb_con").remove();
+
+        });
+
+    }
+
+})();
+
+$("body").on("click","a.ifbtn",function(e){
+
+ $.get($(this).attr('href'), function(result){
+
+    $.MsgBox.Alert("靓号详情", result);
+
+  });
+
+ return false;
+
+}); 
+
+function funcode(){
+
+ result=$("#output").html();
+
+ $.MsgBox.Alert("二维码", "<center><br>"+result+"<br><Br>用手机扫描二维码，即可进行手机选号</center>");
+
+}
+
+$(document).ready(function(){
+
+jQuery('#output').qrcode({
+
+    width: 300,
+
+    height: 300,
+
+	render: "table",
+
+    text: "http://<!--{$domain}-->"
+
+});
+
+ProviceBind();
+
+init = new Object();
+
+<!--{if $setup.setobs}-->init.city = '<!--{$city}-->';<!--{/if}-->
+
+pages="";
+
+page=1;
+
+cusflow(init);
+
+});
+
+    $('.main-mid-search-btn').on('click', function(){
+
+      $(".saixuan").trigger("click");
+
+    });
+
+  </script>
+
+<div class="main-footer" data-v-b5fcebf8=""><div data-v-b5fcebf8=""><a href="http://www.beian.miit.gov.cn" target="_blank"><!--{$lang_system.icp}--></a></div><div data-v-b5fcebf8="">Copyright 2010-<!--{$smarty.now|date_format:"%Y"}--> <!--{$subroot.truename|default:$setup.name}--> 版权所有</div></div></div>
+
+<div class="adFix" data-v-b5fcebf8=""><img class="adFix-error" alt="" src="<!--{$root}-->/upload/system/images/error.a0bf0f1b.png" data-v-b5fcebf8=""><img class="adFix-img1" alt="" src="<!--{$root}-->/upload/system/images/img-Customer.57a6bf26.jpg" data-v-b5fcebf8=""><img class="adFix-img2" alt="" src="<!--{$root}-->/upload/system/images/numuch.png" data-v-b5fcebf8=""><img class="adFix-img3" alt="" src="<!--{$root}-->/upload/system/images/hardsel.png" data-v-b5fcebf8=""><div class="adFix-div1" data-v-b5fcebf8="">一对一专属客服</div><div class="adFix-div1" data-v-b5fcebf8="">为您提供专享服务</div><div class="adFix-title" data-v-b5fcebf8=""><img alt="" src="<!--{$root}-->/upload/system/images/icon1.png" data-v-b5fcebf8=""><div data-v-b5fcebf8="">咨询热线</div></div><div class="adFix-phone" data-v-b5fcebf8=""><!--{$subroot.mobile|default:$setup.notice_tel}--></div><div class="adFix-title" data-v-b5fcebf8=""><img alt="" src="<!--{$root}-->/upload/system/images/icon2.png" data-v-b5fcebf8=""><div data-v-b5fcebf8="">微信客服</div></div><div class="adFix-qrcode" data-v-b5fcebf8=""><img alt="" src="<!--{assign var="qrcode" value=$root|cat:"/upload/system/qrcode/maincode.png"}--><!--{$subroot.avatar|default:$qrcode}-->" data-v-b5fcebf8=""></div></div>
+
+<div class="toTop return_top" style="display:none;" data-v-b5fcebf8=""><div class="toTop-item" data-v-b5fcebf8=""><img alt="" src="<!--{$root}-->/upload/system/images/totop.png" data-v-b5fcebf8=""><div data-v-b5fcebf8="">TOP</div></div></div>
+
+</div></div>
+
+<script language="javascript">
+
+$(document).ready(function(){
+
+	$(window).scroll(function(){
+
+		var scroTop = $(window).scrollTop();
+
+		if(scroTop>100){
+
+			$('.return_top').fadeIn(500);
+
+		}else{
+
+			$('.return_top').fadeOut(500);
+
+		}
+
+	});
+
+	$('.return_top').click(function(){
+
+		$("html,body").animate({scrollTop:0},"fast");
+
+	});
+
+});
+
+$(function(){
+
+  $('.adFix-error').click(function(){
+
+    $('.adFix').css('display','none');
+
+  });
+
+})
+
+</script>
+
+</body>
+
+</html>

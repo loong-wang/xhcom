@@ -1,0 +1,357 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<title>新闻目录标签管理</title>
+<link href="skins/default/images/css.css" rel="stylesheet" type="text/css">
+<script language="javascript" src="../include/ajax/jquery.pack.js"></script>
+<SCRIPT language=JavaScript>
+<!--{if $act=="create"}-->
+// 加载后执行的代码
+$(document).ready(function() {
+	$("#dirlist").hide();  
+});
+<!--{/if}-->
+<!--{if $act=="edit"}-->
+	<!--{if $edit.includetype==0}-->
+	// 加载后执行的代码
+	$(document).ready(function() {
+		$("#dirlist").hide();  
+	});
+	<!--{else}-->
+	$(document).ready(function() {
+		$("#dirlist").show();  
+	});
+	<!--{/if}-->
+<!--{/if}-->
+function include_type(type) {
+	if(type == 'hide') {
+		$("#dirlist").hide();
+	} else if(type == 'show') {
+		$("#dirlist").show();
+	}
+}
+</SCRIPT>
+<SCRIPT language=JavaScript>
+<!--
+function check()  {
+	if (document.create.title.value=="")  {
+		alert("请输入新闻目录标签名称！");
+		document.create.title.focus();
+		return false;
+	}
+	if (document.create.dirs.value=="")  {
+		alert("请选择调用目录！");
+		document.create.dirs.focus();
+		return false;
+	}
+}
+
+-->
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="create"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="create" method="post" action="news_dir_include.php?act=createsave" onSubmit="return check()">
+          <TD>
+		  <TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=2 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/tag_blue_add.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 添加新闻目录标签 [ <a href="news_dir_include.php?act=list" class="style3"><font color="#666666">新闻目录标签管理</font></a> ] </TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD width="135" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">代码调用名：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <input name="title" type="text" class="fmInput" id="title" value="news_dir_" size="50">
+                <font color="#999999">&nbsp;英文或数字</font></div></TD>
+            </TR>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">默认模板：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <select name="skins" class="fmInput" id="skins">
+				 <!--{section name=loop loop=$skins_list}-->
+                  <option value="<!--{$skins_list[loop]}-->" <!--{if $skins_list[loop]==$b_skins}-->selected="selected"<!--{/if}-->><!--{$skins_list[loop]}--></option>				                 
+				 <!--{/section}-->
+                </select>
+              </div></td>
+            </tr>
+			
+			<tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">目录调用类型：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="includetype" type="radio" value="0" checked="checked" onclick="include_type('hide')"/>
+                调用所有目录
+                <input type="radio" name="includetype" value="1" onclick="include_type('show')"/>
+                调用部分目录</div></td>
+            </tr>
+			
+            <tr align="MIDDLE" id="dirlist">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">调用目录：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <select name="dirs[]" size="6" multiple="multiple" class="fmInput" id="dirs[]">
+				<!--{section name=loop loop=$news_dir_list}-->
+                  <option value="<!--{$news_dir_list[loop].id}-->" selected="selected"><!--{$news_dir_list[loop].cn_title}--></option>
+				<!--{/section}-->  
+                </select>
+                <font color="#999999">&nbsp;可以按Ctrl或Shift键进行多选操作</font></div></td>
+            </tr>
+			<tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">是否显示：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <select name="available" class="fmInput" id="available">
+                    <option value="1">显示</option>
+                    <option value="0">不显示</option>
+                  </select>
+              </div></td>
+            </tr>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">代码说明：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <textarea name="content" cols="38" rows="4" class="fmInput" id="content"></textarea>
+              </div></TD>
+            </TR>
+
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><INPUT name="提交" TYPE=submit CLASS=fmButton VALUE="确认">
+                &nbsp;
+                <INPUT TYPE=RESET VALUE="重置" CLASS=fmButton></TD>
+            </TR>
+          </TABLE>
+		  </TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请按要求填写相应内容。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<!--{if $act=="list"}-->
+
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td><!--{$page}--></td>
+  </tr>
+</table>
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD>
+		 
+		  <TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+		   <form action=news_dir_include.php?act=groupconfirm&url=<!--{$url}--> method=post>
+            <TBODY>
+              <TR id=cat>
+                <TD width="21%" height="20" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/tag_blue.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 目录标签管理  [ <a href="news_dir_include.php?act=create" class="style3"><font color="#666666">添加</font></a> ] </TD>
+                <TD width="16%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center" class="txt"><strong><font color="#666666">说明</font></strong></div>                  
+                  <div align="center" class="txt"></div>                  </TD>
+                <td width="6%" valign="bottom" background="skins/default/images/cat.gif" bgcolor="#f1f1f1"><div align="center"><strong><font color="#666666">启用</font></strong></div></td>
+                <TD width="52%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">调用标签 </font></strong>[ <a href="http://bbs.myphp.cn"><font color="#666666">调用教程</font></a> ]</div></TD>
+                <TD width="5%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center" class="txt"><font color="#666666"><strong>管理</strong></font></div>                  
+                  <div align="center"></div></TD>
+                </TR>
+             <!--{section name=loop loop=$news_dir_include_list}-->
+			  <TR align=middle>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left">
+                  <input name="moderate[]" type="checkbox" id="moderate" value="<!--{$news_dir_include_list[loop].id}-->">
+                  <a href="news_dir_include.php?act=view&id=<!--{$news_dir_include_list[loop].id}-->" title="点击查看详细资料"><!--{$news_dir_include_list[loop].title}--></a></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center">
+                  <font color="#666666">
+                  <!--{$news_dir_include_list[loop].content}--></font>                </div></TD>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#ffffff"><div align="center">
+                    <!--{if $news_dir_include_list[loop].available==1}-->
+                    <img src="skins/default/images/check_inline.gif" width="12" height="14" border="0" />
+                    <!--{else}-->
+                    <img src="skins/default/images/decline_inline.gif" width="12" height="14" />
+                    <!--{/if}-->
+                </div></td>
+                <TD height="22" align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center">
+                  <textarea name="textfield" cols="48" rows="5" class="fmInput" style="WIDTH:350">
+页面调用代码:
+&lt;!--{section name=loop loop=$<!--{$news_dir_include_list[loop].title}-->}--&gt;
+//循环的内容如&lt;tr&gt;&lt;/tr&gt;等 
+&lt;!--{/section}--&gt;
+
+相关参数调用:
+目录ID: &lt;!--{$<!--{$news_dir_include_list[loop].title}-->[loop].id}--&gt;
+中文标题: &lt;!--{$<!--{$news_dir_include_list[loop].title}-->[loop].cn_title}--&gt;
+繁体标题: &lt;!--{$<!--{$news_dir_include_list[loop].title}-->[loop].tk_title}--&gt;
+英文标题: &lt;!--{$<!--{$news_dir_include_list[loop].title}-->[loop].en_title}--&gt;
+目录排序: &lt;!--{$<!--{$news_dir_include_list[loop].title}-->[loop].compositor}--&gt;
+
+相关调用页面：
+新闻首页: news.php
+                  </textarea>
+                </div></TD>
+                <TD align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><FONT COLOR="#0066ff"><a href="news_dir_include.php?act=edit&id=<!--{$news_dir_include_list[loop].id}-->&url=<!--{$url}-->"><img src="skins/default/images/edit_inline.gif" width="12" height="12" border="0"></a></font> <FONT COLOR="#0066ff"><a href="news_dir_include.php?act=delconfirm&id=<!--{$news_dir_include_list[loop].id}-->&url=<!--{$url}-->"><img src="skins/default/images/close_dashboard.gif" width="12" height="12" border="0"></a></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+			 <!--{/section}--><TR align=middle>
+                  <TD colspan="5" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+                </TR>
+            </TBODY>
+			</form>
+          </TABLE>
+		  
+		  </TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必小心执行相关操作。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="edit" enctype="multipart/form-data" method="post" action="news_dir_include.php?act=editsave&url=<!--{$url}-->" onSubmit="return echeck()">
+          <TD><TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=2 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/tag_blue_edit.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 编辑新闻目录标签  [ <a href="news_dir_include.php?act=list" class="style3"><font color="#666666">新闻目录标签管理</font></a> ] </TD>
+            </TR>
+
+            <TR ALIGN=MIDDLE>
+              <TD width="135" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">代码调用名：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <input name="title" type="text" class="fmInput" id="title" value="<!--{$edit.title}-->" size="50" />
+                <input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+              </div></TD>
+            </TR>
+
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">默认模板：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <select name="skins" class="fmInput" id="skins">
+                  <!--{section name=loop loop=$skins_list}-->
+				  <option value="<!--{$skins_list[loop]}-->" <!--{if $skins_list[loop]==$edit.skins}--> selected="selected" <!--{/if}-->><!--{$skins_list[loop]}--></option>
+                  <!--{/section}-->
+                </select>
+              </div></td>
+            </tr>
+
+			<tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">调用类型：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="includetype" type="radio" value="0" <!--{if $edit.includetype==0}-->checked="checked"<!--{/if}--> onclick="include_type('hide')"/>
+                调用所有目录
+                <input type="radio" name="includetype" value="1" <!--{if $edit.includetype==1}-->checked="checked"<!--{/if}--> onclick="include_type('show')"/>
+                调用部分目录</div></td>
+            </tr>
+
+            <tr align="MIDDLE" id="dirlist">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">调用目录：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <select name="dirs[]" size="6" multiple="multiple" class="fmInput" id="dirs[]">
+                  <!--{section name=loop loop=$news_dir_list}-->
+                  <option value="<!--{$news_dir_list[loop].id}-->" <!--{if $news_dir_list[loop].dc==1}-->selected="selected" <!--{/if}-->><!--{$news_dir_list[loop].cn_title}--></option><!--{/section}-->
+                </select>
+              </div></td>
+            </tr>
+
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">是否显示：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                   <select name="available" class="fmInput" id="available">
+                  <option value="1" <!--{if $edit.available==1}-->selected<!--{/if}-->>显示</option>
+                  <option value="0" <!--{if $edit.available==0}-->selected<!--{/if}-->>不显示</option>
+                </select>
+              </div></td>
+            </tr>
+
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">代码说明：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <textarea name="content" cols="38" rows="4" class="fmInput" id="content"><!--{$edit.content}--></textarea>
+              </div></TD>
+            </TR>
+
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="left">
+  <input name="提交" type=submit class=fmButton value="确认" />
+  &nbsp;
+  <input type=RESET value="重置" class=fmButton />
+              </div></TD>
+            </TR>
+          </TABLE></TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必上传新闻目录标签演示图片。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ Processed in  <!--{$ptime}--> second(s) </font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</BODY></HTML>

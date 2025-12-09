@@ -1,0 +1,22 @@
+<!--{setconf title="团队列表" pic="images/team.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.team_list{ width:100%; float:left;}
+.team_list ul{ width:100%;}
+.team_list ul li{ width:23%; float:left; margin:1% 2% 1% 0; text-align:center; line-height:160%; font-size:12px;}
+.team_list ul li img{ max-width:100%; display:block; clear:both; margin:0 auto; padding:1px; border:1px solid #ccc;}
+.team_list ul li .singleline{ width:100%; padding-top:6px;height:40px; overflow:hidden;}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="team_list">
+<ul>
+<!--{section name=loop loop=$prolist}-->
+<li><a href="<!--{$prolist[loop].myurl}-->"><img src="<!--{insert name="tool_image" width=180 height=240 filename=$prolist[loop].pic}-->"/></a>
+<div class="singleline"><a href="<!--{$prolist[loop].myurl}-->"><strong><!--{$prolist[loop].title}--></strong></a>
+<!--{insert name="get_parms" did=$prolist[loop].id langs=$language exid=2 assign="othername"}-->
+<Br /><!--{insert name="get_parms" did=$prolist[loop].id langs=$language exid=2 istitle=true}-->: <!--{$othername}-->
+</div>
+</li>
+<!--{/section}-->
+</ul>
+</div>
+<!--{include file="moudel/system/fpage.html"}-->

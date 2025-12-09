@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc><!--{$root}-->/</loc>
+<lastmod><!--{$smarty.now|date_format:'%Y-%m-%d'}--></lastmod>
+<changefreq>daily</changefreq>
+<priority>1.0</priority>
+</url>
+<!--{section name=loop loop=$product_dir}-->
+<url>
+<loc><!--{$product_dir[loop].route}--></loc>
+<lastmod><!--{$smarty.now|date_format:'%Y-%m-%d'}--></lastmod>
+<changefreq>1.0</changefreq>
+</url><!--{section name=loop2 loop=$product_dir[loop].dlist}-->
+
+<url>
+<loc><!--{$product_dir[loop].dlist[loop2].route}--></loc>
+<lastmod><!--{$smarty.now|date_format:'%Y-%m-%d'}--></lastmod>
+<changefreq>1.0</changefreq>
+</url><!--{/section}-->
+<!--{/section}-->
+</urlset>

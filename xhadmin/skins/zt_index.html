@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>后台管理</title>
+<script language="javascript" src="../include/ajax/jquery.pack.js"></script>
+<script language="javascript" type="text/javascript"> 
+// 加载后执行的代码
+$(document).ready(function() {
+	$(".username").focus();  
+});
+function regetImage(obj) {
+    var today = new Date();
+	var today_ms = ""
+		+ today.getFullYear() + (today.getMonth() + 1) + today.getDate()
+		+ today.getMinutes() + today.getSeconds() + today.getMilliseconds();
+    obj.src = '../include/auth/getimage.php?' + today_ms;
+}
+</script>
+<style type="text/css">
+<!--
+body {
+	background-color: #FFFFFF;
+	margin: 10px;
+}
+A:link {
+	COLOR: #333333; TEXT-DECORATION: underline
+}
+A:visited {
+	COLOR: #444444; TEXT-DECORATION: underline}
+A:hover {
+	COLOR: #777777; TEXT-DECORATION: underline
+}
+input {
+	font-size: 12px;
+	border: 1px solid #77B8D4;
+	color: #519ABA;
+}
+.txt {
+	FONT-SIZE: 9pt;
+	LINE-HEIGHT: normal;
+	color: #333333;
+}
+-->
+</style>
+</head>
+
+<body>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="40">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="358"><table width="800" border="0" align="center" cellpadding="0" cellspacing="0">
+      <tr>
+        <td width="800" height="408" valign="top" background="skins/default/images/login.jpg">
+		<form name="loginform" id="loginform" action="index.php?act=login" method="post">
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td height="140">&nbsp;</td>
+            <td height="140">&nbsp;</td>
+            <td width="23%" rowspan="4" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td height="140">&nbsp;</td>
+              </tr>
+              <tr>
+                <td height="85"><img src="skins/default/images/kong.gif" width="90" height="83" border="0" usemap="#Map" /></td>
+              </tr>
+            </table></td>
+          </tr>
+          <tr>
+            <td width="57%">&nbsp;</td>
+            <td width="20%" height="30"><input name="username" id="username" type="text"  style="width:106px" onFocus="this.select()" value="<!--{$smarty.cookies.username}-->" size="15" class="username"/></td>
+            </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td height="30"><input name="password" type="password" id="password" style="width:106px" onFocus="this.select()" value="<!--{$smarty.cookies.password}-->" size="15"/></td>
+            </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td height="30"><input name="validate" type="text" id="validate" style="width:106px" onFocus="this.select()" value="<!--{if $auth==1}-->验证码<!--{else}-->无需验证码<!--{/if}-->" size="15" onKeyDown="if (event.keyCode==13)loginform.submit()"/></td>
+            </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td height="29">&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td height="30"><!--{if $auth==1}--><img src="../include/auth/getimage.php" style="cursor: 'pointer';" onClick="regetImage(this);" alt="如果看不清楚验证码，可以点击更换新的验证码。" /><!--{/if}--></td>
+            <td>&nbsp;</td>
+          </tr>
+        </table>
+		</form>
+		</td>
+      </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td height="50"><div align="center">
+      <div id="footer">
+        <p class="txt" id="copyright">© Powered by <a href="http://www.020jt.com" target="_blank">020jt.com</a>. 2004-2007, All Rights   Reserved.</p>
+      </div>
+    </div></td>
+  </tr>
+</table>
+
+<map name="Map" id="Map">
+<area shape="circle" coords="44,42,41" onClick="javascript:loginform.submit();" href="#"/>
+</map></body>
+</html>

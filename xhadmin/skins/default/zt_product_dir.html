@@ -1,0 +1,1066 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<!--根据用户选择是否调用可视化代码库-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<!--根据用户选择是否调用可视化代码库-->
+<script type="text/javascript" src="js/ZeroClipboard.js"></script>
+<SCRIPT language=JavaScript>
+var extendval='';
+
+function CheckAll(form){
+	for (var i=0;i<form.elements.length-5;i++){
+		var e = form.elements[i];
+		e.checked == true ? e.checked = false : e.checked = true;
+	}
+}
+-->
+</SCRIPT>
+<script language="javascript">
+function show(obj,txt,page){
+
+$(obj).parent().siblings('.load_ajax').html('<img src="images/ui-anim_basic_16x16.gif">');
+if(typeof(page) == "undefined"){
+type=$("#type").val();
+}else{
+type=page;
+}
+$.ajax({
+type: "POST",
+url: "product_dir.php?act=tempalte&offset="+txt+"&type="+type,
+data: "",
+success: function(msg){
+$(obj).parent().siblings('.load_ajax').html(msg);
+htmlfile=$("#"+txt).val();
+$("input[type=radio][name='"+txt+"audio'][value='"+htmlfile+"']").attr("checked",'checked');
+}
+});
+}
+
+function fill_input(obj,tar){
+$('#'+tar).val($(obj).val());
+}
+</script>
+</HEAD>
+<BODY>
+
+
+
+
+
+<div class="col-xs-12 col-lg-10">
+<ul class="nav nav-tabs">
+<li <!--{if $act!="create"}-->class="active"<!--{/if}-->><a href="product_dir.php?act=list">管理</a></li>
+<!--{if $admin==1}--><li <!--{if $act=="create"}-->class="active"<!--{/if}-->><a href="product_dir.php?act=create">添加</a></li><!--{/if}-->
+</ul>
+
+
+
+<!--{if $act=="create"}-->
+<script language="javascript" src="js/jquery-1.83.js"></script>
+<form id="defaultForm" name="create" enctype="multipart/form-data" method="post" action="product_dir.php?act=createsave" onSubmit="return echeck()">
+<input name="did" type="hidden" id="did" value="<!--{$did}-->" />
+<!--{if $did>0}--><input name="csvparm" type="hidden" id="csvparm" value="<!--{$csvparm}-->" /><!--{/if}-->
+
+<div class="panel panel-default">
+<div class="panel-heading">添加信息目录</div>
+<div class="panel-body">
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">上级目录</label>
+<div class="col-sm-9 col-xs-12">
+<!--{if $did!=""}-->
+<!--{$cn_title}-->
+<!--{else}-->
+<input name="did" type="hidden" id="did" value="<!--{$did}-->" />
+<select name="did"  class="form-control" id="did">
+<option value="0" <!--{if $edit.did==0}-->selected<!--{/if}-->>根目录</option>
+<!--{$product_dir_top}-->
+</select>
+<!--{/if}-->
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix hide">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">选择模型</label>
+<div class="col-sm-3">
+<select name="type" class="form-control" id="type" onchange="hidesome()">
+<option value="info" <!--{if $type=='info'}-->selected<!--{/if}-->>单页</option>
+<option value="news" <!--{if $type=='news'}-->selected<!--{/if}-->>新闻</option>
+<option value="pic" <!--{if $type=='pic'}-->selected<!--{/if}-->>图片</option>
+<option value="down" <!--{if $type=='down'}-->selected="selected"<!--{/if}-->>下载</option>
+</select>
+</div>
+<!--{if $edit.did==0}-->
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">导航二级</label>
+<div class="col-sm-3">
+<select name="showsub" class="form-control" id="showsub">
+<option value="0" >否</option>
+<option value="1" selected>是</option>
+</select>
+</div>
+<!--{/if}-->
+<div class="form-group clearfix  <!--{if !$admin}-->hide<!--{/if}-->" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">开启图片集：</label>
+
+<div class="col-sm-3">
+<select name="ispics" class="form-control" id="ispics">
+<option value="0" <!--{if $ispics=='0'}-->selected="selected"<!--{/if}-->>否</option>
+<option value="1" <!--{if $ispics=='1'}-->selected="selected"<!--{/if}-->>是</option>
+</select>
+
+<span class="help-block"></span>
+</div>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="cn_title" type="text" class="form-control" id="cn_title"  value="<!--{$edit.cn_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="tk_title" type="text" class="form-control" id="tk_title"  value="<!--{$edit.tk_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="en_title" type="text" class="form-control" id="en_title" value="<!--{$edit.en_title}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">路由设置：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<!--{if $did!=""}--><span class="input-group-addon" id="prefix"><!--{$prefix}--></span><!--{/if}-->
+<input name="route" type="text" class="form-control" id="route"  value="<!--{$edit.route}-->"  />
+<span class="input-group-addon curpoint" id="copy_button" data-clipboard-text=""  >复制</span>
+</div>
+<span class="help-block">留空则自动生成</span>
+</div>
+</div>
+<script type="text/javascript">
+$(function() {
+	var client = new ZeroClipboard($("#copy_button") );
+	client.on( "ready", function( readyEvent ) {
+	  client.on( "beforecopy", function( event ) {
+prefix=$("#prefix").html();prefix=(typeof(prefix) == 'undefined')?"":prefix;
+route=$("#route").val();route=(typeof(route) == 'undefined')?"":route;
+if(route!=''){
+$("#copy_button").attr("data-clipboard-text",window.location.protocol+"//"+window.location.host+"/"+prefix+route);
+}else{
+$("#copy_button").attr("data-clipboard-text","");
+}
+	  });
+	  client.on( "aftercopy", function( event ) {
+		  if(route){
+		  alert("成功复制到粘贴版："+$("#copy_button").attr("data-clipboard-text"));
+		  }else{
+		  alert("路由未设置，复制失败");
+		  }
+	  } );
+	} );
+});
+</script>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">跳转链接：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="url" type="text" class="form-control" id="url"  value="<!--{$edit.url}-->"  />
+<span class="help-block">不需跳转请留空</span>
+</div>
+</div>
+
+
+<span id="mod_extend ">
+<div class="form-group hide" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">封面页：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="extend" type="text" class="form-control" id="extend"  value="<!--{$extend}-->"  />
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+
+<span id="mod_pagepage">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">内容页：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="pagepage" type="text" class="form-control" id="pagepage"  value="<!--{$pagepage}-->"   />
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+
+
+
+<span id="mod_pagesize">
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">列表分页：</label>
+<div class="col-sm-2">
+<div class="input-group">
+<input name="pagesize" type="text" class="form-control" id="pagesize"  value="<!--{$edit.pagesize}-->"   /><span class="input-group-addon">/页</span>
+</div>
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+
+
+<span id="mod_addonselect">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">左侧挂接</label>
+<div class="col-sm-9 col-xs-12">
+<select name="addons" class="form-control" onchange="inputchang();">	
+<option  value="0" >请选择</option>                  
+<!--{$product_dir_addons}-->
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">排序：</label>
+<div class="col-sm-3">
+<input name="compositor" type="text" class="form-control" id="compositor" value="0"  />
+<span class="help-block">升序排列,支持负数</span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">是否显示</label>
+<div class="col-sm-9 col-xs-12">
+<select name="available"  class="form-control" id="available">
+<option value="1" selected>显示</option>
+<option value="0" >不显示</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">目录图片：</label>
+<!--{include file="model/uploadfile.html" offset="pic" showpic=true}-->
+</div>
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">小图片：</label>
+<!--{include file="model/uploadfile.html" offset="smpic" showpic=true}-->
+</div>
+<!--{if $setup.phone}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手机端封面图：</label>
+<!--{include file="model/uploadfile.html" offset="phonepic" showpic=true}-->
+</div>
+<!--{/if}-->
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">说明介绍： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="cn_bewrite" style="height:150px;" name="cn_bewrite" class="form-control" cols="60"><!--{$edit.cn_bewrite}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">说明介绍： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="tk_bewrite" style="height:150px;" name="tk_bewrite" class="form-control" cols="60"><!--{$edit.tk_bewrite}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">说明介绍： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="en_bewrite" style="height:150px;" name="en_bewrite" class="form-control" cols="60"><!--{$edit.en_bewrite}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">详细内容： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="cn_content" cols="50" rows="4" class="fmInput" id="cn_content"><!--{$edit.cn_content}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">详细内容： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="tk_content" cols="50" rows="4" class="fmInput" id="tk_content"><!--{$edit.tk_content}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">详细内容： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="en_content" cols="50" rows="4" class="fmInput" id="en_content"><!--{$edit.en_content}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+
+<!--{if $setup.phone or $setup.mip_active}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手机端内容： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="cn_mob_content" cols="50" rows="6" class="form-control" id="ename4" style="width:320"><!--{$edit.cn_mob_content}--></textarea>
+<span class="help-block">留空即调用具体内容</span>
+</div>
+</div>
+<script language="javascript">
+extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="cn_mob_content"]';
+</script>
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手机端内容： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="tk_mob_content" cols="50" rows="6" class="form-control" id="ename4" style="width:320"><!--{$edit.tk_mob_content}--></textarea>
+<span class="help-block">留空即调用具体内容</span>
+</div>
+</div>
+<script language="javascript">
+extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="tk_mob_content"]';
+</script>
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手机端内容： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="en_mob_content" cols="50" rows="6" class="form-control" id="ename4" style="width:320"><!--{$edit.en_mob_content}--></textarea>
+<span class="help-block">留空即调用具体内容</span>
+</div>
+</div>
+<script language="javascript">
+extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="en_mob_content"]';
+</script>
+<!--{/if}-->
+
+<!--{/if}-->
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">SEO设置： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+标题:<input name="cn_seo_title" type="text" class="form-control" id="cn_seo_title" size="50" value="<!--{$edit.cn_seo_title}-->" /><Br />
+关键字:<input name="cn_seo_keyword" type="text" class="form-control" id="cn_seo_keyword" size="50" value="<!--{$edit.cn_seo_keyword}-->" /><Br />
+描述:<input name="cn_seo_desc" type="text" class="form-control" id="cn_seo_desc" size="50" value="<!--{$edit.cn_seo_desc}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<!--{if $tk==1}-->
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">SEO设置： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+标题:<input name="tk_seo_title" type="text" class="form-control" id="tk_seo_title" size="50" value="<!--{$edit.tk_seo_title}-->" /><Br />
+关键字:<input name="tk_seo_keyword" type="text" class="form-control" id="tk_seo_keyword" size="50" value="<!--{$edit.tk_seo_keyword}-->" /><Br />
+描述:<input name="tk_seo_desc" type="text" class="form-control" id="tk_seo_desc" size="50" value="<!--{$edit.tk_seo_desc}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">SEO设置： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+标题:<input name="en_seo_title" type="text" class="form-control" id="en_seo_title" size="50" value="<!--{$edit.en_seo_title}-->" /><Br />
+关键字:<input name="en_seo_keyword" type="text" class="form-control" id="en_seo_keyword" size="50" value="<!--{$edit.en_seo_keyword}-->" /><Br />
+描述:<input name="en_seo_desc" type="text" class="form-control" id="en_seo_desc" size="50" value="<!--{$edit.en_seo_desc}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $form_list}-->
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">表单设置 </label>
+<div class="col-sm-3">
+<select name="addform" class="form-control" id="addform">
+<option value="">请选择</option>
+<!--{section name=loop loop=$form_list}-->
+<option value="<!--{$form_list[loop].fid}-->" <!--{if $edit.addform==$form_list[loop].fid}-->selected<!--{/if}-->><!--{$form_list[loop].cn_fname}--></option>
+<!--{/section}-->
+</select>
+</div>
+</div>
+<!--{/if}-->
+
+
+
+
+
+
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="reset" class="btn btn-danger" value="重置" /> 
+</div>
+</form>
+
+
+<!--{/if}-->
+<!--{if $act=="list"}-->
+<!--{if $admin==1}-->
+<div class="input-group clearfix form-group">
+<a class="btn btn-primary" href="product_dir.php?act=create"><i class="fa fa-plus"></i> 添加顶级栏目</a>
+</div>
+<!--{/if}-->
+<div class="main">
+<link rel="stylesheet" type="text/css" href="css/github-dark.css" media="screen">
+<style type="text/css">
+	html, body, ul, li { margin:0; padding:0; }
+	ul, li { list-style-type:none; }
+	ul.sTree, ul{ padding:0px; }
+	ul.sTree2 li,ul#sortableListsBase li{ padding-left:50px; margin:10px 0px; border:1px solid #ccc;}
+	ul#sortableListsBase li{}
+	li div { padding:7px;  Nborder:1px solid #3f3f3f; }
+	li, ul, div { border-radius: 3px; }
+	.red { background-color:#ff9999; }
+	.blue { background-color:#aaaaff;}
+	.green { background-color:#99ff99; }
+	.gree2 { background-color:#bbffbb; }
+	.yellow { background-color:#ff8; }
+	.brown { background-color:#c26b2b; }
+	.pT20 { padding-top:20px; }
+	.pV10 { padding-top:10px; padding-bottom:10px; }
+	.dN { display:none; }
+	.zI1000 { z-index:1000; }
+	.c1 { color:#b5e853; }
+	.c2 { color:#63c0f5; }
+	.c3 { color: #f77720; }
+	.c4 { color: #888; }
+	.bgC1 { background-color:#ccc; }
+	.bgC2 { background-color:#ff8; }
+	.small1 { font-size:0.8em; }
+	.small2 { font-size:0.7em; }
+	.small3 { font-size:0.6em; }
+	.tAR { text-align:right; }
+	.clear { clear:both; }
+	img.descPicture { display:block; width:100%; margin:0 7px 30px 0; float:left; cursor:pointer; /*transition: all 0.5s ease;*/ }
+	img.descPicture.descPictureClose { width:150px; }
+	#sTree2 { margin:10px auto; }
+	span.fright{ float:right;}
+
+    .fa-exchange{ cursor:pointer;}
+
+</style>
+
+
+<script src="js/jquery-sortable-lists-mobile.js"></script>
+<script type="text/javascript">
+var isalert=true;
+$(function()
+{
+	var options = {
+			placeholderCss: {'background-color': '#ff8'},
+			hintCss: {'background-color':'#bbf'},
+			isAllowed: function(cEl, hint, target)
+			{
+				if(hint.parents('li').first().data('module') === 'c')
+				{
+					hint.css('background-color', '#ff9999');
+					return false;
+				}
+				else
+				{
+					hint.css('background-color', '#99ff99');
+					return true;
+				}
+			},
+ignoreClass: 'clickable',
+	
+		onChange: function(cEl)
+	{
+	if(cEl.parents("li").hasClass("idtruee")){
+	cEl.attr("data-module","c");
+	}else{
+	cEl.attr("data-module","");
+	}
+prev=((typeof(cEl.prev().children().children().children(".orders").val()) == 'undefined')?"0":cEl.prev().children().children().children(".orders").val());
+next=((typeof(cEl.next().children().children().children(".orders").val()) == 'undefined')?"0":cEl.next().children().children().children(".orders").val());
+deval=cEl.children().children().children(".orders").val();
+
+cEl.children().children().children(".orders").val(Math.round((parseInt(next)+parseInt(prev))/2));
+if(prev==0) cEl.children().children().children(".orders").val(parseInt(next)-500);
+if(next==0) cEl.children().children().children(".orders").val(parseInt(prev)+500);
+if(prev==0 && next==0) cEl.children().children().children(".orders").val(Math.round(parseInt(deval)));
+
+
+
+
+thiid=((typeof(cEl.parent().parent().children().children().children(".thiid").val()) == 'undefined')?"0":cEl.parent().parent().children().children().children(".thiid").val());
+cEl.children().children().children(".didnum").val(thiid);
+//alert(cEl.parent().find(".thiid").val());
+//alert(cEl.find(".thiid").val());
+//thiid=((typeof(cEl.parent("").find(".orders").val()) == 'undefined')?"0":cEl.prev().find(".orders").val());
+
+
+if(isalert){
+ alert('调整栏目后，需要选中页面下面的“排序”，并提交服务器!');
+ isalert=false;
+}
+//alert($(cEl).parents("li").parents("li").attr("class"));
+	},
+			opener: {
+				 active: true,
+				 close: 'images/Remove2.png',
+				 open: 'images/Add2.png',
+				 openerCss: {
+					 'display': 'inline-block',
+					 'width': '18px',
+					 'height': '18px',
+					 'float': 'left',
+					 'margin-left': '-35px',
+					 'margin-right': '5px',
+					 'background-position': 'center center',
+					 'background-repeat': 'no-repeat'
+				 },
+				 openerClass: ''
+			}
+		},
+
+		sWrapper = $('#settingsWrapper');
+$("#main_content").find("li.sortableListsOpen").parents("li.clickable").addClass("sortableListsOpen");
+	$('#sTree2').sortableLists(options);
+
+});
+</script>
+				
+<form action="product_dir.php?act=groupconfirm&url=<!--{$url}-->" method=post>
+<section id="main_content">
+	<ul class="sTree2 listsClass" id="sTree2">
+	 <!--{$product_dir_list}-->
+	</ul>
+</section>
+<input name="button" type="button" class="btn btn-primary col-lg-1" value="全选"  onclick='CheckAll(this.form,4)'>
+<input type="submit" class="btn btn-danger" value="提交" /> 
+<input type="radio" name="operation" value="available"/><font color="#0066ff"> 显示</font>
+<input name="operation" type="radio" value="del"  /><font color="#FF5B5B"> 删除</font>
+<input name="operation" type="radio" value="compositor" checked="checked"   /><font color="#CCCC66"> 排序</font>
+</form>
+</div>
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+
+<script language="javascript" src="js/jquery-1.83.js"></script>
+
+<form id="defaultForm" name="edit" enctype="multipart/form-data" method="post" action="product_dir.php?act=editsave&url=<!--{$url}-->" onSubmit="return echeck()">
+<input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+<div class="panel panel-default">
+<div class="panel-heading">编辑信息目录</div>
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">上级目录</label>
+<div class="col-sm-9 col-xs-12">
+
+<select name="did"  class="form-control" id="did">
+<option value="0" <!--{if $edit.did==0}-->selected<!--{/if}-->>根目录</option>
+<!--{$product_dir_top}-->
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">选择模型</label>
+<div class="col-sm-3">
+<select name="type" class="form-control" id="type" onchange="hidesome()">
+<option value="info" <!--{if $edit.type=='info'}-->selected<!--{/if}-->>单页</option>
+<option value="news" <!--{if $edit.type=='news'}-->selected<!--{/if}-->>新闻</option>
+<option value="pic" <!--{if $edit.type=='pic'}-->selected<!--{/if}-->>图片</option>
+<option value="down" <!--{if $edit.type=='down'}-->selected="selected"<!--{/if}-->>下载</option>
+</select>
+</div>
+<!--{if $edit.did==0}-->
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">导航二级</label>
+<div class="col-sm-3">
+<select name="showsub" class="form-control" id="showsub">
+<option value="0" <!--{if $edit.showsub=='0'}-->selected="selected"<!--{/if}-->>否</option>
+<option value="1" <!--{if $edit.showsub=='1'}-->selected="selected"<!--{/if}-->>是</option>
+</select>
+</div>
+<!--{/if}-->
+</div>
+
+
+
+<div class="form-group clearfix  <!--{if !$admin}-->hide<!--{/if}-->" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">开启图片集：</label>
+
+<div class="col-sm-3">
+<select name="ispics" class="form-control" id="ispics">
+<option value="0" <!--{if $edit.ispics=='0'}-->selected="selected"<!--{/if}-->>否</option>
+<option value="1" <!--{if $edit.ispics=='1'}-->selected="selected"<!--{/if}-->>是</option>
+</select>
+
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+</span>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="cn_title" type="text" class="form-control" id="cn_title"  value="<!--{$edit.cn_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="tk_title" type="text" class="form-control" id="tk_title"  value="<!--{$edit.tk_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="en_title" type="text" class="form-control" id="en_title" value="<!--{$edit.en_title}-->"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">路由设置：</label>
+
+
+
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<!--{if $edit.prefix}--><span class="input-group-addon" id="prefix"><!--{$edit.prefix}--></span><!--{/if}-->
+<input name="route" type="text" class="form-control" id="route"  value="<!--{$edit.route}-->"  />
+<span class="input-group-addon curpoint" id="copy_button" data-clipboard-text=""  >复制</span>
+</div>
+<span class="help-block">留空则自动生成</span>
+</div>
+</div>
+
+<script type="text/javascript">
+$(function() {
+	var client = new ZeroClipboard($("#copy_button") );
+	client.on( "ready", function( readyEvent ) {
+	  client.on( "beforecopy", function( event ) {
+prefix=$("#prefix").html();prefix=(typeof(prefix) == 'undefined')?"":prefix;
+route=$("#route").val();route=(typeof(route) == 'undefined')?"":route;
+if(route!=''){
+$("#copy_button").attr("data-clipboard-text",window.location.protocol+"//"+window.location.host+"/"+prefix+route);
+}else{
+$("#copy_button").attr("data-clipboard-text","");
+}
+	  });
+	  client.on( "aftercopy", function( event ) {
+		  if(route){
+		  alert("成功复制到粘贴版："+$("#copy_button").attr("data-clipboard-text"));
+		  }else{
+		  alert("路由未设置，复制失败");
+		  }
+	  } );
+	} );
+});
+</script>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">跳转链接：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="url" type="text" class="form-control" id="url"  value="<!--{$edit.url}-->"  />
+<span class="help-block">不需跳转请留空</span>
+</div>
+</div>
+
+
+
+
+<span id="mod_extend">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">封面页：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<input name="extend" type="text" class="form-control" id="extend"  value="<!--{$edit.extend}-->" />
+<!--{if $admin}--><span class="input-group-addon curpoint"  onclick="show($('#extend'),'extend')" >模型库</span><!--{/if}-->
+</div>
+<input type="checkbox" name="extend_sub" value="1"> 继承到同类型子类
+<div class="input-group load_ajax" style="margin-top:.5em;"></div>
+</div>
+
+
+
+<span class="help-block"></span>
+</div>
+</span>
+
+<span id="mod_pagepage">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">内容页：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<input name="pagepage" type="text" class="form-control" id="pagepage"  value="<!--{$edit.pagepage}-->" />
+<!--{if $admin}--><span class="input-group-addon curpoint" onclick="show($('#pagepage'),'pagepage','page')"  >模型库</span><!--{/if}-->
+</div>
+<input type="checkbox" name="pagepage_sub" value="1"> 继承到同类型子类
+<div class="input-group load_ajax" style="margin-top:.5em;"></div>
+<span class="help-block"></span>
+</div>
+</div>
+
+<!--{if $upload_by_csv}-->
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">CSV参数：</label>
+<div class="col-sm-9 col-xs-12">
+<!--{foreach from=$csvtitle item=newview name=foo}-->
+<label class="checkbox-inline"><input name="csvparm[]" <!--{if $newview.allow==1}-->checked="checked"<!--{/if}--> type="checkbox"  value="<!--{$newview.name}-->"><!--{$newview.title}--></label>
+<!--{/foreach}-->
+<span class="help-block"></span>
+</div>
+</div>
+ 
+<!--{/if}-->
+</span>
+
+
+
+<span id="mod_pagesize">
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">列表分页：</label>
+<div class="col-sm-2">
+<div class="input-group">
+<input name="pagesize" type="text" class="form-control" id="pagesize"  value="<!--{$edit.pagesize}-->"   /><span class="input-group-addon">/页</span>
+</div>
+<input type="checkbox" name="pagesize_sub"> 继承到所有子类
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+
+<span id="mod_addonselect">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">左侧挂接</label>
+<div class="col-sm-9 col-xs-12">
+<select name="addons" class="form-control" onchange="inputchang();">	
+<option  value="0" >请选择</option>  <!--{$product_dir_addons}-->
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">排序：</label>
+<div class="col-sm-3">
+<input name="compositor" type="text" class="form-control" id="compositor" value="<!--{$edit.compositor}-->"  />
+<span class="help-block">升序排列,支持负数</span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">是否显示</label>
+<div class="col-sm-9 col-xs-12">
+<select name="available"  class="form-control" id="available">
+<option value="1" <!--{if $edit.available==1}-->selected<!--{/if}-->>显示</option>
+<option value="0" <!--{if $edit.available==0}-->selected<!--{/if}-->>不显示</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">目录图片：</label>
+<!--{include file="model/uploadfile.html" offset="pic" showpic=true}-->
+</div>
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">小图片：</label>
+<!--{include file="model/uploadfile.html" offset="smpic" showpic=true}-->
+</div>
+<!--{if $setup.phone}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手机端封面图：</label>
+<!--{include file="model/uploadfile.html" offset="phonepic" showpic=true}-->
+</div>
+<!--{/if}-->
+
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">说明介绍： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="cn_bewrite" style="height:150px;" name="cn_bewrite" class="form-control" cols="60"><!--{$edit.cn_bewrite}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">说明介绍： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="tk_bewrite" style="height:150px;" name="tk_bewrite" class="form-control" cols="60"><!--{$edit.tk_bewrite}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">说明介绍： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="en_bewrite" style="height:150px;" name="en_bewrite" class="form-control" cols="60"><!--{$edit.en_bewrite}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">详细内容： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="cn_content" cols="50" rows="4" class="fmInput" id="cn_content"><!--{$edit.cn_content}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">详细内容： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="tk_content" cols="50" rows="4" class="fmInput" id="tk_content"><!--{$edit.tk_content}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">详细内容： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="en_content" cols="50" rows="4" class="fmInput" id="en_content"><!--{$edit.en_content}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $setup.phone or $setup.mip_active}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手机端内容： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="cn_mob_content" cols="50" rows="6" class="form-control" id="ename4" style="width:320"><!--{$edit.cn_mob_content}--></textarea>
+<span class="help-block">留空即调用具体内容</span>
+</div>
+</div>
+<script language="javascript">
+extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="cn_mob_content"]';
+</script>
+
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手机端内容： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="tk_mob_content" cols="50" rows="6" class="form-control" id="ename4" style="width:320"><!--{$edit.tk_mob_content}--></textarea>
+<span class="help-block">留空即调用具体内容</span>
+</div>
+</div>
+<script language="javascript">
+extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="tk_mob_content"]';
+</script>
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手机端内容： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="en_mob_content" cols="50" rows="6" class="form-control" id="ename4" style="width:320"><!--{$edit.en_mob_content}--></textarea>
+<span class="help-block">留空即调用具体内容</span>
+</div>
+</div>
+<script language="javascript">
+extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="en_mob_content"]';
+</script>
+<!--{/if}-->
+<!--{/if}-->
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">SEO设置： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+标题:<input name="cn_seo_title" type="text" class="form-control" id="cn_seo_title" size="50" value="<!--{$edit.cn_seo_title}-->" /><Br />
+关键字:<input name="cn_seo_keyword" type="text" class="form-control" id="cn_seo_keyword" size="50" value="<!--{$edit.cn_seo_keyword}-->" /><Br />
+描述:<input name="cn_seo_desc" type="text" class="form-control" id="cn_seo_desc" size="50" value="<!--{$edit.cn_seo_desc}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<!--{if $tk==1}-->
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">SEO设置： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+标题:<input name="tk_seo_title" type="text" class="form-control" id="tk_seo_title" size="50" value="<!--{$edit.tk_seo_title}-->" /><Br />
+关键字:<input name="tk_seo_keyword" type="text" class="form-control" id="tk_seo_keyword" size="50" value="<!--{$edit.tk_seo_keyword}-->" /><Br />
+描述:<input name="tk_seo_desc" type="text" class="form-control" id="tk_seo_desc" size="50" value="<!--{$edit.tk_seo_desc}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">SEO设置： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+标题:<input name="en_seo_title" type="text" class="form-control" id="en_seo_title" size="50" value="<!--{$edit.en_seo_title}-->" /><Br />
+关键字:<input name="en_seo_keyword" type="text" class="form-control" id="en_seo_keyword" size="50" value="<!--{$edit.en_seo_keyword}-->" /><Br />
+描述:<input name="en_seo_desc" type="text" class="form-control" id="en_seo_desc" size="50" value="<!--{$edit.en_seo_desc}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+<!--{if $form_list}-->
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">表单设置 </label>
+<div class="col-sm-3">
+<select name="addform" class="form-control" id="addform">
+<option value="">请选择</option>
+<!--{section name=loop loop=$form_list}-->
+<option value="<!--{$form_list[loop].fid}-->" <!--{if $edit.addform==$form_list[loop].fid}-->selected<!--{/if}-->><!--{$form_list[loop].cn_fname}--></option>
+<!--{/section}-->
+</select>
+</div>
+</div>
+<!--{/if}-->
+
+
+
+
+
+
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="reset" class="btn btn-danger" value="重置" /> 
+</div>
+</form>
+
+<!--{/if}-->
+<!--{if $act=="view"}-->
+<!--{/if}-->
+
+</div>
+
+<script language="javascript">
+function hidesome(){
+$('.load_ajax').html('');
+typeid=$("#type").val();
+if(typeid=='info'){
+$("#mod_pagesize,#mod_pagepage").hide();
+}else{
+$("#mod_pagesize,#mod_pagepage").show();
+}
+}
+hidesome();
+</script>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

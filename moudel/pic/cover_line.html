@@ -1,0 +1,37 @@
+<!--{setconf title="(封面)单行介绍页" pic="images/cover_line.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.coverline{ width:100%;}
+.coverline,.coverline a{ color:#80584C;}
+.covercenter{position:relative;width:100%; float:left; background:#E5DBCF; margin:1% 0;}
+.coverline .cleft{ width:38%; margin-right:2%; float:left;}
+.coverline .cleft img{ max-width:100%;}
+.coverline .cright{ float:right; width:58%; padding-right:2%; line-height:160%;font-size:14px;}
+.coverline .cright .go{ position:absolute; right:0; bottom:0;}
+.coverline .cright h1{margin:0; padding:0; padding:2% 0; display:block; clear:both; font-weight:700;}
+.coverline .cright h1 a{font-size:24px; }
+.subcover{ font-size:12px; font-weight:normal; display:block; clear:both; padding:1% 0;}
+.subcover b{ float:left;}
+.subcover .sublist{ float:left;}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="coverline">
+<!--{section name=loop loop=$nextcat}-->
+<div class="covercenter">
+<div class="cleft">
+<a href="<!--{$nextcat[loop].route}-->"><img src="<!--{insert name="tool_image" width=400 height=218 filename=$nextcat[loop].pic}-->"/></a>
+</div>
+<div class="cright">
+<h1><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].title}--></a></h1>
+<!--{$nextcat[loop].bewrite|nl2br}-->
+<!--{insert assign="artvalue" name="getlist" type="list" pid=$nextcat[loop].id}-->
+<!--{if $artvalue}-->
+<div class="subcover">
+<b><!--{$lang.sys_moresub}--></b>
+<div class="sublist"><!--{foreach from=$artvalue item=newview name=foo}--><a href="<!--{$newview.route}-->"><!--{$newview.title}--></a><!--{if !$smarty.foreach.foo.last}--> | <!--{/if}--><!--{/foreach}--></div>
+</div>
+<!--{/if}-->
+<a href="<!--{$nextcat[loop].route}-->"><img class="go" src="<!--{$root}-->/images/system/covergo.png"></a>
+</div>
+</div>
+<!--{/section}-->
+</div>

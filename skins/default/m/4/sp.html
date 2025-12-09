@@ -1,0 +1,15 @@
+<!--{section name=loop loop=$prolist}-->
+
+
+<li><div class="homeProul_01">
+                    <div class="homeProul_mobile"><!--{$prolist[loop].title|span}--></div>
+                    <div class="homeProul_address"><!--{$prolist[loop].nationid|del}--><!--{$prolist[loop].top_title|default:$prolist[loop].d_title}--></div>
+                    <div class="homeProul_price"><!--{if $prolist[loop].showpe}-->卡费：<span>￥<!--{$prolist[loop].price1}--></span>&nbsp;&nbsp;话费：<samp>￥<!--{$prolist[loop].price2}--></samp><br />
+预存款：<samp>￥<!--{$prolist[loop].price3}--></samp>
+					<!--{/if}--></div>
+                </div>
+                <div class="homeProul_02"><div class="homeProul_mobile2"><!--{$prolist[loop].title|span}--></div>
+                    <div class="homeProul_tk"><a href="<!--{$prolist[loop].myurl}-->" class="homeProul_gm"><img src="<!--{$root}-->/m/4/img/407.png"/>预约</a>
+                    <a href="javascript:void();" class="homeProul_sc  listProul_sc<!--{$prolist[loop].id}-->" onclick="setcardsc(this,<!--{$prolist[loop].id}-->,'<!--{$prolist[loop].title}-->','<!--{$prolist[loop].top_id-584}-->','<!--{$prolist[loop].myurl}-->')"><img onload="ResultIscardsc(this,<!--{$prolist[loop].id}-->)" src="<!--{$root}-->/m/4/img/329.png"/>收藏</a></div>
+                </div></li>		
+<!--{/section}-->

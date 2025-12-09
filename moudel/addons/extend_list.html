@@ -1,0 +1,1 @@
+<!--{foreach from=$extend item=newview name=foo}--><!--{insert assign="value" name="get_parms" did=$view.id langs=$language exid=$newview.id}--><!--{if $value}--><strong><!--{insert name="get_parms" did=$view.id langs=$language exid=$newview.id istitle=true}--></strong>: <!--{$value}--><Br /><!--{/if}--><!--{/foreach}-->

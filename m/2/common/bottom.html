@@ -1,0 +1,19 @@
+<div id="footer">
+	<script>
+		function openGuide() {
+			document.getElementById('guide').style.display = 'block';
+		}
+
+		function closeGuide() {
+			document.getElementById('guide').style.display = '';
+		}
+	</script>
+	<div id="guide" onClick="closeGuide()">
+		<img src="<!--{$root}-->/m/2/images/guide.png">
+	</div>
+	<div>
+		<ul class="wxlist"><a href="#top"><li><div  class="GoTop"><img src="<!--{$root}-->/m/2/images/top.png" /><!--{$lang.bottom_return}--></div></li></a>
+		</ul>
+	</div>
+</div>
+<!--{include file="moudel/system/status.html"}-->

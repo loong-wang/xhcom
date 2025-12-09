@@ -1,0 +1,59 @@
+
+
+
+
+<div onclick="addgn(this);" class="listone" <!--{if $hidecur!=1}-->id="addgreen"<!--{/if}-->>
+<div class="comlist">
+<img src="<!--{$pic|default:'images/defalut.jpg'}-->" /><div class="title"><!--{$title|default:'标题'}--></div>
+<div class="controler"><a href="javascript:;;" class="upbut" onclick="upbut(this);"><i class="fa fa-arrow-up"></i></a><a href="javascript:;;" class="downbut" onclick="downbut(this);"><i class="fa fa-arrow-down"></i></a><a href="javascript:;;" class="delbut" onclick="delbut(this,event,'<!--{$include_id}-->');"><i class="fa fa-trash-o"></i></a>
+</div>
+</div>
+<div class="contentbox">
+
+
+<input type="hidden" name="id[]" value="<!--{$include_id}-->" />
+<div class="panel-body"><div class="form-group" id="account"><label class="col-xs-12 col-sm-3 col-md-2 control-label">标题</label>
+
+
+<div class="col-sm-9 col-xs-12"><div class="input-group"><input name="title[]" type="text" class="form-control testNoBtn" id="wechat_url" value="<!--{$title|default:''}-->"  onkeyup="kdown(this);" onfocus="fed_inputMaxLength(this,64,'catchask_con_counter_num')" autocomplete="off"  onclick="makesujject(this);"  />
+<div class="input-group-btn"><ul class="dropdown-menu dropdown-menu-right" role="menu"></ul></div>
+<span class="input-group-addon catchask_con_counter_num">还能输入<strong><!--{$title_num|default:'64'}--></strong>字</span></div>
+</div></div></div>
+
+
+
+
+<div class="panel-body"><div class="form-group" id="account"><label class="col-xs-12 col-sm-3 col-md-2 control-label">作者</label><div class="col-sm-6 col-xs-6">
+<div class="input-group">
+<input name="writer[]" type="text" class="form-control" id="writer" value="<!--{$writer}-->"  onfocus="fed_inputMaxLength(this,8,'catchask_con_counter_num')" />
+<span class="input-group-addon catchask_con_counter_num counter_num">还能输入<strong><!--{$writer_num|default:'8'}--></strong>字</span>
+</div>
+</div></div></div><div class="panel-body"><div class="form-group" id="account"><label class="col-xs-12 col-sm-3 col-md-2 control-label">图片</label><div class="col-sm-9 col-xs-12"><img onclick="$(this).siblings('.inputfile').click();" style="cursor:pointer;border: 1px solid #AABBCC;" title="点击添加图片" alt="点击添加图片" src="images/addfile.jpg"><input name="button" type="button" class="btn btn-danger <!--{if !$pic}-->hide<!--{/if}-->" value="删除该图片"  onclick="delthispic(this);"><input onchange="initpic(this);" class="inputfile" type="file" multiple="multiple" style="height:0;width:0;z-index: -1; position: absolute;left: 10px;top: 5px;"/><span class="loading"></span><div class="feedback"><!--{if $pic}--><img src="<!--{$pic}-->" /><!--{/if}--></div><input value="<!--{$only_pic}-->" id="pic" class="pic" name="pic[]" type="hidden" /><span class="help-block"></span></div></div></div><div class="panel-body"><div class="form-group" id="account"><label class="col-xs-12 col-sm-3 col-md-2 control-label">原文链接</label><div class="col-sm-9 col-xs-12"><input name="url[]" type="text" class="form-control" id="url" value="<!--{$urlmine}-->" placeholder="可留空，系统自动生成" />
+<span class="help-block"><label>启用直链模式
+<select name="islink[]"><option <!--{if $islink==0}-->selected="selected"<!--{/if}--> value="0">否</option><option <!--{if $islink==1}-->selected="selected"<!--{/if}-->  value="1">是</option></select></label><br />(注：群发模式下自动失效)</span></div></div></div>
+
+
+<div class="panel-body"><div class="form-group" id="account"><label class="col-xs-12 col-sm-3 col-md-2 control-label">封面图插入原文中</label><div class="col-sm-4 col-xs-4">
+<select class="form-control" name="dirlink[]"><option <!--{if $dirlink==0}-->selected="selected"<!--{/if}--> value="0">否</option><option <!--{if $dirlink==1}-->selected="selected"<!--{/if}-->  value="1">是</option></select>
+<span class="help-block"></span></div></div></div>
+
+
+<div class="panel-body"><div class="form-group" id="account"><label class="col-xs-12 col-sm-3 col-md-2 control-label">摘要</label><div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<textarea name="bewrite[]" id="bewrite" style="height:150px;" class="form-control" cols="60" onfocus="fed_inputMaxLength(this,54,'catchask_con_counter_num')" ><!--{$bewrite}--></textarea>
+<span class="input-group-addon catchask_con_counter_num bewrier_num">还能输入<strong><!--{$bewrite_num|default:'54'}--></strong>字</span>
+</div>
+
+<span class="help-block"></span></div></div></div>
+
+<div class="panel-body"><div class="form-group" id="account"><label class="col-xs-12 col-sm-3 col-md-2 control-label">全文内容</label><div class="col-sm-9 col-xs-12"><textarea id="mycontent" name="content[]" cols="50" rows="6" class="form-group" style="width:320" onclick="loadEditor(this);" ><!--{$content}--></textarea>
+
+
+<span class="help-block">点击编辑框，以激活可见模式<Br />提示：点击进入更丰富的第三方排版辅助工具：<Br />
+<a href="http://www.videaba.com/" target="_blank">微助点微信编辑器</a><br />
+<a href="http://www.xmyeditor.com/" target="_blank">小蚂蚁微信编辑器</a></span>
+<a class='btn btn-success' href='javascript:;' onclick="postData(this);">预览一下</a>
+</div></div></div>
+</div>
+</div>
+

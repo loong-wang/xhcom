@@ -1,0 +1,154 @@
+<!--{setconf title="地图样式" pic="images/map.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="clearfix"></div>
+<style type="text/css">
+		#ChinaMap {
+			PADDING-RIGHT: 10px;
+			PADDING-LEFT: 10px;
+			PADDING-BOTTOM: 10px;
+			MARGIN: 0px auto;
+			WIDTH: 560px;
+			PADDING-TOP: 10px;
+			POSITION: relative;
+			TEXT-ALIGN: center;
+		}
+		#tiplayer {
+			PADDING-RIGHT: 5px;
+			PADDING-LEFT: 5px;
+			Z-INDEX: 1000;
+			MIN-HEIGHT: 1em;
+			BACKGROUND: #000;
+			MAX-WIDTH: 250px;
+			PADDING-BOTTOM: 5px;
+			FONT: 12px 'Microsoft YaHei',Arial,宋体,Tahoma,Sans-Serif;
+			COLOR: #fff;
+			PADDING-TOP: 5px;
+			POSITION: absolute;
+			TEXT-ALIGN: left;
+			WORD-WRAP: break-word;
+			-moz-border-radius: 3px;
+			-khtml-border-radius: 3px;
+			-webkit-border-radius: 3px;
+			border-radius: 3px;
+		}
+		#ToolTip {
+			PADDING-RIGHT: 5px;
+			PADDING-LEFT: 5px;
+			Z-INDEX: 1000;
+			MIN-HEIGHT: 1em;
+			BACKGROUND: #000;
+			MAX-WIDTH: 250px;
+			PADDING-BOTTOM: 5px;
+			FONT: 12px 'Microsoft YaHei',Arial,宋体,Tahoma,Sans-Serif;
+			COLOR: #fff;
+			PADDING-TOP: 5px;
+			POSITION: absolute;
+			TEXT-ALIGN: left;
+			WORD-WRAP: break-word;
+			-moz-border-radius: 3px;
+			-khtml-border-radius: 3px;
+			-webkit-border-radius: 3px;
+			border-radius: 3px;
+			max-height:400px;
+			overflow-y:scroll;
+			
+		}
+		#ToolTip {
+			BORDER-RIGHT: #c5b270 1px solid;
+			PADDING-RIGHT: 15px;
+			BORDER-TOP: #c5b270 1px solid;
+			PADDING-LEFT: 15px;
+			BACKGROUND: #fffbd6;
+			PADDING-BOTTOM: 0px;
+			BORDER-LEFT: #c5b270 1px solid;
+			COLOR: #bb861c;
+			LINE-HEIGHT: 30px;
+			PADDING-TOP: 0px;
+			BORDER-BOTTOM: #c5b270 1px solid;
+			TOP: 30px;
+		}
+	</style>
+<div id=ChinaMap>
+<div id=ToolTip>Load...</div>
+</div>
+<script src="<!--{$root}-->/js/raphael.js" type="text/javascript"></script>
+<script language="javascript" type="text/javascript">
+/*
+* Copyright (c) 2011, ChinaSVGMap ,idd.chiang@gmail.com.
+* version: 1.0.2
+* buildTime: 2011/03/03
+* http://www.microidc.com
+*/
+$(document).ready(function() {
+	/*
+	* 配置Raphael生成svg的属性
+	*/
+	var R = Raphael("ChinaMap", 560,470);//大小与矢量图形文件图形对应；这是比较操蛋的地方高宽不自适应。
+	var attr = {
+		"fill": "#006AB8",
+		"stroke": "#ddd",
+		"stroke-width": 1,
+		"stroke-linejoin": "round"
+	};
+	var china = {};		
+		//china.taiwan = { 
+		//    name: "台湾省",
+		//    dealer: "",
+		//	path : R.path("M505.438,371.203l-3.217,19.169l-1.664,6.07v5.123l-1.43,1.427l-3.451-5.119l-3.693-2.858l-3.215-8.571c0,0-0.451-5.62,0.357-7.74c0.809-2.118,5.356-14.05,5.356-14.05l6.313-5.357l4.051,1.904L505.438,371.203z").attr(attr)};
+<!--{section name=loop loop=$prolist}-->
+		china.<!--{$prolist[loop].pinying}--> = { 
+		    name: "<!--{$prolist[loop].title}-->",
+		    dealer: "<br /><!--{$prolist[loop].bewrite|nl2br|strip}-->",
+			path : R.path("<!--{$prolist[loop].coordinate}-->").attr(attr)};
+			<!--{/section}-->
+	
+
+	var ToolTip = $('#ToolTip');
+	ToolTip.html('<!--{$lang.map_tips}-->').delay(1500).fadeOut('slow');
+	$('body').append("<div id='tiplayer' style='display:none'></div>");
+	var tiplayer = $('#tiplayer');
+	for (var state in china) {
+		//分省区域着色
+		china[state]['path'].color = Raphael.getColor(0.9);
+		(function (st, state) {
+			$(st[0]).css('cursor','pointer');
+			//write tip
+			$(st[0]).hover(function(e){
+				var _ST = this;
+				if(e.type == 'mouseenter'){
+					tiplayer.text(china[state]['name']).css({'opacity':'0.75','top':(e.pageY+10)+'px','left':(e.pageX+10)+'px'}).fadeIn('normal');
+				}else{
+					if(tiplayer.is(':animated'))tiplayer.stop();
+					tiplayer.hide();	
+				}
+			});
+			$(st[0]).click(function(e){
+				//mark Province
+				current && china[current]['path'].animate({fill: "#006AB8", stroke: "#ddd"}, 500); 
+				st.animate({fill: st.color, stroke: "#eee"}, 500);
+				st.toFront();
+				R.safari();
+				current = state;
+				
+				//do something
+				if(china[current] === undefined)return;
+				ToolTip.html("<strong>" + china[current]['name'] + "</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href='javascript:Close();' ><font color='#bb861c' style='float:right'>X</font></a>" + china[current]['dealer']).fadeIn('fast');
+				//if(china[current]['url']){
+				//	if(window.confirm('您选中了银泰网'+china[current]['name']+'，点击确定自动跳转。')){
+				//		window.location = china[current]['url'];
+				//	}else{
+				//		return false;	
+				//	}
+				//}
+			});
+		})(china[state]['path'], state);
+	}
+});
+
+</script>
+<script type="text/javascript">
+		var current = null;
+		function Close() {
+			document.getElementById("ToolTip").style.display = "none";
+		}
+</script>

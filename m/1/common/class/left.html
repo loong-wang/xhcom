@@ -1,0 +1,33 @@
+<div class="nav">
+	<ul>
+<!--{section name=loop loop=$plist}-->
+<li><a <!--{if $plist[loop].id==$thisid}-->class="a_leh"<!--{/if}--> href="<!--{if $plist[loop].submenu}-->javascript:popupDiv('pop-div_<!--{$plist[loop].id}-->')<!--{else}--><!--{$plist[loop].route}--><!--{/if}-->"><!--{$plist[loop].title}--></a></li>
+
+<!--{if $plist[loop].submenu}-->
+
+    <div id='pop-div_<!--{$plist[loop].id}-->' style="width: 300px" class="pop-box" >  
+        <h4><!--{$plist[loop].title}--><!--{$lang.subme}-->:</h4>  
+        <div class="pop-box-body" >  
+            <p>  
+<!--{section name=loop2 loop=$plist[loop].submenu}-->
+<a href="<!--{$plist[loop].submenu[loop2].route}-->"><!--{$plist[loop].submenu[loop2].title}--></a> | 
+<!--{/section}-->
+            </p>
+ <div class='buttonPanel' style="text-align: right" mce_style="text-align: right">  
+            <input value="<!--{$lang.close}-->" id="btn1"  onclick="hideDiv('pop-div_<!--{$plist[loop].id}-->');"  type="button"  />  
+        </div>  
+        </div>  
+       
+    </div>
+	
+	
+	
+<!--{/if}-->
+
+
+<!--{/section}-->
+	</ul>
+</div>
+
+
+

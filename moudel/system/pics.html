@@ -1,0 +1,43 @@
+<!--{if !$midpic_width}--><!--{assign var="midpic_width" value=400}--><!--{/if}-->
+<!--{if !$midpic_height}--><!--{assign var="midpic_height" value=400}--><!--{/if}-->
+<!--{if !$smallpic}--><!--{assign var="smallpic" value=200}--><!--{/if}-->
+<!--{if !$small_pic_size}--><!--{assign var="small_pic_size" value=5}--><!--{/if}-->
+
+
+<link rel='stylesheet' href='<!--{$root}-->/css/masterslider.css' type='text/css' media='all' />
+<link rel='stylesheet' href='<!--{$root}-->/css/ms-showcase2.css' type='text/css' media='all' />
+<link rel='stylesheet' href='<!--{$root}-->/css/masterslider.main.css' type='text/css' media='all' />
+<script type="text/javascript" src="<!--{$root}-->/js/modernizr-2.6.2.min.js"></script>
+<script type='text/javascript' src='<!--{$root}-->/js/masterslider.min.js'></script>
+<script type='text/javascript' src='<!--{$root}-->/js/jquery.easing.min.js'></script>
+<script type="text/javascript">		
+$(document).ready(function(){
+	var slider = new MasterSlider();
+	slider.setup('masterslider' , {
+		width:<!--{$midpic_width}-->,
+		height:<!--{$midpic_height}-->,
+		space:<!--{$small_pic_size}-->,
+		view:'basic'
+	});
+	slider.control('arrows');	
+	slider.control('scrollbar' , {dir:'h'});	
+	slider.control('thumblist' , {autohide:false ,dir:'h',arrows:false});
+});
+</script>
+
+<div style="">
+
+	<div class="ms-showcase2-template ms-dir-h"> 
+	  <!-- masterslider -->
+		<div class="master-slider ms-skin-default" id="masterslider">
+<!--{if $pic_array}-->
+<!--{section name=loop loop=$pic_array}-->
+<div class="ms-slide"><div class="masterdesc"><!--{$pic_array[loop].picurl[1]}--></div><img <!--{if $pic_array[loop].picurl[1]}-->alt="<!--{$pic_array[loop].picurl[1]}-->"<!--{/if}--> src="<!--{$root}-->/images/loading-2.gif" data-src="<!--{insert name="tool_image" width=$midpic_width height=$midpic_height filename=$pic_array[loop].picurl[0]}-->" /><img <!--{if $pic_array[loop].picurl[1]}-->alt="<!--{$pic_array[loop].picurl[1]}-->"<!--{/if}--> class="ms-thumb" src="<!--{insert name="tool_image" width=$smallpic height=$smallpic filename=$pic_array[loop].picurl[0]}-->" /></div>
+<!--{/section}-->
+<!--{else}-->
+<div class="ms-slide"><div class="masterdesc"><!--{$view.title}--></div><img alt="<!--{$view.title}-->" src="<!--{$root}-->/images/loading-2.gif" data-src="<!--{insert name="tool_image" width=$midpic_width height=$midpic_height filename=$view.pic}-->" /><img alt="<!--{$view.title}-->" class="ms-thumb" src="<!--{insert name="tool_image" width=$smallpic height=$smallpic filename=$view.pic}-->" /></div>
+<!--{/if}-->
+		</div>
+	  <!-- end of masterslider --> 
+	</div>
+</div>

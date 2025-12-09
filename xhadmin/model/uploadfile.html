@@ -1,0 +1,13 @@
+<!--{if !$hdheadend}--><div class="col-sm-9 col-xs-12"><!--{/if}-->
+<!--{if !$cusvalue}--><!--{assign var="cusvalue" value=$edit.$offset}--><!--{/if}-->
+<div class="input-group">
+<span class="input-group-addon">/upload/system/</span>
+<input value="<!--{if $cusvalue!=''}--><!--{$cusvalue}--><!--{/if}-->" <!--{if $required}-->data-rule-required="true" data-msg-required="<!--{$required}-->"<!--{/if}--> name="<!--{$offset}-->" type="text" readonly="" class="form-control" id="ckfinder-popup-<!--{$offset}-->-target">
+<span class="input-group-btn"><button class="delbro btn btn-danger glyphicon glyphicon-remove" type="button"></button><button name="selector_ckfinder" id="ckfinder-popup-<!--{$offset}-->" class="btn btn-primary" type="button">上传图片</button></span>
+</div>
+<span class="help-block">
+<!--{if $showpic}-->
+<img id="ckfinder-popup-<!--{$offset}-->-img" class="img-responsive img-thumbnail"  width="150"  src="<!--{if $cusvalue!=''}-->/upload/system/<!--{$cusvalue}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" />
+<!--{/if}-->
+</span>		
+<!--{if !$hdheadend}--></div><!--{/if}-->

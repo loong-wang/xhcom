@@ -1,0 +1,162 @@
+@charset "utf-8";
+/* CSS Document */
+
+* {
+	margin:0;
+	padding:0;
+	font-size:14px;
+	color:#7D7C7B;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+}
+body {
+	padding-bottom:60px;
+}
+a {
+	color:#7D7C7B;
+	text-decoration:none;
+}
+a:hover {
+	text-decoration:underline;
+}
+.top-b {
+	height:45px;
+	background:url(../images/topb.jpg) repeat-x left top;
+}
+.nw {
+	width:635px;
+	overflow:hidden;
+	margin:0 auto;
+}
+.top-con {
+	height:45px;
+	overflow:hidden;
+	line-height:45px;
+}
+.top-con ul {
+	width:50%;
+	float:left;
+	margin-left:-10px;
+}
+.top-con ul a {
+	display:inline-block;
+	padding:0 10px;
+}
+.sousuo {
+	width:229px;
+	background:url(../images/search.jpg) no-repeat left top;
+	float:right;
+	height:45px;
+}
+.topban-t {
+	height:17px;
+	background:url(../images/topban-t.gif) repeat-x left top;
+}
+.topban-b {
+	text-align:center;
+	height:169px;
+	background:url(../images/banner.gif) no-repeat;
+}
+.topban-b h3{
+	padding-top:110px;	
+	color:#FFFFFF;
+	font-size:36px;
+	letter-spacing:2px;
+	line-height:49px;}
+.topban-m {
+	height:60px;
+	background:url(../images/topbanm.gif) no-repeat
+}
+.cha-con {
+	border:#91908F 1px solid;
+	border-top:none;
+	padding:50px 0;
+}
+.chacon-c {
+	width:614px;
+	margin:0 auto;
+}
+.chacon-c h1 {
+	font-size:24px;
+	font-weight:normal;
+	line-height:44px;
+}
+.chacon-c h1 p {
+	text-align:right;
+	font-size:20px;
+}
+.result-k {
+	border:#ACABAA 1px solid;
+	padding-bottom:20px;
+	margin-top:20px;
+}
+.result-k th, .result-k td {
+	text-align:left;
+	vertical-align:text-top;
+	font-size:20px;
+	overflow:hidden;
+}
+.result-k label {
+	text-align:left;
+	vertical-align:text-top;
+	font-size:18px;
+	font-weight:bold;
+}
+input.txt {
+	width:272px;
+	padding:0 5px;
+	outline:none;
+	height:33px;
+	line-height:33px;
+	border:#B1B1B0 1px solid;
+	background:url(../images/inputbg.png) no-repeat left top;
+}
+input.txt:focus {
+	border-color:#F90
+}
+input.btn {
+	width:99px;
+	height:43px;
+	background:url(../images/buttonbg.png) no-repeat;
+	cursor:pointer;
+	text-align:center;
+	line-height:43px;
+	color:#FFF;
+	font-size:20px;
+	letter-spacing:4px;
+	font-weight:bold;
+	border:none;
+}
+input.mleft {
+	margin-left:20px;
+}
+p.info {
+	line-height:30px;
+}
+.banquan {
+	line-height:40px;
+	text-align:center;
+}
+.cjk table {
+	width:94%;
+	margin:20px auto;
+	font-size:14px;
+}
+.cjk table td, .cjk table th {
+	text-align:center;
+	vertical-align:middle;
+	font-size:14px;
+	height:30px;
+}
+input.fhbutton {
+	cursor:pointer;
+	display:block;
+	margin:10px auto;
+}
+.cxtishi {
+	margin:20px;
+	font-size:18px;
+	line-height:30px;
+	color:#F00;
+	text-align:center;
+}
+

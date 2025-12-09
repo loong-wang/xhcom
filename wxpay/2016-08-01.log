@@ -1,0 +1,45 @@
+[2016-08-01 16:07:20][debug] begin notify
+
+[2016-08-01 16:07:20][debug] call back:{
+"appid":"wxd5cb4b41440dbccc",
+"attach":"test",
+"bank_type":"CFT",
+"cash_fee":"1",
+"fee_type":"CNY",
+"is_subscribe":"Y",
+"mch_id":"1350818801",
+"nonce_str":"4i95wao683jzuybb3re7xif0ky9vt70f",
+"openid":"oVGezjoqk4vb6EU726lx3RC-rkjw",
+"out_trade_no":"135081880120160801160659",
+"result_code":"SUCCESS",
+"return_code":"SUCCESS",
+"sign":"3EEB139679E7F6CF1179160D54B7B285",
+"time_end":"20160801160953",
+"total_fee":"1",
+"trade_type":"NATIVE",
+"transaction_id":"4004072001201608010289782531"
+}
+
+
+
+[2016-08-01 16:07:21][debug] query:{
+"appid":"wxd5cb4b41440dbccc",
+"attach":"test",
+"bank_type":"CFT",
+"cash_fee":"1",
+"fee_type":"CNY",
+"is_subscribe":"Y",
+"mch_id":"1350818801",
+"nonce_str":"rthjGYbU1HNQMw29",
+"openid":"oVGezjoqk4vb6EU726lx3RC-rkjw",
+"out_trade_no":"135081880120160801160659",
+"result_code":"SUCCESS",
+"return_code":"SUCCESS",
+"return_msg":"OK",
+"sign":"2193F1D3EB7A35DE2D7C13BA8843FF40",
+"time_end":"20160801160953",
+"total_fee":"1",
+"trade_state":"SUCCESS",
+"trade_type":"NATIVE",
+"transaction_id":"4004072001201608010289782531"
+}

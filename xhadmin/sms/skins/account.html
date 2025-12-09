@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>巨腾信息科技有限公司管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+</HEAD>
+<BODY >
+
+
+
+<div class="col-xs-12 col-lg-10">
+<ul class="nav nav-tabs">
+<li class="active"><a href="javascript:;;"><i class="icon-user"></i> 帐户情况</a></li></ul>
+<div class="main">
+<div class="panel panel-default">
+<div class="panel-heading">帐户情况</div>
+<div class="panel-body">
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">授权域名</label>
+<div class="col-sm-9 col-xs-12">
+<!--{$account.account}-->
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">开通时间</label>
+<div class="col-sm-9 col-xs-12">
+<!--{$account.initime|date_format:"%Y-%m-%d"}-->
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">到期时间</label>
+<div class="col-sm-9 col-xs-12">
+<!--{$account.lastime|date_format:"%Y-%m-%d"}-->
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">状态</label>
+<div class="col-sm-9 col-xs-12">
+<!--{if $account.initime>$smarty.now or $smarty.now>$account.lastime}-->
+<button type="button" class="btn btn-danger">不在使用时间内</button>
+<!--{elseif $account.passed==1}--><button type="button" class="btn btn-success">启用中</button><!--{else}--><button type="button" class="btn btn-danger">已暂停</button><!--{/if}-->
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">剩余条数</label>
+<div class="col-sm-9 col-xs-12">
+<!--{$account.num}-->
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">授权序列号</label>
+<div class="col-sm-9 col-xs-12">
+<!--{$account.token}-->
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

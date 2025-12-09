@@ -1,0 +1,741 @@
+<script>
+function reloadPage() { window.location.reload();}
+	function onclickcom(){
+        $(".proClassTabListConment").hide();
+        $("body").css("height", "auto");
+        $('body').css("overflow", "auto");
+        $(".Center").css("height", "auto");
+        $(".Center").css("overflow", "auto");
+        if ($("#proClassTabList0 ul li").index() == 4) {
+        } else {
+        }
+	}
+	function topmenu(id){
+	 fi = {};
+	 $(".cured").removeClass("cured");
+	 $('#proClassTabConment0').children().eq(id).trigger("click");
+	}
+pages="";
+$(document).ready(function () {
+fi = new Object();
+newfi = new Object();
+function cusflow(flow,addparm){
+window.addparm=addparm;
+flow.load({
+    elem: '#LAY-page'
+	,isAuto:false
+    ,done: function(page, next){
+      var lis = [];
+      $.get('<!--{$root}-->/ajax.php?page='+page+'&pages='+pages,window.addparm, function(res){
+	  res= JSON.parse(res);
+      pages=res.pages;
+        layui.each(res.data, function(index, item){
+//          lis.push(''+ item.id +'');
+$("#addtable").append("<tr><td><a href='mob.php?id="+item.id+"' class='ifbtn' data-type='iframe'>"+item.mobile+"</a></td><td>"+item.area+"</td><td>"+item.company+"</td><td><span class='bigpic layui-text-red'>"+item.price1+"</span></td></tr>");
+        });
+        next(lis.join(''), page < res.pages);
+      });
+    }
+});
+onclickcom();
+}
+  layui.config({
+    base: '<!--{$root}-->/3party/modules/' //静态资源所在路径
+  }).extend({
+    index: 'lib/index' //主入口模块
+  }).use(['element','form', 'table', 'layarea', 'flow','layarea'], function(){
+    var $ = layui.jquery
+	,flow = layui.flow
+    ,form = layui.form
+    ,table = layui.table
+	,element = layui.element
+	,layarea = layui.layarea;
+	layarea.render({
+        elem: '#area-picker',
+        change: function (res) {
+            //选择结果
+            console.log(res);
+        }
+    });
+init = new Object();
+init.city = '<!--{$city}-->';
+cusflow(flow,init);
+<!--{assign var="qrcode" value=$root|cat:"/upload/system/images/kefu.aef53e0b.png"}-->
+$("#showkf").on("click",function(e){
+layer.open({
+  type: 1,
+  title: '手机靓号-你的专属客服',
+  // skin: 'layui-layer-rim', //加上边框
+  area: ['70%', '50%'], //宽高
+  content: '<center><Br><img style="max-width:60%;" src="<!--{$subroot.avatar|default:$qrcode}-->"><Br><Br>长按二维码咨询您的专属客服<Br><Br>咨询热线：<!--{$subroot.mobile|default:'19979795555'}--><Br><Br></center>'
+});
+});
+// $("#showMoreScj").on("click",function(e){
+// layer.open({
+//   type: 1,
+//   title: '收藏夹',
+//   // skin: 'layui-layer-rim', //加上边框
+//   area: ['100%', '100%'], //宽高
+//   content: '<center> <ul class="nav nav-tabs"><li > <a  data-toggle="tab" data-target="#a">手机靓号</a></li><li><a  data-toggle="tab" data-target="#b">固话靓号</a></li><li><a  data-toggle="tab" data-target="#c">QQ靓号</a></li></ul> <div class="tab-content"><div class="tab-pane  fade in active" id="a"><h3> home</h3> </div><div class="tab-pane fade " id="b"> <h3>proifle</h3> </div><div class="tab-pane fade" id="c">  <h3>Messsage</h3> </div> </div></center>'
+// });
+// });
+  $("#province").on("click","a.off",function(e){
+     fi['province']=$(this).attr("relvalue");
+     CityBind($(this).attr("rel"),$(this).html());
+  });
+	$(".proClass").on("click","a.ajaxbtn",function(e){
+    e.preventDefault();
+unlikenum=$("input[name='unlikenum']").val();
+    rel=$(this).attr("rel");
+    relstop=$(this).attr("relstop");
+    relvalue=$(this).attr("relvalue");
+	tofix=$(this).attr("tofix");
+    if(tofix){
+	 if($(this).attr("totitle")){
+	  titleval=$(this).attr("totitle");
+	 }else{
+	  titleval=$(this).html();
+	 }
+isred=true;
+if(titleval=="运营商" || titleval=="归属地" || titleval=="全部" || titleval=="全国" || titleval=="规律") isred=false;
+if(isred){
+	 $("#"+tofix).html("<span class='layui-text-red'>"+titleval+"</span>");
+}else{
+	 $("#"+tofix).html(titleval);
+}
+	}
+if(rel=='price'){
+ if(relvalue==1){fi['price1_min']=0;fi['price1_max']=100;}
+ if(relvalue==2){fi['price1_min']=100;fi['price1_max']=200;}
+ if(relvalue==3){fi['price1_min']=200;fi['price1_max']=300;}
+ if(relvalue==4){fi['price1_min']=300;fi['price1_max']=500;}
+ if(relvalue==5){fi['price1_min']=500;fi['price1_max']=1000;}
+ if(relvalue==6){fi['price1_min']=1000;fi['price1_max']=2000;}
+ if(relvalue==7){fi['price1_min']=2000;fi['price1_max']=5000;}
+ if(relvalue==8){fi['price1_min']=5000;fi['price1_max']=10000;}
+ if(relvalue==9){fi['price1_min']=10000;fi['price1_max']=20000;}
+ if(relvalue==10){fi['price1_min']=20000;fi['price1_max']=30000;}
+ if(relvalue==11){fi['price1_min']=30000;fi['price1_max']=50000;}
+ if(relvalue==12){fi['price1_min']=50000;fi['price1_max']='';}
+}else if(rel.indexOf('nolike')==0){
+//fi['nolike[0]']="";fi['nolike[2]']="";fi['nolike[3]']="";fi['nolike[4]']="";fi['nolike[5]']="";fi['nolike[6]']="";fi['nolike[7]']="";fi['nolike[8]']="";fi['nolike[best]']="";fi[rel]=relvalue;
+if($(this).hasClass("active")==false){
+ fi[rel]=""
+}else{
+ fi[rel]=relvalue;
+}
+}else if(unlikenum!=''){
+ fi['nolike[0]']="";fi['nolike[2]']="";fi['nolike[3]']="";fi['nolike[4]']="";fi['nolike[5]']="";fi['nolike[6]']="";fi['nolike[7]']="";fi['nolike[8]']="";fi['nolike[best]']="";
+ fi['nolike['+unlikenum+']']=1;
+}else if(rel=='orderby'){
+if(relvalue>0){
+ $("#ordertag").addClass("layui-text-red");
+}else{
+ $("#ordertag").removeClass("layui-text-red");
+}
+fi[rel]=relvalue;
+}else if(rel=='keysea'){
+  keyword=$("input[name='keyword']").val();
+  if(keyword==""){layer.msg('请输入你喜欢的数字'); return false;}
+  lastkey=$("input[name='lastkey']:checked").val();
+  fi['keyword']=keyword;
+  fi['lastkey']=lastkey;
+}else if(rel=='clearall'){
+ fi = {};
+ $(".cured").removeClass("cured");
+ $("#addtable").empty();$("#LAY-page").empty();
+ pages="";
+ cusflow(flow,"");
+ return false;
+}else{
+ fi[rel]=relvalue;
+}
+if(relstop==1) return false;
+if($("#proClassTabConment3 a").hasClass("active") || unlikenum){
+ $("#moretag").addClass("layui-text-red");
+}else{
+ $("#moretag").removeClass("layui-text-red");
+}
+	$(this).siblings("a:not(.ignore)").removeClass("cured");
+	$(this).not(".ignore").addClass("cured");
+    console.log(fi);
+    $("#addtable").empty();$("#LAY-page").empty();
+    pages="";
+    cusflow(flow,fi);
+    });
+    $(".proClass").on("click","a#resetmore",function(e){
+    e.preventDefault();
+	$("#proClassTabConment3").find(".item-list").children("p").children("a").css('color','');
+	$("input[name='unlikenum']").val("");
+	fi['price1_min']='';fi['price1_max']='';
+	fi['nolike[0]']="";fi['nolike[2]']="";fi['nolike[3]']="";fi['nolike[4]']="";fi['nolike[5]']="";fi['nolike[6]']="";fi['nolike[7]']="";fi['nolike[8]']="";fi['nolike[best]']="";
+    });
+    $("#myTabContent").on("click","input.ajaxbtn",function(e){
+    e.preventDefault();
+//fi = {};
+console.log(fi);
+fi['d2']="";
+fi['d3']="";fi['d4']="";fi['d5']="";
+fi['d6']="";fi['d7']="";fi['d8']="";
+fi['d9']="";fi['d10']="";fi['d11']="";
+fi['keyword']="";
+fi['lastkey']="";
+reltab=$(this).attr("reltab");
+if(reltab==1){
+fi['d1']=1;
+fi['d2']=isNaN($("input[name='d2']").val())?'':$("input[name='d2']").val();
+fi['d3']=isNaN($("input[name='d3']").val())?'':$("input[name='d3']").val();
+fi['d4']=isNaN($("input[name='d4']").val())?'':$("input[name='d4']").val();
+fi['d5']=isNaN($("input[name='d5']").val())?'':$("input[name='d5']").val();
+fi['d6']=isNaN($("input[name='d6']").val())?'':$("input[name='d6']").val();
+fi['d7']=isNaN($("input[name='d7']").val())?'':$("input[name='d7']").val();
+fi['d8']=isNaN($("input[name='d8']").val())?'':$("input[name='d8']").val();
+fi['d9']=isNaN($("input[name='d9']").val())?'':$("input[name='d9']").val();
+fi['d10']=isNaN($("input[name='d10']").val())?'':$("input[name='d10']").val();
+fi['d11']=isNaN($("input[name='d11']").val())?'':$("input[name='d11']").val();
+}
+if(reltab==2){
+fi['keyword']=$("input[name='keyword_1']").val();
+}
+if(reltab==3){
+fi['keyword']=$("input[name='keyword_2']").val();
+fi['lastkey']=1;
+}
+<!--{if $smarty.get.hide}-->
+fi['company']=$('input[name="company"]:checked').val();
+if (typeof(fi['company']) == "undefined") fi['company']="";
+ pri=$('.prices1').attr("rel");
+ if(pri==0){fi['price1_min']="";fi['price1_max']="";}
+ if(pri==1){fi['price1_min']=0;fi['price1_max']=100;}
+ if(pri==2){fi['price1_min']=100;fi['price1_max']=200;}
+ if(pri==3){fi['price1_min']=200;fi['price1_max']=300;}
+ if(pri==4){fi['price1_min']=300;fi['price1_max']=500;}
+ if(pri==5){fi['price1_min']=500;fi['price1_max']=1000;}
+ if(pri==6){fi['price1_min']=1000;fi['price1_max']=2000;}
+ if(pri==7){fi['price1_min']=2000;fi['price1_max']=5000;}
+ if(pri==8){fi['price1_min']=5000;fi['price1_max']=10000;}
+ if(pri==9){fi['price1_min']=10000;fi['price1_max']=20000;}
+ if(pri==10){fi['price1_min']=20000;fi['price1_max']=30000;}
+ if(pri==11){fi['price1_min']=30000;fi['price1_max']=50000;}
+ if(pri==12){fi['price1_min']=50000;fi['price1_max']='';}
+ orderby=$('.sorts1').attr("rel");
+ fi['orderby']=orderby;
+$("#chk1").find('input:checkbox').each(function() { //遍历所有复选框
+    if ($(this).prop('checked') == true) {
+	 fi['nolike['+$(this).val()+']']=1;
+    }else{
+	 fi['nolike['+$(this).val()+']']=0;
+	}
+});
+fi['partten_fix']=$("input[name='partten_fix']").val();
+fi['partten']=$("input[name='partten']").val();
+fi['province']=$("input[name='province']").val();
+fi['city']=$("input[name='city']").val();
+<!--{/if}-->
+$("#addtable").empty();$("#LAY-page").empty();
+pages="";
+cusflow(flow,fi);
+    });
+	$(".proClass").on("click","a.ajaxbtnonly",function(e){
+    e.preventDefault();
+    rel=$(this).attr("rel");
+    relvalue=$(this).attr("relvalue");
+    fi[rel]=relvalue;
+	$(this).siblings("a").removeClass("cured");
+	$(this).addClass("cured");
+    });
+  });
+function Bind(str) {
+ $("#Province").val(str);
+}
+function ProviceBind() {
+ //清空下拉数据
+ $.ajax({
+ type: "POST",
+ url: "/ajax.php?act=city",
+ dataType: "JSON",
+ async: false,
+ success: function (data) {
+  //从服务器获取数据进行绑定
+  $.each(data, function (i, item) {
+   $("#province").append('<a href="javascript:;;" rel="'+item.id+'" relvalue="'+item.text+'"  class="seachTj seachCt off">'+item.text+'</a>');
+  })
+  //将数据添加到省份这个下拉框里面
+ },
+// error: function () { alert("Error"); }
+ });
+}
+function CityBind(id,value) {
+ var provice = id;
+ provice=(typeof(provice) == 'undefined')?"":provice;
+ //判断省份这个下拉框选中的值是否为空
+ if (provice == "") {
+ return;
+ }
+ $("#City").html("");
+ var str = '<a href="javascript:;;" rel="city" relvalue="" class="seachTj ajaxbtn"  tofix="title_province" totitle="'+value+'"><!--{$lang.all}--></a>';
+ $.ajax({
+ type: "POST",
+ url: "/ajax.php?act=city",
+ data: { "parentid": provice},
+ dataType: "JSON",
+ async: false,
+ success: function (data) {
+   v="0";
+  //从服务器获取数据进行绑定
+  $.each(data, function (i, item) {
+  str += '<a href="javascript:;;" rel="city" relvalue="'+item.text+'" class="seachTj seachCt ajaxbtn" tofix="title_province">'+item.text+'</a>';
+  v=1;
+  })
+ // alert(v);
+  //将数据添加到省份这个下拉框里面
+  $("#City").append(str);
+ },
+// error: function () { alert("Error"); }
+ });
+}
+ProviceBind();
+});
+  </script>
+<style>
+  .fixed_guanzhu{
+    cursor: pointer;
+    background: #FF5722;
+    -ms-flex-align: center;
+      -ms-flex-direction: column;
+      -ms-flex-pack: center;
+      -webkit-box-align: center;
+      -webkit-box-pack: center;
+      align-items: center;
+      border-radius: 50%;
+      color: #fff;
+      display: -ms-flexbox;
+      display: flex;
+      flex-direction: column;
+      font-size: 2.933vw;
+      font-weight: 400;
+      height: 9.533vw;
+      justify-content: center;
+      opacity: .76;
+      width: 9.533vw;
+  }
+  .home-totop>div {
+      -ms-flex-align: center;
+      -ms-flex-direction: column;
+      -ms-flex-pack: center;
+      -webkit-box-align: center;
+      -webkit-box-pack: center;
+      align-items: center;
+      border-radius: 50%;
+      color: #fff;
+      display: -ms-flexbox;
+      display: flex;
+      flex-direction: column;
+      font-size: 2.933vw;
+      font-weight: 400;
+      height: 10.533vw;
+      justify-content: center;
+      opacity: .76;
+      width: 10.533vw;
+  }
+  .guanzhu_img{
+    height: 5.333vw;
+      width: 5.333vw;
+  }
+  .guanzhu_img img{
+    height: 100%;
+    width: 100%;
+  }
+  .fixed_guanzhu span{
+    color: #fff;
+    font-size: 0.5vw;
+    margin-top: -3px;
+  }
+  .mask {
+      display: none;
+  }
+  .box {
+      -webkit-box-sizing: border-box;
+      background: #fff;
+      border-radius: 1.333vw;
+      box-sizing: border-box;
+      height: 62.667vw;
+      right: 6%;
+      padding: .667vw;
+      position: fixed;
+      top: 35% !important;
+      width: 82.667vw;
+      z-index: 9999;
+  }
+  .tipsContent-title {
+      font-weight: 700;
+      margin-top: 2vw;
+  }
+  .tipsContent-main, .tipsContent-title {
+      -ms-flex-align: center;
+      -ms-flex-pack: center;
+      -webkit-box-align: center;
+      -webkit-box-pack: center;
+      align-items: center;
+      color: #363636;
+      display: -ms-flexbox;
+      display: flex;
+      justify-content: center;
+  }
+  .tipsContent-main {
+      -ms-flex-direction: column;
+      flex-direction: column;
+      font-family: PingFangSC-Regular,PingFang SC;
+      margin: 4vw 0 1.333vw 2.667vw;
+  }
+  .tipsContent-main>div {
+      font-size: 3.667vw!important;
+      height: 6.667vw;
+      line-height: 5.333vw;
+      margin-bottom: 4vw;
+  }
+  .tipsContent-main {
+      -ms-flex-direction: column;
+      flex-direction: column;
+      font-family: PingFangSC-Regular,PingFang SC;
+      margin: 4vw 0 1.333vw 2.667vw;
+  }
+  .tipsContent-bottom {
+      -ms-flex-align: center;
+      -ms-flex-pack: distribute;
+      align-items: center;
+      display: -ms-flexbox;
+      display: flex;
+      justify-content: space-around;
+      margin-top: 9.667vw;
+  }
+  .tipsContent-bottom>div:first-child {
+      background: #fff;
+      color: #FF5722;
+      margin-right: 1.333vw;
+  }
+  .tipsContent-bottom>div:first-child, .tipsContent-bottom>div:nth-child(2) {
+      -ms-flex-align: center;
+      -ms-flex-pack: center;
+      -webkit-box-align: center;
+      -webkit-box-pack: center;
+      align-items: center;
+      border: 1px solid #FF5722;
+      border-radius: 1.333vw;
+      display: -ms-flexbox;
+      display: flex;
+      font-size: 3.667vw!important;
+      height: 10.667vw;
+      justify-content: center;
+      width: 33.333vw;
+  }
+  .tipsContent-bottom>div:nth-child(2) {
+      background: #ff7549;
+      color: #fff;
+      border: none;
+  }
+  .nones{
+    display: none;
+  }
+  .van-overlay {
+      background-color: #fff;
+      height: 100%;
+      left: 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+  }
+  .m{
+    background-color: rgb(0, 0, 0);
+    opacity: .6;
+      height: 100%;
+      left: 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+  }
+  .van-dialog {
+      -webkit-backface-visibility: hidden;
+      -webkit-transform: translate3d(-50%,-50%,0);
+      -webkit-transition: .3s;
+      backface-visibility: hidden;
+      background-color: #fff;
+      border-radius: .533vw;
+      font-size: 2.133vw;
+      left: 50%;
+      overflow: hidden;
+      position: fixed;
+      top: 50%;
+      transform: translate3d(-50%,-50%,0);
+      transition: .3s;
+      width: 85%;
+  }
+  .home-qr {
+      -ms-flex-align: center;
+      -ms-flex-direction: column;
+      -ms-flex-pack: center;
+      -webkit-box-align: center;
+      -webkit-box-pack: center;
+      align-items: center;
+      display: -ms-flexbox;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6.667vw;
+  }
+  .home-qr span {
+      font-size: 4vw;
+      font-weight: 600;
+      text-align: center;
+  }
+  .home-qr img {
+      height: 66.667vw;
+      width: 66.667vw;
+  }
+  .home-qr p {
+      font-size: 3.467vw;
+      line-height: 4vw;
+      text-align: center;
+  }
+  .van-dialog__footer {
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+      user-select: none;
+  }
+  .van-dialog__footer .van-button {
+      font-size: 4vw;
+      height: 10.667vw;
+      line-height: 10.667vw;
+  }
+  .van-dialog .van-button {
+      border: 0;
+  }
+  .van-button--large {
+      height: 6.667vw;
+      line-height: 6.4vw;
+      width: 100%;
+  }
+  .van-button--default {
+      background-color: #fff;
+      border: 1px solid #ebedf0;
+      color: #323233;
+  }
+  .van-button {
+      -webkit-appearance: none;
+      -webkit-box-sizing: border-box;
+      -webkit-text-size-adjust: 100%;
+      border-radius: .267vw;
+      box-sizing: border-box;
+      display: inline-block;
+      font-size: 2.133vw;
+      height: 5.867vw;
+      line-height: 5.6vw;
+      padding: 0;
+      position: relative;
+      text-align: center;
+  }
+  .van-dialog__footer .van-button {
+      font-size: 4vw;
+      height: 10.667vw;
+      line-height: 10.667vw;
+  }
+  .van-dialog__confirm, .van-dialog__confirm:active {
+      color: #1989fa;
+  }
+  .guan,.icon-zhiding{
+      margin-top: 2.8vw;
+      cursor: pointer;
+  }
+  .guan span,.icon-zhiding span{
+    color: #fff;
+    margin-top: -3px;
+  }
+  .guan,.icon-zhiding{
+  background-color:
+  #7d7d7d;
+  }
+  .backtop{
+    margin-bottom: 2vw;
+  }
+  .opens{
+    cursor: pointer;
+  }
+  .home-totop{margin: 0 auto; position:fixed;     bottom: 50vw; right:2vw;  width:36px;z-index:99;}
+  </style>
+<div class="foot_bottom">
+            <div class="home-totop">
+<!--{if $indexcur and $smarty.get.hide!=1}-->
+              <div class="fixed_guanzhu">
+                                 <div class="guanzhu_img">
+                  <img src="<!--{$root}-->/m/4/img/xiazai.png" />
+                                 </div>
+                                 <span>提醒</span>
+                           </div>
+                           <div class="guan">
+                               <div class="guanzhu_img">
+                                 <img src="<!--{$root}-->/m/4/img/er.png" alt="">
+                               </div>
+                               <span>关注</span></div>
+<!--{/if}-->
+                               <div class='icon-zhiding'>
+                                  <div class="guanzhu_img">
+                                  <img src="<!--{$root}-->/m/4/img/d.png" />
+                                </div>
+                                <span>顶部</span>
+                                </div>
+                         </div>
+              <div class="mask"><div class="box"><i class="closeicon pull-right glyphicon glyphicon-remove"></i>
+			  <!--{$subroot.content|default:$setup.webnotice}--><div class="tipsContent-bottom"><div class="opens"><!--{insert assign="artvalueN1" name="getID" prodir=$prodir pid=18}--><!--{$artvalueN1.title}--></div> <div class="opens"> <!--{insert assign="artvalueN2" name="getID" prodir=$prodir pid=19}--><!--{$artvalueN2.title}--></div></div></div><div class="m" style="z-index: 999;"></div></div>
+              <div class="nones">
+              <div class="van-dialog" style="z-index: 10000;"><div class="van-dialog__content"><div class="home-qr"><span>关注我们</span> <img src="<!--{$subroot.avatar|default:$qrcode}-->"> <p>长按识别二维码咨询您的专属客服</p></div></div><div class="van-hairline--top van-dialog__footer"><button class="colse van-button van-button--default van-button--large van-dialog__cancel"><span class="van-button__text ">关闭</span></button><button class="van-button van-button--default van-button--large van-dialog__confirm" style="display: none;"><span class="van-button__text">确认</span></button></div></div>
+              <div class="van-overlay" style="z-index: 9999;"></div>
+              </div>
+            <div class='technical'><font face='Arial'>&copy;</font><!--{$smarty.now|date_format:"%Y"}-->&nbsp;<!--{$subroot.truename|default:$setup.name}--><br /><!--{$lang.copyright}--></div>
+        </div>
+    </div>
+ <div class="Footer">
+        <div class="Footer_menu">
+            <a href="<!--{$rturl}-->index.php"><span><img src="<!--{$root}-->/m/4/img/bottom1.png" /></span><p class="active footer-item1"><!--{$lang.top_home}--></p></a>
+            <a href="javascript:showScjBg();" id="showMoreScj"><span><img src="<!--{$root}-->/m/4/img/bottom2.png" /></span><p class="footer-item2"><!--{$lang.foot_advi}--></p><label>0</label></a>
+            <a href="javascript:;;" id="showkf"><span><img src="<!--{$root}-->/m/4/img/bottom4.png" /></span><p class="footer-item3"><!--{$lang.foot_ask}--></p></a>
+        </div>
+    </div>
+<!--{include file="moudel/system/status.html"}-->
+<style>
+.active
+{
+  color: #FF4200 !important;
+}
+.nav > li
+{
+  width: 33%;
+}
+</style>
+<script>
+  $('.Footer_menu a p').click(function(){
+    $('.Footer_menu a p').removeClass('active');
+    $(this).addClass('active');
+  })
+</script>
+<!--{if $indexcur and $smarty.get.hide!=1}-->
+<script>
+var date = new Date().getTime();
+const foowwLocalStorage = {
+    set: function (key, value, ttl_ms) {
+        var data = { value: value, expirse: new Date(ttl_ms).getTime() };
+        localStorage.setItem(key, JSON.stringify(data));
+    },
+    get: function (key) {
+        var data = JSON.parse(localStorage.getItem(key));
+        if (data !== null) {
+            debugger
+            if (data.expirse != null && data.expirse < new Date().getTime()) {
+                localStorage.removeItem(key);
+            } else {
+                return data.value;
+            }
+        }
+        return null;
+    }
+}
+
+
+
+	var flag = foowwLocalStorage.get("keys") || 0;
+     $(document).ready(function(){
+		function show() {
+			// 将弹框位置居中
+			center($(".box"));
+			// 遮罩层显示,此处window也可以换成document,区别在于遮罩层高度的差别
+			$('.mask').show();
+			// 弹框显示
+			$('.box').show();
+			//弹框弹出后隐藏掉滑动条,阻止了滚轮对页面的控制
+			$("html,body").css({overflow:"hidden"});
+		}
+		$(".fixed_guanzhu").click(function(e){
+			e.preventDefault();
+      show()
+		});
+		if(flag == 1 || flag == 0) {
+      
+      show()
+      
+		}
+    }).keydown(function(e){         //document监听按下esc将关闭弹出框及遮罩层
+      if(e.keyCode==27){
+        $('.mask').hide();
+        $('.box').hide();
+        // 重新显示滑动条
+        $("html,body").css({overflow:"auto"});
+      }
+    })
+   // 关闭按钮
+   $('.opens').click(function(e) {
+      //获取索引
+      var index = $('.opens').index(e.target);
+      if(index == 0) {
+        //下次不提醒
+        //window.localStorage.setItem('keys', 2);
+		location.href='<!--{$artvalueN1.route}-->';
+      }else if(index == 1) {
+        //知道了下次提醒
+       // window.localStorage.setItem('keys', 1);
+	   location.href='<!--{$artvalueN2.route}-->';
+      }
+      func_close();
+    });
+	
+	
+
+
+
+	$('.closeicon').click(function(e) {
+     foowwLocalStorage.set("keys", "2", date + 86400);
+	 func_close();
+	});
+	
+  // 关闭函数
+  function func_close(){
+      $('.mask').hide();
+      $('.box').hide();
+      // 重新显示滑动条
+      $("html,body").css({overflow:"auto"});
+    }
+    // 居中函数
+    function center(obj){
+      var screenWidth = $(window).width(), screenHeight = $(window).height(); //当前浏览器窗口的 宽高
+      var scrolltop = $(window).scrollTop();//获取当前窗口距离页面顶部高度
+      var objLeft = (screenWidth - obj.width())/2;
+      var objTop = (screenHeight - obj.height())/2 + scrolltop;
+      obj.css({"left": objLeft + 'px', "top": objTop + 'px','display': 'block'});
+    }
+    $(document).ready(function(){
+      $(".guan").click(function(){
+        $(".nones").show();
+      });
+    });
+    $(".colse").click(function(){
+          $('.nones').hide();
+      });
+    </script>
+<!--{/if}-->
+ <script>
+ $(function(){
+            $(window).scroll(function(){
+                console.log($(document).scrollTop());
+                if($(document).scrollTop() >= 0){
+                    // $('.icon-zhiding').show();
+                    $('.icon-zhiding').fadeIn();
+                }else{
+                    $('.icon-zhiding').fadeOut();
+                }
+            });
+            $(".icon-zhiding").click(function(){
+                console.log($('html,body').scrollTop());
+                $('html,body').animate({"scrollTop":0});
+            });
+        })
+ </script>

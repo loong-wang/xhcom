@@ -1,0 +1,675 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,height=device-height" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1" />
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<!--根据用户选择是否调用可视化代码库-->
+<script src="js/date-time/bootstrap-datepicker.min.js"></script>
+<script src="js/date-time/bootstrap-timepicker.min.js"></script>
+<link rel="stylesheet" href="skins/default/images/datepicker.css" />
+<link rel="stylesheet" href="skins/default/images/bootstrap-timepicker.css" />
+</HEAD>
+<BODY>
+<div class="col-xs-12 col-lg-10">
+<!--{if $act!="person" and  $act!="notice" and $act!="history"}-->
+<ul class="nav nav-tabs">
+<li <!--{if $act!="create"}-->class="active"<!--{/if}-->><a href="order.php?act=list">管理</a></li>
+<li <!--{if $act=="create"}-->class="active"<!--{/if}-->><a href="order.php?act=create">添加</a></li>
+</ul>
+<!--{/if}-->
+
+
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="create" or $act=="edit"}-->
+
+<form id="defaultForm" name="create" method="post" action="order.php?act=<!--{$act}-->save&url=<!--{$url}-->" onSubmit="return check()" enctype="multipart/form-data">
+<input name="id" type="hidden" value="<!--{$edit.id}-->">
+<div class="panel panel-default">
+<div class="panel-heading">添加订单</div>
+			<div class="panel-body">
+			
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">购买号码：</label>
+<div class="col-sm-9 col-xs-12">
+
+<!--{if $act=="edit"}-->
+
+
+
+<textarea name="shopname" style="display:none;"><!--{$edit.shopname}--></textarea>
+<!--{$edit.shopname}-->
+
+<!--{else}-->
+<input name="shopname" type="text" class="form-control" id="shopname"  />
+<!--{/if}-->
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">供应商：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="supply" type="text" class="form-control" id="supply"  value="<!--{$edit.supply}-->"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">进价：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="agent_money" type="text" class="form-control" id="agent_money" placeholder=" 请输入纯数字 "  value="<!--{$edit.agent_money}-->" data-rule-required="true" data-msg-required="请输入进价"   data-rule-number="true" data-msg-number="请输入纯数字"   />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">售价：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="deal_price" type="text" class="form-control" id="deal_price" placeholder=" 请输入纯数字 "  value="<!--{$edit.deal_price}-->" data-rule-required="true" data-msg-required="请输售价"   data-rule-number="true" data-msg-number="请输入纯数字"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">实收金额：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="ordertype" type="text" class="form-control" id="ordertype"  value="<!--{$edit.ordertype}-->" data-rule-number="true" data-msg-number="请输入纯数字" placeholder=" 请输入纯数字 "   />
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">对接渠道：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="taobao_order" type="text" class="form-control" id="taobao_order"  value="<!--{$edit.taobao_order}-->"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">收款渠道：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="payway" type="text" class="form-control" id="payway"  value="<!--{$edit.payway}-->"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">订单状态：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="order_status"  class="form-control" id="order_status"  data-rule-required="true" data-msg-required="请选择订单状态" >
+<option value="">请选择</option>
+<option <!--{if $edit.order_status==1}-->selected="selected"<!--{/if}--> value="1">追踪中</option>
+<option <!--{if $edit.order_status==2}-->selected="selected"<!--{/if}--> value="2">办理中</option>
+<option <!--{if $edit.order_status==3}-->selected="selected"<!--{/if}--> value="3">交易成功</option>
+<option <!--{if $edit.order_status==4}-->selected="selected"<!--{/if}--> value="4">交易失败</option>
+
+
+
+
+
+
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">备注说明：</label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="bewrite" class="form-control" placeholder="备注说明"  ><!--{$edit.bewrite}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+
+</div>
+</div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+</div>
+</form>
+<!--{/if}-->
+
+<!--{if $act=="notice"}-->
+<div class="col-xs-12 col-lg-10">
+
+<div class="main">
+<form id="defaultForm" name="setupsave" method="post" action="order.php?act=savenotice" enctype="multipart/form-data">
+
+<div class="panel panel-default">
+			<div class="panel-heading">
+				更新公告
+			</div>	
+
+
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">更新公告内容</label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="allnotice" style="height:250px;" name="allnotice" class="form-control" cols="100"><!--{$setup.allnotice}--></textarea>
+</div>
+</div>
+</div>
+
+
+
+</div>
+
+
+
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="hidden" name="token" value="56fde7ce" />
+</div>
+
+
+
+
+
+</form>
+</div>
+</div>
+<!--{/if}-->
+<!--{if $act=="history"}-->
+<div class="container-fluid">
+  <div class="col-xs-4">
+<ul class="list-group">
+  <li class="list-group-item active">合计</li>
+  <li class="list-group-item active"><h3><strong>&yen; <!--{$alldate}--></strong></h3>有效订单数：<!--{$alldate_count}--></li>
+</ul>
+</div>
+  <div class="col-xs-4">
+<ul class="list-group">
+  <li class="list-group-item active">今日合计</li>
+  <li class="list-group-item active"><h3><strong>&yen; <!--{$thisday}--></strong></h3>有效订单数：<!--{$thisday_count}--></li>
+</ul>
+</div>
+  <div class="col-xs-4">
+<ul class="list-group">
+  <li class="list-group-item active">昨日合计</li>
+  <li class="list-group-item active"><h3><strong>&yen; <!--{$lastday}--></strong></h3>有效订单数：<!--{$lastday_count}--></li>
+</ul>
+</div>
+</div>
+
+<hr />
+<FORM name="templetser" action="" method="get">
+<input name="act" type="hidden" value="history" />
+<div class="form-group clearfix">
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 col-sm-3 pull-left">
+                    <input name="stime" class="form-control" size="16" type="text" value="<!--{$stime}-->"  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择初始日期">
+                </div><label for="dtp_input2" class="pull-left control-label">-</label>
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 pull-left col-sm-3">
+                    <input name="etime" class="form-control" size="16" type="text" value="<!--{$etime}-->"  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择结束日期">
+                </div>
+				<div class="col-xs-12 col-sm-3 col-lg-2"><button class="btn btn-default"><i class="fa fa-search"></i> 更新排名</button></div>
+</div>
+</FORM>
+<hr />
+
+<div class="container">
+
+
+<!--{section name=loop loop=$historylist max=3}-->
+  <div class="col-xs-4">
+<ul class="list-group">
+  <li class="list-group-item"><span class="pull-right text-<!--{cycle values="danger,info,warning"}-->">TOP<!--{$smarty.section.loop.iteration}--></span><!--{$historylist[loop].username}--></li>
+  <li class="list-group-item"><h3 class="fa fa-user pull-right fa-2x"></h3> <h3><strong>&yen; <!--{$historylist[loop].allmoney}--></strong></h3></li>
+</ul>
+</div>
+<!--{/section}-->
+</div>
+<div class="panel panel-default">
+	<ul class="list-group">
+<!--{section name=loop loop=$historylist start=3}-->
+		<li class="list-group-item"><span class="pull-right">&yen; <!--{$historylist[loop].allmoney}--></span><i class="fa fa-user"></i> <!--{assign var="pm" value=$smarty.section.loop.iteration+3}--><!--{$pm}-->、<!--{$historylist[loop].username}--></li>
+<!--{/section}-->
+	</ul>
+</div>
+<!--{/if}-->
+<!--{if $act=="person"}-->
+<div class="container-fluid">
+  <div class="col-md-4">
+<ul class="list-group">
+  <li class="list-group-item">上月业绩</li>
+  <li class="list-group-item"><h4><strong><!--{$lastmonth|default:'0'}--></strong></h4></li>
+</ul>
+
+<ul class="list-group">
+  <li class="list-group-item">当月业绩</li>
+  <li class="list-group-item"><h4><strong><!--{$thismonth|default:'0'}--></strong></h4></li>
+</ul>
+
+<ul class="list-group">
+  <li class="list-group-item">昨日业绩</li>
+  <li class="list-group-item"><h4><strong><!--{$lastday|default:'0'}--></strong></h4></li>
+</ul>
+
+
+<ul class="list-group">
+  <li class="list-group-item">上月订单数</li>
+  <li class="list-group-item"><h4><strong><!--{$lastmonthcount|default:'0'}--></strong></h4></li>
+</ul>
+<ul class="list-group">
+  <li class="list-group-item">当月订单数</li>
+  <li class="list-group-item"><h4><strong><!--{$thismonthcount|default:'0'}--></strong></h4></li>
+</ul>
+<ul class="list-group">
+  <li class="list-group-item">上月平均利润</li>
+  <li class="list-group-item"><h4><strong><!--{$lastmonthcountarg|default:'0'}--></strong></h4></li>
+</ul>
+<ul class="list-group">
+  <li class="list-group-item">当月平均利润</li>
+  <li class="list-group-item"><h4><strong><!--{$thismonthcountarg|default:'0'}--></strong></h4></li>
+</ul>
+
+
+</div>
+  <div class="col-md-4">
+<ul class="list-group">
+  <li class="list-group-item">月业绩Top.1</li>
+  <li class="list-group-item"><h4><strong><!--{$topcount}--></strong></h4></li>
+</ul>
+
+<ul class="list-group">
+  <li class="list-group-item">今日业绩</li>
+  <li class="list-group-item"><h4><strong><!--{$thisday|default:'0'}--></strong></h4></li>
+</ul>
+
+
+
+<ul class="list-group">
+  <li class="list-group-item">淘宝店收款 <!--{$thism}-->月份</li>
+  <li class="list-group-item"><h4><strong><!--{$thismonth_taoao|default:'0'}--></strong></h4></li>
+</ul>
+
+<ul class="list-group">
+  <li class="list-group-item">工作微信收款 <!--{$thism}-->月份</li>
+  <li class="list-group-item"><h4><strong><!--{$thismonth_wechat|default:'0'}--></strong></h4></li>
+</ul>
+<ul class="list-group">
+  <li class="list-group-item">支付宝收款 <!--{$thism}-->月份</li>
+  <li class="list-group-item"><h4><strong><!--{$thismonth_alipay|default:'0'}--></strong></h4></li>
+</ul>
+
+<ul class="list-group">
+  <li class="list-group-item">银行卡收款 <!--{$thism}-->月份</li>
+  <li class="list-group-item"><h4><strong><!--{$thismonth_bank|default:'0'}--></strong></h4></li>
+</ul>
+
+<ul class="list-group">
+  <li class="list-group-item">企业收款码 <!--{$thism}-->月份</li>
+  <li class="list-group-item"><h4><strong><!--{$thismonth_qiyeback|default:'0'}--></strong></h4></li>
+</ul>
+
+
+
+
+
+  </div>
+  <div class="col-md-4">
+<ul class="list-group">
+  <li class="list-group-item">公告</li>
+  <li class="list-group-item"><!--{$setup.allnotice|nl2br}--></li>
+</ul>
+
+
+  </div>
+</div>
+<!--{/if}-->
+<!--{if $act=="list"}-->
+
+
+
+
+<FORM name="templetser" action="" method="get">
+<input name="act" type="hidden" id="act" value="list">
+<input name="ser" type="hidden" id="ser" value="1">
+<div class="panel panel-info">
+<div class="panel-heading">订单搜索</div>
+<div class="panel-body">
+
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">筛选时间段</label>
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 col-sm-3 pull-left">
+                    <input name="stime" class="form-control" size="16" type="text" value="<!--{$stime}-->"  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择初始日期">
+                </div><label for="dtp_input2" class="pull-left control-label">-</label>
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 pull-left col-sm-3">
+                    <input name="etime" class="form-control" size="16" type="text" value="<!--{$etime}-->"  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择结束日期">
+                </div>
+</div>
+
+
+
+<div class="form-group clearfix">
+
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">筛选项</label>
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="payway" id="payway">
+<option value="">收款渠道</option> 
+<option <!--{if $payway==1}-->selected="selected"<!--{/if}--> value="1" >淘宝店</option>
+<option <!--{if $payway==2}-->selected="selected"<!--{/if}--> value="2" >支付宝</option>
+<option <!--{if $payway==3}-->selected="selected"<!--{/if}--> value="3" >工作微信</option>
+<option <!--{if $payway==4}-->selected="selected"<!--{/if}--> value="4" >银行卡</option>
+<option <!--{if $payway==5}-->selected="selected"<!--{/if}--> value="5">企业收款码</option>
+</select>	
+
+</div>
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="ordertype" id="ordertype">
+<option value="">实收金额</option> 
+<option <!--{if $ordertype==1}-->selected="selected"<!--{/if}--> value="1" >追踪中</option>
+<option <!--{if $ordertype==2}-->selected="selected"<!--{/if}--> value="2" >收定金</option>
+<option <!--{if $ordertype==3}-->selected="selected"<!--{/if}--> value="3" >收全款</option>
+<option <!--{if $ordertype==4}-->selected="selected"<!--{/if}--> value="4" >代收货款</option>
+
+</select>	
+</div>
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="uid" id="uid">
+<option value="">管理员</option> 
+<!--{foreach from=$adminlist item=newview name=foo}-->
+<option <!--{if $uid==$newview.uid}-->selected="selected"<!--{/if}--> value="<!--{$newview.uid}-->" ><!--{$newview.username}--></option>
+<!--{/foreach}-->
+</select>	
+</div>
+
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="verify" id="verify">
+<option value="">审核情况</option> 
+<option <!--{if $verify==1}-->selected="selected"<!--{/if}--> value="1" >通过审核的</option>
+<option <!--{if $verify==2}-->selected="selected"<!--{/if}--> value="2" >未经审核的</option>
+
+</select>	
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="form-group clearfix">
+
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">搜索关键词</label>
+<div class="col-sm-3 col-lg-4 col-xs-12">
+<input name="keyword" type="text" class="form-control" value="<!--{$keyword}-->" placeholder=" 商品名称/对接渠道/售价/进价" >
+</div>
+<div class="col-sm-3 col-lg-4 col-xs-12">
+<select class="form-control" name="order_status" id="order_status">
+<option value="">订单状态</option> 
+<option <!--{if $order_status==1}-->selected="selected"<!--{/if}--> value="1" >追踪中</option>
+<option <!--{if $order_status==2}-->selected="selected"<!--{/if}--> value="2" >办理中</option>
+<option <!--{if $order_status==3}-->selected="selected"<!--{/if}--> value="3" >交易成功</option>
+<option <!--{if $order_status==4}-->selected="selected"<!--{/if}--> value="4"> 交易失败</option>
+
+
+
+</select>	
+</div>
+<div class="col-sm-3 col-lg-4 col-xs-12">
+<input name="speuid" type="text" class="form-control" value="<!--{$speuid}-->" placeholder=" 指定管理员 " >
+</div>
+
+</div>
+
+
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label"></label>
+<div class=" col-xs-12 col-sm-3 col-lg-2"><button class="btn btn-default"><i class="fa fa-search"></i> 搜索</button></div>
+</div>
+
+
+
+
+</div>
+</div>
+</FORM>
+
+
+<div class="input-group clearfix form-group">
+<a class="btn btn-primary" href="order.php?act=create"><i class="fa fa-plus"></i> 添加订单管理</a>
+</div>
+
+
+
+<table style="" border="1" cellspacing="10" cellpadding="10">
+					<thead>
+						<tr>
+<th width="50" style="text-align:center;">ID</th>
+<th width="70" style="text-align:center;">订单日期</th>
+<th width="70" style="text-align:center;">更改日期</th>
+<th width="70" style="text-align:center;">购买号码</th>
+<th width="70" style="text-align:center;">供应商</th>
+<th width="50" style="text-align:center;">进价</th>
+<th width="50" style="text-align:center;">售价</th>
+<th width="70" style="text-align:center;">实收额</th>
+<th width="70" style="text-align:center;">尾款</th>
+<th width="70" style="text-align:center;">利润</th>
+
+
+
+<th width="70" style="text-align:center;">对接渠道</th>
+
+
+
+<th width="70" style="text-align:center;">收款渠道</th>
+<th width="70" style="text-align:center;">订单状态</th>
+<th width="70" style="text-align:center;">备注</th>
+<th width="70" style="text-align:center;">管理员</th>
+
+
+
+<th width="70" style="text-align:center;">操作</th>
+
+</tr>
+
+			</thead>
+					<tbody>
+ <!--{section name=loop loop=$order_list}-->
+<tr align="center">
+<td><!--{$order_list[loop].id}--></td>
+<td><!--{$order_list[loop].addtime|date_format:'%Y-%m-%d'}--><!--{if $order_list[loop].vid and $order_list[loop].addtime|date_format:'%Y-%m-%d'!=$order_list[loop].vaddtime|date_format:'%Y-%m-%d'}--><br /><span class="text-danger">=><!--{$order_list[loop].vaddtime|date_format:'%Y-%m-%d'}--></span><!--{/if}--></td>
+<td><!--{$order_list[loop].editime|date_format:'%Y-%m-%d'}--></td>
+<td><!--{$order_list[loop].shopname}--><!--{if $order_list[loop].vid and $order_list[loop].shopname!=$order_list[loop].vshopname}--><br /><span class="text-danger">=><!--{$order_list[loop].vshopname}--></span><!--{/if}--></td>
+<Td><!--{$order_list[loop].supply}--></Td>
+<td><!--{$order_list[loop].agent_money}--><!--{if $order_list[loop].vid and $order_list[loop].agent_money!=$order_list[loop].vagent_money}--><br /><span class="text-danger">=><!--{$order_list[loop].vagent_money}--></span><!--{/if}--></td>
+<td><!--{$order_list[loop].deal_price}--><!--{if $order_list[loop].vid and $order_list[loop].deal_price!=$order_list[loop].vdeal_price}--><br /><span class="text-danger">=><!--{$order_list[loop].vdeal_price}--></span><!--{/if}--></td>
+<td><!--{$order_list[loop].ordertype}--><!--{if $order_list[loop].vid and $order_list[loop].ordertype!=$order_list[loop].vordertype}--><br /><span class="text-danger">=><!--{$order_list[loop].vordertype}--></span><!--{/if}--></td>
+<td><!--{$order_list[loop].deal_price-$order_list[loop].ordertype}--></td>
+<td><!--{$order_list[loop].deal_price-$order_list[loop].agent_money}--></td>
+
+
+
+
+
+<td><!--{$order_list[loop].taobao_order}--><!--{if $order_list[loop].vid and $order_list[loop].taobao_order!=$order_list[loop].vtaobao_order}--><br /><span class="text-danger">=><!--{$order_list[loop].vtaobao_order}--></span><!--{/if}--></td>
+
+
+
+<td><!--{$order_list[loop].payway}--><!--{if $order_list[loop].vid and $order_list[loop].payway!=$order_list[loop].vpayway}--><br /><span class="text-danger">=><!--{$order_list[loop].vpayway}--></span><!--{/if}--></td>
+<td><!--{$order_list[loop].order_status}--></td>
+<td><!--{$order_list[loop].bewrite}--><!--{if $order_list[loop].vid and $order_list[loop].bewrite!=$order_list[loop].vbewrite}--><br /><span class="text-danger">=><!--{$order_list[loop].vbewrite}--></span><!--{/if}--></td>
+
+<td><!--{$order_list[loop].adminname}--></td>
+
+
+<td>
+
+<!--{if $order_list[loop].verify==1}-->
+<!--{if $smarty.session.groupid==1}-->
+<a href="order.php?act=toverify&mod=success&id=<!--{$order_list[loop].id}-->&url=<!--{$url}-->">通过审核</a> | 
+<a href="order.php?act=toverify&mod=failed&id=<!--{$order_list[loop].id}-->&url=<!--{$url}-->">拒绝审核</a>
+<!--{else}-->
+审核中...
+<!--{/if}-->
+<!--{else}-->
+<a href="order.php?act=edit&id=<!--{$order_list[loop].id}-->&url=<!--{$url}-->"><i class="fa fa-pencil" ></i></a>
+<!--{/if}-->
+</td>
+</tr>
+<!--{/section}-->
+				
+</tbody>
+				</table><br />
+		<div class="pull-right"><!--{$page}--></div>		
+
+
+
+
+
+<!--{/if}-->
+
+<script language="javascript">
+$(document).ready(function() {
+
+$('.date-picker').datepicker();
+		
+
+		
+		
+});
+function ondel(id){
+ question = confirm("确实要删除吗?") 
+if (question !="0")
+{
+ location.href="order.php?act=del&id="+id+"&url=<!--{$url}-->";
+}
+}
+
+
+</script>
+
+<!--{if $act=="view"}-->
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD><TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+            <TBODY>
+              <TR id=cat>
+                <TD height="20" colspan="3" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/layout_content.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 详细列表 [ <a href="order.php?act=list" CLASS="style3"><FONT COLOR=#666666>订单管理管理</FONT></A> ]                 </TD>
+                </TR>
+              
+              <tr align="MIDDLE">
+                <td width="35" height="35" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td width="100" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">ID：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <!--{$view.id}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#73C7F4"><!--{$setup.cn_lang}--></font></div></td>
+                <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">标题：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{$view.cn_title}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#9A6801"><!--{$setup.tk_lang}--></font></div></td>
+                <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">标题：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{$view.tk_title}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#006666"><!--{$setup.en_lang}--></font></div></td>
+                <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">标题：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{$view.en_title}-->
+                </div></td>
+              </tr>
+			  <!--{if $view.pic!=""}-->
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt">&nbsp;</td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">图片地址：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.pic}--></td>
+              </tr>
+			  <!--{/if}-->
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">链接地址：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.link}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">排序：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{$view.compositor}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">是否显示：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{if $view.available==1}-->显示<!--{else}-->不显示<!--{/if}-->
+                </div></td>
+              </tr>
+              
+              <TR align=middle>
+                <TD colspan="3" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+              </TR>
+            </TBODY>
+          </TABLE></TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 具体订单管理详细列表。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

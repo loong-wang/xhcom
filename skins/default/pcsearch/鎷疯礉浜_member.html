@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title}-->-<!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<link href="<!--{$root}-->/css/style.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/css/member.css" rel="stylesheet" type="text/css" />
+<script language="javascript" src="<!--{$root}-->/js/global.js"></script>
+<script language="javascript" src="<!--{$root}-->/js/MSClass.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/js/jquery-1.83.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/js/slider.js"></script> 
+<script type="text/javascript" src="<!--{$root}-->/js/slide.js"></script>
+<script language="javascript">
+function regetImageN() {
+    var today = new Date();
+	var today_ms = ""
+		+ today.getFullYear() + (today.getMonth() + 1) + today.getDate()
+		+ today.getMinutes() + today.getSeconds() + today.getMilliseconds();
+    document.getElementById('imger').src = '../include/auth/getimage.php?' + today_ms;
+}
+
+</script>
+
+</head>
+<body>
+
+<!--{include file="common/top.html"}-->
+
+
+<div class="dlbj">
+	<div class="jianjie1">
+<!--{$lang.top_home}--> > <!--{$ltitle}-->
+    </div>
+	
+<!--{if $act=="login" or  $act=="reg" or  $act=="findout"}-->
+<div>
+
+    <div class="main">
+        <div id="login_border">   
+
+<!--{if $act=="login"}--><!--{include file="common/auth/cn_login.html"}--><!--{/if}-->
+<!--{if $act=="findout"}--><!--{include file="common/auth/cn_findout.html"}--><!--{/if}-->
+<!--{if $act=="reg"}--><!--{include file="common/auth/cn_reg.html"}--><!--{/if}-->	
+        </div>
+    </div>
+</div>
+
+<!--{else}-->
+<div class="jianjie2a"><ul>
+<li <!--{if $act=="index"}-->class="laa"<!--{/if}-->><a href="member.php">会员中心</a></li>
+<li <!--{if $act=="edit"}-->class="laa"<!--{/if}-->><a href="member.php?act=edit">个人资料</a></li>
+<li <!--{if $act=="password"}-->class="laa"<!--{/if}-->><a href="member.php?act=password">修改密码</a></li>
+<li <!--{if $act=="logout"}-->class="laa"<!--{/if}-->><a href="member.php?act=logout">退出</a></li>
+</ul></div>
+
+<div class="nymain">
+        <div class="wdzh">
+          
+            <div class="r_main">
+			<!--{if $act=="index"}--><!--{include file="common/auth/cn_index.html"}--><!--{/if}-->
+			<!--{if $act=="edit"}--><!--{include file="common/auth/cn_edit.html"}--><!--{/if}-->
+			<!--{if $act=="password"}--><!--{include file="common/auth/cn_password.html"}--><!--{/if}-->
+			<!--{if $act=="ding"}--><!--{include file="common/auth/cn_ding.html"}--><!--{/if}-->
+			</div>
+        </div>
+</div>
+<!--{/if}-->
+<!---------------------------------------------bottom------------------------------------------------------>
+</div>
+<!--{include file="common/bottom.html"}-->
+</body>
+</html>

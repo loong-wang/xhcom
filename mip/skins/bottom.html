@@ -1,0 +1,18 @@
+<mip-fixed type="gototop">
+    <mip-gototop threshold='300'></mip-gototop>
+</mip-fixed>
+<div class="mip-share-container">
+    <mip-share 
+        title="<!--{$setup.name}-->" 
+        content="<!--{$setup.other}-->" 
+        icon="<!--{$view.pic|default:$top.pic}-->" 
+        layout="responsive"
+        width="414"
+        height="158">
+    </mip-share>
+</div>
+<div class="clear"></div>
+<div class="effectNav">
+<h3><a href="<!--{$root}-->/"><!--{$lang.home}--></a> | </h3>
+<h3>©<!--{$smarty.now|date_format:'%Y'}--> <!--{$setup.name|mbtruncate:24:''}--> <a href="<!--{$root}-->//sitemap.php"><!--{$lang.sitemap}--></a></h3>
+</div>

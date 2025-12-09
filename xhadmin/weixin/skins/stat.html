@@ -1,0 +1,359 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>巨腾信息科技有限公司管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<link href="./resource/css/main.css" rel="stylesheet">
+<link href="./resource/css/plan.css" rel="stylesheet">
+<script src="./resource/js/charts/jquery.flot.js"></script>
+<script src="./resource/js/charts/jquery.flot.orderBars.js"></script>
+<script src="./resource/js/charts/jquery.flot.pie.js"></script>
+<script src="./resource/js/charts/jquery.flot.resize.js"></script>
+<script type="text/javascript" src="./resource/js/highcharts.js"></script>
+</HEAD>
+<BODY >
+
+
+
+				  
+
+<div class="col-xs-12 col-lg-10">
+
+<div id="content" style=" width:100%; padding:0; margin:0;">
+<div class="container" style="width:96%; padding:0; margin:0;">
+		
+		<div class="row">
+			
+			 <!-- /span3 -->
+			
+			
+			
+<div class="span9">
+<h1 class="page-title" style=" height:50px; line-height:50px; padding:0; margin-top:0;"><i class="icon-signal"></i>销售统计</h1>
+
+
+<div class="widget">
+					<div class="widget-header">
+						<h3 style="height:30px; line-height:30px; margin:0; padding:0;">数据概况(含商品支付与订单支付)</h3>
+					</div> <!-- /widget-header -->
+														
+					<div class="widget-content">
+						
+						<div class="pricing-plans plans-3">
+							
+						<div class="plan-container">
+					        <div class="plan">
+						        <div class="plan-header">
+					                
+						        	<div class="plan-title">
+						        		总订单数	        		
+					        		</div> <!-- /plan-title -->
+					                
+						            <div class="plan-price">
+					                	<span class="note"></span><!--{$total|default:0}--><span class="term">单位：份</span>
+									</div> <!-- /plan-price -->
+									
+						        </div> <!-- /plan-header -->	        
+						        
+						        
+					
+							</div> <!-- /plan -->
+					    </div> <!-- /plan-container -->
+					    
+					    <div class="plan-container">
+					        <div class="plan">
+						        <div class="plan-header">
+					                
+						        	<div class="plan-title">
+						        		总销售量	        		
+					        		</div> <!-- /plan-title -->
+					                
+						            <div class="plan-price">
+					                	<span class="note">$</span><!--{$total_fee|default:0.00}--><span class="term">单位：元</span>
+									</div> <!-- /plan-price -->
+									
+						        </div> <!-- /plan-header -->       
+						        
+						        
+					
+							</div> <!-- /plan -->
+					    </div> <!-- /plan-container -->
+					    
+					    <div class="plan-container">
+					        <div class="plan orange">
+						        <div class="plan-header">
+					                
+						        	<div class="plan-title">
+						        		上月销售量	        		
+					        		</div> <!-- /plan-title -->
+					                
+						            <div class="plan-price">
+					                	<span class="note">$</span><!--{$total_fee_last|default:0.00}--><span class="term">单位：元</span>
+									</div> <!-- /plan-price -->
+									
+						        </div> <!-- /plan-header -->	          
+						        
+						        
+					
+							</div> <!-- /plan -->
+					    </div> <!-- /plan-container -->
+				
+				
+					</div> <!-- /pricing-plans -->
+										
+					</div> <!-- /widget-content -->
+					
+				</div>
+				
+				
+<div class="widget">
+<div class="widget-header"><h3 style="height:30px; line-height:30px; margin:0; padding:0;">近周报表(含商品支付与订单支付)</h3></div>
+<div class="widget-content">
+<div class="col-md-6">
+<div id="container_1" style="width:400px;height:300px;margin:0 auto"></div>
+</div>
+
+<div class="col-md-6">
+<div id="container_2" style="width:400px;height:300px;margin:0 auto"></div>
+</div>
+</div>
+</div>
+				
+<script type="text/javascript">
+$(function () {
+	$('#container_1').highcharts({
+		title: {//走势图标题
+			text: '近周销售金额数据',
+			x: 20 ,
+			//style:{display:"none"}可隐藏
+		},
+		subtitle: {//走势图来源
+			text: '',
+			x: 20,
+			style:{display:"none"}//可隐藏
+		},
+		xAxis: {//X轴分类
+			categories: [<!--{section name=loop loop=$dateb step=-1}-->'<!--{$dateb[loop]}-->'<!--{if !$smarty.section.loop.last}-->,<!--{/if}--><!--{/section}-->]
+		},
+		yAxis: {//Y轴会根据series的data数值自动分格并划分上下限
+			title: {
+				text: '(单位：元)',//Y轴表示的文本
+				//style:{display:"none"}可隐藏
+			}
+		},
+		tooltip: {
+			valueSuffix: '(元)'//数据的后辍
+		},
+		legend:{//线条所表示的品种分类
+			enabled:0,//0为隐藏1为显示
+			layout: 'vertical',
+			align: 'right',
+			verticalAlign: 'middle',
+			borderWidth: 0
+		},
+		credits:{//制作人；可作为本站水印
+			text:"",
+			href:"",
+			position:{x:-250,y:-180},
+			style:{"z-index":"999"}
+		},
+		series: [{//可以为多个品种
+			name: '',
+			data: [<!--{section name=loop loop=$menb step=-1}--><!--{$menb[loop]}--><!--{if !$smarty.section.loop.last}-->,<!--{/if}--><!--{/section}-->]
+		}]
+	});
+
+
+
+
+	$('#container_2').highcharts({
+		title: {//走势图标题
+			text: '近周销售件数统计',
+			x: 20 ,
+			//style:{display:"none"}可隐藏
+		},
+		subtitle: {//走势图来源
+			text: '',
+			x: 20,
+			style:{display:"none"}//可隐藏
+		},
+		xAxis: {//X轴分类
+			categories: [<!--{section name=loop loop=$dateb step=-1}-->'<!--{$dateb[loop]}-->'<!--{if !$smarty.section.loop.last}-->,<!--{/if}--><!--{/section}-->]
+		},
+		yAxis: {//Y轴会根据series的data数值自动分格并划分上下限
+			title: {
+				text: '(单位：件)',//Y轴表示的文本
+				//style:{display:"none"}可隐藏
+			}
+		},
+		tooltip: {
+			valueSuffix: '(件)'//数据的后辍
+		},
+		legend:{//线条所表示的品种分类
+			enabled:0,//0为隐藏1为显示
+			layout: 'vertical',
+			align: 'right',
+			verticalAlign: 'middle',
+			borderWidth: 0
+		},
+		credits:{//制作人；可作为本站水印
+			text:"",
+			href:"",
+			position:{x:-250,y:-180},
+			style:{"z-index":"999"}
+		},
+		series: [{//可以为多个品种
+			name: '',
+			data: [<!--{section name=loop loop=$numb step=-1}--><!--{$numb[loop]}--><!--{if !$smarty.section.loop.last}-->,<!--{/if}--><!--{/section}-->]
+		}]
+	});
+	
+	
+	
+});
+</script>
+
+				
+
+<div class="col-md-6">
+				<div class="widget" style="padding:0; margin:0;">
+					
+					<div class="widget-header">
+						<h3 style="height:30px; line-height:30px; margin:0; padding:0;">最受欢迎销售商品TOP10 (只针商品支付)</h3>
+					</div> <!-- /widget-header -->
+														
+					<div class="widget-content">
+						
+						<div id="pie-chart" class="chart-holder"></div> <!-- /donut-chart -->
+						
+						
+										
+					</div> <!-- /widget-content -->
+					
+				</div> 
+</div>
+
+
+<script language="javascript">
+$(function () {
+		var data = [];
+		var series = Math.floor(Math.random()*10)+1;
+		var series = <!--{section name=loop loop=$buy_more}--><!--{if $smarty.section.loop.last}--><!--{$smarty.section.loop.index_next}--><!--{/if}--><!--{/section}-->;
+<!--{section name=loop loop=$buy_more}-->
+data[<!--{$smarty.section.loop.index}-->] = { label: " <!--{$buy_more[loop].title}-->", data: <!--{$buy_more[loop].total}-->}
+<!--{/section}-->
+	
+	$.plot($("#pie-chart"), data, 
+	{
+			colors: ["#F90", "#3C4049", "#666", "#BBB"],
+			series: {
+				pie: { 
+					show: true,
+					label: {
+						show: false,
+						formatter: function(label, series){
+							return '<div style="font-size:11px;text-align:center;padding:4px;color:white;">'+label+'<br/>'+Math.round(series.percent)+'%</div>';
+						},
+						threshold: 0.1
+					}
+				}
+			},
+			legend: {
+				show: true,
+				noColumns: 1, // number of colums in legend table
+				labelFormatter: null, // fn: string -> string
+				labelBoxBorderColor: "#888", // border color for the little label boxes
+				container: null, // container (as jQuery object) to put legend in, null means default on top of graph
+				position: "ne", // position of default legend container within plot
+				margin: [5, 10], // distance from grid edge to default legend container within plot
+				backgroundOpacity: 0 // set to 0 to avoid background
+			},
+			grid: {
+				hoverable: false,
+				clickable: false
+			},
+	});
+	
+	});
+</script>
+
+
+
+<div class="col-md-6">
+				<div class="widget">
+					
+					<div class="widget-header">
+						<h3 style="height:30px; line-height:30px; margin:0; padding:0;">最高收入商品TOP10 (只针商品支付)</h3>
+					</div> <!-- /widget-header -->
+														
+					<div class="widget-content">
+						
+						<div id="pie-chart_r" class="chart-holder"></div> <!-- /donut-chart -->
+						
+						
+										
+					</div> <!-- /widget-content -->
+					
+				</div>
+</div>
+<script language="javascript">
+$(function () {
+		var data = [];
+		var series = Math.floor(Math.random()*10)+1;
+var series = <!--{section name=loop loop=$bit_more}--><!--{if $smarty.section.loop.last}--><!--{$smarty.section.loop.index_next}--><!--{/if}--><!--{/section}-->;
+<!--{section name=loop loop=$bit_more}-->
+data[<!--{$smarty.section.loop.index}-->] = { label: " <!--{$bit_more[loop].title}-->", data: <!--{$bit_more[loop].cash_fee_last}-->}
+<!--{/section}-->
+	
+	$.plot($("#pie-chart_r"), data, 
+	{
+			colors: ["#F90", "#3C4049", "#666", "#BBB"],
+			series: {
+				pie: { 
+					show: true,
+					label: {
+						show: false,
+						formatter: function(label, series){
+							return '<div style="font-size:11px;text-align:center;padding:4px;color:white;">'+label+'<br/>'+Math.round(series.percent)+'%</div>';
+						},
+						threshold: 0.1
+					}
+				}
+			},
+			legend: {
+				show: true,
+				noColumns: 1, // number of colums in legend table
+				labelFormatter: null, // fn: string -> string
+				labelBoxBorderColor: "#888", // border color for the little label boxes
+				container: null, // container (as jQuery object) to put legend in, null means default on top of graph
+				position: "ne", // position of default legend container within plot
+				margin: [5, 10], // distance from grid edge to default legend container within plot
+				backgroundOpacity: 0 // set to 0 to avoid background
+			},
+			grid: {
+				hoverable: false,
+				clickable: false
+			},
+	});
+	
+	});
+</script>		
+				
+				
+				
+				
+			</div> <!-- /span9 -->
+			
+			
+		</div> <!-- /row -->
+		
+	</div> 
+</div></div>
+
+
+
+<script src="./resource/js/charts/line.js"></script>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

@@ -1,0 +1,15 @@
+<!--{setconf title="不带图片文章样式" pic="images/norlist.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.newslist {height:auto;line-height:35px;clear:both;text-align:left;width:100%;}
+.newslist li {padding-left:4%; padding-right:1%; height:35px; width:95%; background:#f7f4dd; position:relative; overflow:hidden;}
+.newslist_icon{ position:absolute; left:10px; width:10px; background:#ffc700; height:10px; top:12px;}
+.newslist span {color:#333;float:right; font-size:12px; padding-left:1%;}
+.newslist .linkNewsName {color:#333333;padding-left:5px;padding-top:4px;}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<ul class="newslist">
+<!--{section name=loop loop=$prolist}-->
+<li <!--{if $smarty.section.loop.index_next is div by 2}-->style="background:#fff;"<!--{/if}-->><div class="newslist_icon"></div><span>[<!--{$prolist[loop].time}-->]</span><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].title}--></a></li>
+<!--{/section}-->
+</ul>
+<!--{include file="moudel/system/fpage.html"}-->

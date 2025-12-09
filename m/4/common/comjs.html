@@ -1,0 +1,29 @@
+
+<script type="text/javascript">
+    $(document).ready(function() {
+		$("body").on("click",".down",function(e){
+      
+            e.stopPropagation();
+            $(".con").removeClass("hides");
+            $('body').css({ 
+            "overflow-x":"hidden",
+            "overflow-y":"hidden" 
+});
+        });
+        $(document).click(function() {
+            if (!$(".con").hasClass("hides")) {
+                $(".con").addClass("hides");
+            }
+            $('body').css({ 
+            "overflow-x":"auto",
+            "overflow-y":"auto" 
+});
+        });
+    });
+    </script>
+<script>
+  $("body").on("click",".footer_l a p",function(){
+
+ $(this).addClass('actives').parent().siblings().find("p").removeClass("actives")
+});
+</script>

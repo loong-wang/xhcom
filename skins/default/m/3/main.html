@@ -1,0 +1,307 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title}-->-<!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="stylesheet" href="<!--{$root}-->/m/3/css/amazeui.min.css" type="text/css" />
+<link rel="stylesheet" href="<!--{$root}-->/m/3/css/app.css" type="text/css" />
+<script language="javascript" src="<!--{$root}-->/js/validator.js"></script>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+<body>
+<!--{include file="m/3/common/top.html"}-->
+<!--{if $act=='list'}-->
+<!--{if $minfo.type=='info'}-->
+<!--{if $nextcat}-->
+<div class="am-slidessz">
+<h2><!--{$minfo.title}--></h2>
+<ul class="am-fl">
+<!--{section name=loop loop=$nextcat max=4}-->
+<li><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].title}--></a></li>
+<!--{/section}-->
+</ul>
+<div style="clear:both"></div>
+</div>
+<script language="javascript">$("body").addClass('aboutus');
+$(".ft-header2").addClass('ft-header1');
+$(".ft-header2").removeClass('ft-header2');
+$("h1.am-header-title").remove();
+</script>
+<!--{else}-->
+<div class="company"><!--{$minfo.mob_content|default:$minfo.content}--><!--{if $minfo.addform}--><!--{include file=$minfo.addform}--><!--{/if}--></div>
+<!--{/if}-->
+<!--{/if}-->
+
+<!--{if $minfo.type=='news'}-->
+<!--{if $nextcat}-->
+<div data-am-widget="tabs" class="am-tabs am-tabs-d2" >
+<ul class="am-tabs-nav am-cf">
+<!--{section name=loop loop=$nextcat max=4}-->
+<li<!--{if $smarty.section.loop.first}--> class="am-active"<!--{/if}-->><a href="[data-tab-panel-<!--{$smarty.section.loop.index}-->]"><!--{$nextcat[loop].title|mbtruncate:8}--></a></li>
+<!--{/section}-->
+</ul>
+<div class="am-tabs-bd">
+<!--{section name=loop loop=$nextcat max=4}-->
+<div data-tab-panel-<!--{$smarty.section.loop.index}--> class="am-tab-panel <!--{if $smarty.section.loop.first}-->am-active<!--{/if}-->">
+<ul class="new">
+<!--{insert assign="artvalue" name="getlist" type="article" pid=$nextcat[loop].id num=10 text_num=100}-->
+<!--{foreach from=$artvalue item=newview name=foo}-->
+<li>
+<a href="<!--{$newview.myurl}-->">
+<img src='<!--{insert name="tool_image" width=173 height=126 filename=$newview.pic}-->'>
+<div class="text">
+<h3 class="title"><!--{$newview.title}--></h3>
+<p class="intro"><!--{$newview.descrition|mbtruncate:70}--></p>
+</div>
+</a>
+</li>
+<!--{/foreach}-->
+</ul>
+<ul data-am-widget="pagination" class="am-pagination am-pagination-default">
+<li class="am-pagination-next "><a href="<!--{$nextcat[loop].route}-->" class=""><!--{$lang.more}--><!--{$nextcat[loop].title}--></a> </li>
+</ul>
+</div>
+<!--{/section}-->
+</div>
+</div>
+<!--{else}-->
+<div data-am-widget="tabs" class="am-tabs am-tabs-d2" >
+<div class="am-tabs-bd">
+<div data-tab-panel-0 class="am-tab-panel am-active">
+<ul class="new">
+<!--{section name=loop loop=$prolist}-->
+<li>
+<a href="<!--{$prolist[loop].myurl}-->">
+<img src='<!--{insert name="tool_image" width=173 height=126 filename=$prolist[loop].pic}-->'>
+<div class="text">
+<h3 class="title"><!--{$prolist[loop].title}--></h3>
+<p class="intro"><!--{$prolist[loop].descrition|mbtruncate:70}--></p>
+</div>
+</a>
+</li>
+<!--{/section}-->
+</ul>
+</div>
+</div>
+</div>
+<div class="blank5"></div>
+<div class="fpage"><!--{$page}--></div>	
+<!--{/if}-->
+<!--{/if}-->
+
+<!--{if $minfo.type=='pic'}-->
+<!--{if $nextcat}-->
+<div data-am-widget="tabs" class="am-tabs am-tabs-d2 case" >
+<ul class="am-tabs-nav am-cf">
+<!--{section name=loop loop=$nextcat max=4}-->
+<li<!--{if $smarty.section.loop.first}--> class="am-active"<!--{/if}-->><a href="[data-tab-panel-<!--{$smarty.section.loop.index}-->]"><!--{$nextcat[loop].title|mbtruncate:8}--></a></li>
+<!--{/section}-->
+</ul>
+<div class="am-tabs-bd">
+<!--{section name=loop loop=$nextcat max=4}-->
+<div data-tab-panel-<!--{$smarty.section.loop.index}--> class="am-tab-panel <!--{if $smarty.section.loop.first}-->am-active<!--{/if}-->">
+<ul data-am-widget="gallery" class="am-gallery am-avg-sm-2 am-avg-md-3 am-avg-lg-4 am-gallery-default"  >
+<!--{insert assign="artvalue" name="getlist" type="article" pid=$nextcat[loop].id num=10 text_num=100}-->
+<!--{foreach from=$artvalue item=newview name=foo}-->
+<li>
+<div class="am-gallery-item">
+<a href="<!--{$newview.myurl}-->" class="">
+<img src='<!--{insert name="tool_image" width=290 height=273 filename=$newview.pic}-->'>
+<h3 class="am-gallery-title"><!--{$newview.title}--></h3></a>
+</div>
+</li>
+<!--{/foreach}-->
+</ul>
+<ul data-am-widget="pagination" class="am-pagination am-pagination-default">
+<li class="am-pagination-next "><a href="<!--{$nextcat[loop].route}-->" class=""><!--{$lang.more}--><!--{$nextcat[loop].title}--></a> </li>
+</ul>
+</div>
+<!--{/section}-->	          
+</div>
+</div>
+<!--{else}-->
+<div class="am-tabs-bd">
+<div data-tab-panel-0 class="am-tab-panel am-active">
+<ul data-am-widget="gallery" class="am-gallery am-avg-sm-2 am-avg-md-3 am-avg-lg-4 am-gallery-default"  >
+<!--{section name=loop loop=$prolist}-->
+<li>
+<div class="am-gallery-item">
+<a href="<!--{$prolist[loop].myurl}-->" class=""><img src='<!--{insert name="tool_image" width=290 height=273 filename=$prolist[loop].pic}-->'><h3 class="am-gallery-title"><!--{$prolist[loop].title}--></h3></a>
+</div>
+</li>
+<!--{/section}-->
+</ul>
+</div>
+</div>
+<!--{include file="moudel/system/fpage.html"}-->
+<!--{/if}-->
+<!--{/if}-->
+
+
+<!--{if $minfo.type=='down'}-->
+<!--{if $nextcat}-->
+<div data-am-widget="tabs" class="am-tabs am-tabs-d2" >
+<ul class="am-tabs-nav am-cf">
+<!--{section name=loop loop=$nextcat max=4}-->
+<li<!--{if $smarty.section.loop.first}--> class="am-active"<!--{/if}-->><a href="[data-tab-panel-<!--{$smarty.section.loop.index}-->]"><!--{$nextcat[loop].title}--></a></li>
+<!--{/section}-->
+</ul>
+<div class="am-tabs-bd">
+<!--{section name=loop loop=$nextcat max=4}-->
+<div data-tab-panel-<!--{$smarty.section.loop.index}--> class="am-tab-panel <!--{if $smarty.section.loop.first}-->am-active<!--{/if}-->">
+<ul class="new">
+<!--{insert assign="artvalue" name="getlist" type="article" pid=$nextcat[loop].id num=10 text_num=100}-->
+<!--{foreach from=$artvalue item=newview name=foo}-->
+<li>
+<a href="<!--{$newview.mydownurl}-->">
+<img src='<!--{insert name="tool_image" width=173 height=126 filename=$newview.pic}-->'>
+<div class="text">
+<h3 class="title"><!--{$newview.title}--></h3>
+<p class="intro"><!--{$newview.descrition}--></p>
+</div>
+</a>
+</li>
+<!--{/foreach}-->
+</ul>
+<ul data-am-widget="pagination" class="am-pagination am-pagination-default">
+<li class="am-pagination-next "><a href="<!--{$nextcat[loop].route}-->" class=""><!--{$lang.more}--><!--{$nextcat[loop].title}--></a> </li>
+</ul>
+</div>
+<!--{/section}-->
+</div>
+</div>
+<!--{else}-->
+<div data-am-widget="tabs" class="am-tabs am-tabs-d2" >
+<div class="am-tabs-bd">
+<div data-tab-panel-0 class="am-tab-panel am-active">
+<ul class="new">
+<!--{section name=loop loop=$prolist}-->
+<li>
+<a href="<!--{$prolist[loop].mydownurl}-->">
+<img src='<!--{insert name="tool_image" width=173 height=126 filename=$prolist[loop].pic}-->'>
+<div class="text">
+<h3 class="title"><!--{$prolist[loop].title}--></h3>
+<p class="intro"><!--{$prolist[loop].descrition|mbtruncate:100}--></p>
+</div>
+</a>
+</li>
+<!--{/section}-->
+</ul>
+</div>
+</div>
+</div>
+<div class="blank5"></div>
+<div class="fpage"><!--{$page}--></div>	
+<!--{/if}-->
+<!--{/if}-->
+<!--{/if}-->
+
+<!--{if $act=='page'}-->
+
+
+
+
+<div class="text-con">
+<h2><!--{$view.title}--></h2>
+<h3><!--{$lang.sys_author}--><!--{$view.author}--> &nbsp;&nbsp;&nbsp; <!--{$lang.sys_hits}--><!--{$view.hits}--> &nbsp;&nbsp;&nbsp;<!--{$view.time}--></h3>
+</div>
+<div class="zhanshi">
+<!--{if $pic_array}-->
+<link rel="stylesheet" href="<!--{$root}-->/m/2/css/photoswipe-inneer.css"> 
+<link rel="stylesheet" href="<!--{$root}-->/m/2/css/default-skin.css"> 
+<script src="<!--{$root}-->/m/2/js/photoswipe.min.js"></script> 
+<script src="<!--{$root}-->/m/2/js/photoswipe-ui-default.min.js"></script> 
+<div id="photos"><img src="<!--{$view.pic}-->" /><p><!--{$lang.hitphotos}--></p></div>
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="pswp__bg"></div>
+				<div class="pswp__scroll-wrap">
+					<div class="pswp__container">
+						<div class="pswp__item"></div>
+						<div class="pswp__item"></div>
+						<div class="pswp__item"></div>
+					</div>
+					<div class="pswp__ui pswp__ui--hidden">
+						<div class="pswp__top-bar">
+							<div class="pswp__counter"></div>
+							<button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+							<button class="pswp__button pswp__button--share" title="Share"></button>
+							<button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+							<button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+							<div class="pswp__preloader">
+								<div class="pswp__preloader__icn">
+									<div class="pswp__preloader__cut">
+										<div class="pswp__preloader__donut"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+							<div class="pswp__share-tooltip"></div> 
+						</div>
+						<button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+						<button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+						<div class="pswp__caption">
+							<div class="pswp__caption__center"></div>
+						</div>
+					</div>
+				</div>
+</div>
+<script type="text/javascript">
+var openPhotoSwipe = function() {
+var pswpElement = document.querySelectorAll('.pswp')[0];
+var items = [
+<!--{section name=loop loop=$pic_array}-->
+{
+src: '<!--{insert name="tool_image" width=369 height=527 filename=$pic_array[loop].picurl}-->',
+w: 800,
+h: 1142
+}<!--{if !$smarty.section.loop.last}-->,<!--{/if}-->
+<!--{/section}-->
+    ];
+    var options = {
+        history: false,
+        focus: false,
+
+        showAnimationDuration: 0,
+        hideAnimationDuration: 0
+        
+    };
+    var gallery = new PhotoSwipe( pswpElement, PhotoSwipeUI_Default, items, options);
+    gallery.init();
+};
+
+document.getElementById('photos').onclick = openPhotoSwipe;
+</script>
+<!--{else}-->
+<!--{if $view.pic}--><div class="zhan-pic"><img src="<!--{$view.truepic}-->"></div><!--{/if}-->
+<!--{/if}-->
+<h2><!--{$lang.detail_sys}--></h2>
+<!--{foreach from=$extend item=newview name=foo}-->
+<!--{insert assign="value" name="get_parms" did=$view.id langs=$language exid=$newview.id}-->
+<!--{if $value}--><p><!--{insert name="get_parms" did=$view.id langs=$language exid=$newview.id istitle=true}-->: <!--{$value}--></p><!--{/if}-->
+<!--{/foreach}-->
+</div>
+<div class="product-text">
+<p><!--{$view.tel_content}--></p>
+</div>
+<div class="context">
+<ul>
+<li><!--{$lang.pre}--><!--{if $nexttitle}--><a href="<!--{$nextmyurl}-->" title="<!--{$nexttitle}-->"><!--{$nexttitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></li>
+<li><!--{$lang.next}--><!--{if $pretitle}--><a href="<!--{$premyurl}-->" title="<!--{$pretitle}-->"><!--{$pretitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></li>
+</ul>
+</div>
+<!--{/if}-->
+<!--{include file="m/3/common/bottom.html"}-->
+</body>
+</html>

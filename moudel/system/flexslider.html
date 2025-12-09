@@ -1,0 +1,48 @@
+<!--{if !$height}--><!--{assign var="height" value=300}--><!--{/if}-->
+<script type="text/javascript" src="<!--{$root}-->/js/superslide.2.1.js"></script>
+<style>
+.fullSlide .bd li,.fullSlide .bd li a,.fullSlide{
+height:<!--{$height}-->px;
+}
+@media (max-width:768px) {
+.fullSlide .bd li,.fullSlide .bd li a,.fullSlide{
+height:calc(<!--{$height}-->px / 2);
+}
+}
+</style>
+<link href="<!--{$root}-->/css/flexslider.css" rel="stylesheet" type="text/css" />
+<div class="fullSlide">
+	<div class="bd">
+		<ul>
+<!--{section name=loop loop=$contact_list}-->
+<li _src="url(<!--{$root}-->/upload/system/<!--{$contact_list[loop].pic}-->)" style="background:none center 0 no-repeat;"><a href="<!--{$contact_list[loop].link}-->"></a></li>
+<!--{/section}-->
+		</ul>
+	</div>
+	<div class="hder"><ul></ul></div>
+	<span class="prev"></span>
+	<span class="next"></span>
+</div><!--fullSlide end-->
+  
+<script type="text/javascript">
+$(".fullSlide").hover(function(){
+    $(this).find(".prev,.next").stop(true, true).fadeTo("show", 0.5)
+},
+function(){
+    $(this).find(".prev,.next").fadeOut()
+});
+$(".fullSlide").slide({
+    titCell: ".hder ul",
+    mainCell: ".bd ul",
+    effect: "fold",
+    autoPlay: true,
+    autoPage: true,
+    trigger: "click",
+    startFun: function(i) {
+        var curLi = jQuery(".fullSlide .bd li").eq(i);
+        if ( !! curLi.attr("_src")) {
+            curLi.css("background-image", curLi.attr("_src")).removeAttr("_src")
+        }
+    }
+});
+</script>

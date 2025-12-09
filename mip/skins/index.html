@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html mip>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+	<meta http-equiv="Cache-Control" content="no-transform" />
+	<meta http-equiv="Cache-Control" content="no-siteapp" />
+	<title><!--{$setup.name}--></title>
+	<meta name="keywords" content="<!--{$setup.key}-->" />
+	<meta name="description" content="<!--{$setup.other}-->" />
+	<meta name="applicable-device" content="mobile">
+	<link rel="canonical" href="<!--{$root}-->">
+	<link rel="stylesheet" type="text/css" href="https://mipcache.bdstatic.com/static/v1/mip.css">
+	<script src="https://mipcache.bdstatic.com/static/v1/mip.js" async></script>
+	<script src="https://mipcache.bdstatic.com/static/v1/mip-link/mip-link.js" async></script>
+	<script src="https://mipcache.bdstatic.com/static/v1/mip-ad/mip-ad.js" async></script>
+	<script src="https://mipcache.bdstatic.com/static/v1/mip-sidebar/mip-sidebar.js" async></script>
+	<script src="https://mipcache.bdstatic.com/static/v1/mip-nav-slidedown/mip-nav-slidedown.js" async></script>
+	<script src="https://c.mipcdn.com/static/v1/mip-showmore/mip-showmore.js" async></script>
+	<script src="https://c.mipcdn.com/static/v1/mip-share/mip-share.js" async></script>
+<!--{include file="skins/css.html"}-->
+	<script src="https://c.mipcdn.com/static/v1/mip-gototop/mip-gototop.js" async></script>
+<!--{if $setup.mip_stats_token}-->
+	<script src="https://c.mipcdn.com/static/v1/mip-stats-baidu/mip-stats-baidu.js" async></script>
+<mip-stats-baidu>
+    <script type="application/json">
+        {
+            "token": "<!--{$setup.mip_stats_token}-->",
+            "_setCustomVar": [1, "login", "1", 2],
+            "_setAutoPageview": [true]
+        }
+    </script>
+</mip-stats-baidu>
+<!--{/if}-->
+</head>
+
+<body>
+
+<!--{include file="skins/top.html"}-->
+<mip-carousel
+    defer="1000"  
+    layout="responsive" 
+    width="600" 
+    height="300"
+    indicator
+    buttonController
+    >
+<!--{section name=loop loop=$contact_list}-->
+<a href="<!--{$rturl}--><!--{$contact_list[loop].link}-->" title="<!--{$contact_list[loop].title}-->"><mip-img src="<!--{$root}-->/upload/system/<!--{$contact_list[loop].pic}-->"></mip-img></a>
+<!--{/section}-->
+</mip-carousel>
+<!--{section name=loop loop=$mip_index_hot max=1}-->
+	<div class="toutiao">
+		<h3 class="headNew"><a href='<!--{$mip_index_hot[loop].route}-->' title="<!--{$mip_index_hot[loop].title}-->"><!--{$mip_index_hot[loop].title}--></a></h3>
+		<h5 class="subNew"><!--{$mip_index_hot[loop].descrition}--><a href="<!--{$mip_index_hot[loop].route}-->"><!--{$lang.detail}--></a></h5>
+	</div>
+<!--{/section}-->
+
+	<div class="day_tj">
+		<h2><span><!--{$lang.hottitle}--></span></h2>
+		<div class="newlist2">
+			<ul>
+<!--{foreach from=$mip_index_hot item=newview name=foo}-->
+<li>
+					<div class="list_img2">
+						<a href="<!--{$newview.route}-->">
+							<mip-img data-carousel="carousel" class="mip-element mip-img" src="<!--{$newview.pic}-->"></mip-img>
+						</a>
+					</div>
+					<div class="list_cont">
+						<div class="list_title2"><b><!--{$lang.hot}--></b><a href="<!--{$newview.route}-->"><!--{$newview.title}--></a></div>
+						<div class="list_time2">
+							<p><!--{$newview.time}--></p>
+							<span class="list_fx2"></span></div>
+					</div>
+					<div class="clearfloat"></div>
+				</li>
+<!--{/foreach}-->
+</ul>
+		</div>
+	</div>
+<!--{section name=loop loop=$product_dir}-->
+<!--{if $product_dir[loop].type=='info' or $product_dir[loop].type=='pic' or $product_dir[loop].type=='news'}-->
+<!--{insert assign="artvalue" name="getlist" type="list" pid=$product_dir[loop].id}-->
+<!--{if $product_dir[loop].type=='info' and $artvalue}-->
+		<div class="tabBox">
+		<div class="hd">
+			<h2>
+				<a href="<!--{$product_dir[loop].route}-->"><!--{$product_dir[loop].title}--></a><span></span>
+				</h2>
+		</div>
+		<div class="bd">
+<div class="tabimg">
+<!--{insert assign="artvalueed" name="getlist" type="list" pid=$product_dir[loop].id}-->
+<!--{foreach from=$artvalueed item=newview name=foo}-->
+
+<!--{if $newview.content!=''}-->
+<a href="<!--{$newview.route}-->" title="<!--{$newview.title}-->">
+<mip-img src="<!--{$newview.pic}-->" alt="<!--{$newview.title}-->" /></mip-img><p><!--{$newview.title}--></p></a>
+<!--{else}-->
+<a href="<!--{$product_dir[loop].route}-->" title="<!--{$newview.title}-->">
+<mip-img src="<!--{$newview.pic}-->" alt="<!--{$newview.title}-->" /></mip-img><p><!--{$newview.title}--></p></a>
+<!--{/if}-->
+
+
+<!--{/foreach}--> 			
+</div>
+</div>
+</div>
+<!--{elseif $product_dir[loop].type=='pic' or $product_dir[loop].type=='news'}-->
+		<div class="tabBox">
+		<div class="hd">
+			<h2>
+				<a href="<!--{$product_dir[loop].route}-->"><!--{$product_dir[loop].title}--></a><span></span>
+				</h2>
+				<ul>
+<!--{section name=loop2 loop=$artvalue max=4}-->
+<li><a href="<!--{$artvalue[loop2].route}-->"><!--{$artvalue[loop2].title}--></a></li>
+<!--{/section}-->
+</ul>
+		</div>
+		<div class="bd">
+<!--{if $product_dir[loop].type=='pic'}-->
+<div class="tabimg">
+<!--{insert assign="artvalueed" name="getlist" type="article" pid=$product_dir[loop].id num=6 title_num=20 text_num=200}-->
+<!--{foreach from=$artvalueed item=newview name=foo}-->
+<a href="<!--{$newview.myurl}-->" title="<!--{$newview.title}-->">
+<mip-img src="<!--{$newview.pic}-->" alt="<!--{$newview.title}-->" /></mip-img><p><!--{$newview.title}--></p></a>
+<!--{/foreach}--> 			
+</div>
+<!--{/if}-->
+<!--{if $product_dir[loop].type=='news'}-->
+<!--{insert assign="artvalueed" name="getlist" type="article" pid=$product_dir[loop].id num=10 title_num=12 text_num=200}-->
+<ul>
+<!--{foreach from=$artvalueed item=newview name=foo}-->
+<li><a href="<!--{$newview.myurl}-->" title="<!--{$newview.title}-->"><span><!--{$newview.time}--></span><!--{$newview.title}--></a></li>
+<!--{/foreach}-->
+</ul>
+<!--{/if}-->
+</div>
+</div>
+<!--{/if}-->
+<!--{/if}-->
+<!--{/section}-->
+<!--{include file="skins/bottom.html"}-->
+</body>
+</html>

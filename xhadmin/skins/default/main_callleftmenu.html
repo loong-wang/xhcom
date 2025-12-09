@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<TITLE>Hide/Dispaly Left Menu</TITLE>
+<LINK href="skins/default/images/style.css" type=text/css rel=stylesheet>
+
+<SCRIPT language=JavaScript>
+var LEFT_MENU_VIEW=0;
+function leftmenu_open() {
+   LEFT_MENU_VIEW=0;
+   leftmenu_ctrl();
+}
+
+function leftmenu_ctrl() {
+   var frameSet2 = top.document.getElementById("frame2");
+   if(LEFT_MENU_VIEW==0) {
+      frameSet2.cols="200,8,*";
+      LEFT_MENU_VIEW=1;
+      myarrow.src="skins/default/images/arrow_l.gif";
+   } else {
+      frameSet2.cols="0,8,*";
+      LEFT_MENU_VIEW=0;
+      myarrow.src="skins/default/images/arrow_r.gif";
+   }
+}
+
+function setPointer(theRow, thePointerColor) {
+    if (typeof(theRow.style) == 'undefined' || typeof(theRow.cells) == 'undefined') {
+        return false;
+    }
+
+    var row_cells_cnt=theRow.cells.length;
+    for (var c = 0; c < row_cells_cnt; c++) {
+        theRow.cells[c].bgColor = thePointerColor;
+    }
+    return true;
+}
+
+</SCRIPT>
+
+<META content="MSHTML 6.00.2900.2876" name=GENERATOR></HEAD>
+<BODY
+style="PADDING-RIGHT: 0pt; PADDING-LEFT: 0pt; PADDING-BOTTOM: 0pt; MARGIN: 0pt; PADDING-TOP: 0pt"
+leftMargin=0 topMargin=0 onload=leftmenu_ctrl()>
+<TABLE class=col height="100%" cellSpacing=0 cellPadding=0 width="100%"
+align=center>
+  <TBODY>
+  <TR>
+    <TD>
+      <TABLE height=50 cellSpacing=0 borderColorDark=#ffffff cellPadding=0
+      width="100%" bgColor=#eeeeee borderColorLight=#000000 border=1>
+        <TBODY>
+        <TR onMouseOver="setPointer(this, '#D3E5FF')" onclick=leftmenu_ctrl()
+        onmouseout="setPointer(this, '#EEEEEE')">
+          <TD style="CURSOR: hand"><IMG id=myarrow
+            src="skins/default/images/arrow_l.gif">
+  </TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></BODY></HTML>

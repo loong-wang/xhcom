@@ -1,0 +1,88 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="renderer" content="webkit" />
+<title><!--{if $shucity}--><!--{$shucity}--><!--{/if}--><!--{$subroot.truename|default:$setup.name}--></title>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<link href="<!--{$root}-->/webse/fontawesome/css/fontawesome.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/fontawesome/css/all.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/statics/style/global.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/scssapi/?tar=webse/scss/commons.scss" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/jquery.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/public.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/tab.js"></script>
+<link href="<!--{$root}-->/webse/statics/style/Fytx_Tips.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/Fytx_Tips_Config.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/Fytx_Tips.js"></script>
+<meta name="robots" contect="all"/>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+
+<body>
+<!--{include file="webse/common/top.html"}-->
+<!--{if $act=='list'}--><!--{include assign="content" file=$minfo.extend}--><!--{/if}-->
+<!--{if $act=='page'}--><!--{include assign="content" file=$minfo.pagepage}--><!--{/if}-->
+
+<div class="c-main">
+<div class="cBox">
+<div class="mainpage">
+
+<div class="c-right">
+
+<div id="formele" class="listright" style="margin-top: 5px;">
+        <ul class="inline t1">
+          <li style="text-align:left;"><strong>我的购物车</strong></li>
+        </ul>
+
+<Br />
+<table style="width:96% !important;" border="0" cellspacing="0" cellpadding="0" class="formTable-n" align="center">
+  <tr style="border-top:1px solid #EBEBEB;border-bottom:1px solid #EBEBEB; background:#F5F5F5;">
+    <td>号码</td>
+    <td>归属地</td>
+    <td>运营商</td>
+    <td>售价</td>
+    <td>话费</td>
+    <td>总价</td>
+    <td>删除</td>
+  </tr>
+<!--{foreach from=$shoppingcart.data item=newview name=foo}-->
+  <tr style="border-top:1px solid #EBEBEB;border-bottom:1px solid #EBEBEB;">
+    <td><a target="_blank" href="<!--{$newview.myurl}-->"><!--{$newview.truemobile}--></a></td>
+    <td><!--{$newview.area}--></td>
+    <td><!--{$newview.company}--></td>
+    <td><!--{$newview.price1}--></td>
+    <td><!--{$newview.price3}--></td>
+    <td style="color:#c00;" ><!--{$newview.priceall}--></td>
+    <td><i class="fa fa-trash " style="color:#c00;" aria-hidden="true"></i> <a href="<!--{$root}-->/addcart.php?act=del&id=<!--{$newview.id}-->">删除</a></td>
+  </tr>
+<!--{/foreach}-->
+  <tr style="border-bottom:1px solid #EBEBEB; background:#F5F5F5;">
+    <td colspan="7">
+	数量：<span style="color:#c00;"><!--{$shoppingcart.count}--></span> 金额合计：<span style="color:#c00;"><!--{$shoppingcart.money}--></span>元  
+	<input style="width:auto; float:none;" type="button" value="继续选号" class="buynow" onclick="location.href='<!--{$root}-->'" /> 
+	<input style="width:auto; float:none;" type="button" value="清空购物车" class="addcart" onclick="location.href='<!--{$root}-->/addcart.php?act=clearall'" />
+	</td>
+  </tr>
+</table>
+<Br />
+<!--{include file="webse/common/orderform.html" mobile=$shoppingcart.mobs}-->
+
+						
+						
+</div>
+	  
+	  
+	  
+</div>
+
+<!--{include file="webse/common/left.html" mod="view"}-->
+</div>
+
+</div></div>
+<!--{include file="webse/common/bottom.html"}-->
+
+</body>
+
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<title>验证码管理</title>
+<link href="skins/default/images/css.css" rel="stylesheet" type="text/css">
+
+<!--根据用户选择是否调用可视化代码库-->
+<SCRIPT language=JavaScript>
+<!--
+function check() {
+	if (document.create.cn_title.value=="" && document.create.tk_title.value=="" && document.create.en_title.value=="") {
+		alert("请输入验证码标题！");
+		//create.title.focus();
+		return false;
+	}
+}
+
+function echeck() {
+	if (document.edit.cn_title.value=="" && document.edit.tk_title.value=="" && document.edit.en_title.value=="") {
+		alert("请输入验证码标题！");
+		//edit.title.focus();
+		return false;
+	}
+}
+
+function CheckAll(form){
+	for (var i=0;i<form.elements.length-5;i++){
+		var e = form.elements[i];
+		e.checked == true ? e.checked = false : e.checked = true;
+	}
+}
+-->
+</SCRIPT>
+
+<script type="text/javascript" src="../js/jquery-1.2.3.pack.js"></script>
+
+
+
+<script language="javascript">
+
+
+function v(obj){
+s=obj.place.value;
+$.ajax(  
+    {  
+      type:"GET", //用POST方法  
+      url:"person.php", //向这个页面传值  
+      data:"act=check&place="+s, //传的数据是这样的  
+      success:function(data,textStatus)  
+      {
+	   if(data=="false"){
+	   alert("该验证码已经存在");
+	   
+	   }else{
+	   document.getElementById("create").submit();
+	   }
+       //  alert("Collect success"); //操作成功后显示一个提示  
+      },  
+      error:function(){  
+         alert("Error,please try again"); //出现问题时提示  
+     }
+
+   })
+return false;
+
+//if(Validator.Validate(obj,2)==true){
+//document.getElementById('submitgif').disabled="disabled";
+//document.getElementById('subtxt').innerHTML="数据正在提交，请稍候......";
+//}else{
+//return false;
+//}
+
+
+}
+</script>
+
+
+
+
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="create"}-->	
+
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form  id="create" name="create" method="post" action="person.php?act=createsave&pid=<!--{$pid}-->" onSubmit="return v(this)" enctype="multipart/form-data">
+		<input name="request" type="hidden" value="<!--{$pid}-->" />
+          <TD>
+		  <TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=2 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/page_add.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 添加验证码 [ <a href="person.php?act=list&pid=<!--{$pid}-->" class="style3"><font color="#666666">验证码管理</font></a> ] </TD>
+            </TR>
+			
+						
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">验证码：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="place" type="text" class="fmInput" id="place" size="40" style="width:320" /></TD>
+            </TR>
+            <tr align="MIDDLE" style="display:none;">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">排序：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="compositor" type="text" class="fmInput" id="compositor" value="0" size="10" />
+                <font color="#999999">最大6位整数，升序排列,支持负数</font></div></td>
+            </tr>
+            <tr align="MIDDLE" style="display:none;">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">是否显示：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <select name="available" class="fmInput" id="available">
+                    <option value="1">显示</option>
+                    <option value="0" selected="selected">不显示</option>
+                  </select>
+              </div></td>
+            </tr>
+            
+            <TR ALIGN=MIDDLE style="display:none;">
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">工作经验：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><select name="exp" class="fmInput" id="exp" style="width:320">
+                <option value="没有要求" selected="selected">没有要求</option>
+                <option value="一年以上">一年以上</option>
+                <option value="二年以上">二年以上</option>
+                <option value="三年以上">三年以上</option>
+                <option value="五年以上">五年以上</option>
+                <option value="十年以上">十年以上</option>
+              </select></TD>
+            </TR>
+            <TR ALIGN=MIDDLE style="display:none;">
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">招聘人数：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><select name="pnum" class="fmInput" id="pnum" style="width:320">
+                <option value="1人" selected="selected">1人</option>
+                <option value="2人">2人</option>
+                <option value="3人">3人</option>
+                <option value="4人">4人</option>
+                <option value="5人">5人</option>
+                <option value="5人以上">5人以上</option>
+                <option value="10人以上">10人以上</option>
+                <option value="20人以上">20人以上</option>
+                <option value="50人以上">50人以上</option>
+              </select></TD>
+            </TR>
+            <TR ALIGN=MIDDLE style="display:none;">
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">薪金要求：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="pay" type="text" class="fmInput" id="pay" style="width:320" value="面议" size="40" /></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><INPUT name="提交" TYPE=submit CLASS=fmButton VALUE="确认">
+                &nbsp;
+                <INPUT TYPE=RESET VALUE="重置" CLASS=fmButton></TD>
+            </TR>
+          </TABLE>
+		  </TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请按要求填写相应内容。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<!--{if $act=="list"}-->
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="10"></td>
+  </tr>
+  <tr>
+    <td class="txt"><!--{$page}--> [ <a href="person.php?act=create&pid=<!--{$pid}-->" class="style3"><font color="#666666">添加验证码</font></a> ]</td>
+  </tr>
+</table>
+
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD>
+		 
+		  <TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+		   <form action=person.php?pid=<!--{$pid}-->&act=groupconfirm&url=<!--{$url}--> method=post>
+            <TBODY>
+              <TR id=cat>
+                <TD height="20" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/page.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 验证码管理 
+                </TD>
+				<TD width="14%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">是否被检索过</font></strong></div></TD>
+                <TD width="11%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center" class="txt"><font color="#666666"><strong>管理</strong></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+             <!--{section name=loop loop=$person_list}-->
+			  <TR align=middle>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left">
+                  <input name="moderate[]" type="checkbox" id="moderate" value="<!--{$person_list[loop].id}-->">
+                  
+                  <!--{$person_list[loop].place}-->
+                </div></TD>
+	  				  <TD height="22" align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center">
+	  				    <!--{if $person_list[loop].available==1}-->
+	  				    <img src="skins/default/images/check_inline.gif" width="12" height="14" border="0" />
+	  				    <!--{else}-->
+	  				    <img src="skins/default/images/decline_inline.gif" width="12" height="14" />
+	  				    <!--{/if}-->
+  				      </div></TD>
+                <TD align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><FONT COLOR="#0066ff"><a href="person.php?act=edit&id=<!--{$person_list[loop].id}-->&url=<!--{$url}-->&pid=<!--{$person_list[loop].request}-->"><img src="skins/default/images/edit_inline.gif" width="12" height="12" border="0"></a></font> <FONT COLOR="#0066ff"><a href="person.php?act=delconfirm&id=<!--{$person_list[loop].id}-->&url=<!--{$url}-->&pid=<!--{$person_list[loop].request}-->"><img src="skins/default/images/close_dashboard.gif" width="12" height="12" border="0"></a></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+			 <!--{/section}-->
+              <TR align=middle>
+                <TD height="22" colspan="3" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff>
+				<TABLE WIDTH=100% BORDER=0 align="center" CELLPADDING=0 CELLSPACING=0>
+                  <TR>
+                    <TD><div align="center">
+
+                      <input name="operation" type="radio" value="del" />
+                      <font color="#FF5B5B">删除</font>
+                      <input name='chkall' type='button' class="fmButton" onclick='CheckAll(this.form)' value='全选' />
+                      <input name="Submit" type="reset" class="fmButton" value="重置" />
+                      <input name="Submit" type="submit" class="fmButton" value="提交" />
+                    </div></TD>
+                  </TR>
+                </TABLE>				</TD></TR>
+                <TR align=middle>
+                  <TD colspan="3" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+                </TR>
+            </TBODY>
+			</form>
+          </TABLE>
+		  
+		  </TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必小心执行相关操作。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+
+
+<!--{if $act=="plist"}-->
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="10"></td>
+  </tr>
+  <tr>
+    <td><!--{$page}--></td>
+  </tr>
+</table>
+
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD>
+		 
+		  <TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+		   <form action=person.php?act=groupconfirm&url=<!--{$url}--> method=post>
+            <TBODY>
+              <TR id=cat>
+                <TD width="20%" height="20" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/page.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 应聘情况   [ <a href="person.php?act=list" class="style3"><font color="#666666">验证码管理</font></a> ] </TD>
+                <TD width="14%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">个人资料</font></strong></div></TD>
+                <TD width="26%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">联系方式</font></strong></div></TD>
+                <TD width="20%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">工作经历</font></strong></div></TD>
+                <TD width="15%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">其它</font></strong></div></TD>
+                <TD width="5%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center" class="txt"><font color="#666666"><strong>管理</strong></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+             <!--{section name=loop loop=$person_list}-->
+			  <TR align=middle>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left"><a href="person.php?act=view&id=<!--{$person_list[loop].id}-->" title="点击查看详细资料">
+                  <!--{$person_list[loop].username}-->
+                  </a></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left"><font color="#666666">
+                  性别：
+                        <!--{$person_list[loop].sex}-->
+                        <br />
+                  出生日期：
+                  <!--{$person_list[loop].dyear}-->年<!--{$person_list[loop].dmon}-->月<!--{$person_list[loop].dday}-->日
+                  <br />
+                  婚否
+                  <!--{$person_list[loop].marriage}-->
+                  <br />
+                  民族：
+                  <!--{$person_list[loop].nation}-->
+                  <br />
+                  城市：
+                  <!--{$person_list[loop].city}--> <!--{$person_list[loop].city2}--><br />
+                  学历：
+                </font><font color="#666666">
+                <!--{$person_list[loop].study}-->
+                </font><br />
+                </div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left"><font color="#666666">Email：
+                      <!--{$person_list[loop].email}-->
+                  <br />
+                  电话：
+                  <!--{$person_list[loop].tel}-->
+                  <br />
+                  联系地址：
+                  <!--{$person_list[loop].address}-->
+                  <br />
+                </font></div>                  <div align="center"></div>                <div align="center"></div>                <div align="center"></div></TD>
+                <TD height="22" align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left"><font color="#666666">
+                  <!--{$person_list[loop].career}-->
+                </font></div></TD>
+                <TD height="22" align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left"><font color="#666666">
+                  <!--{$person_list[loop].other}-->
+                </font></div></TD>
+                <TD align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><FONT COLOR="#0066ff"></font> <FONT COLOR="#0066ff"><a href="person.php?act=delpconfirm&id=<!--{$person_list[loop].pid}-->&url=<!--{$url}-->"><img src="skins/default/images/close_dashboard.gif" width="12" height="12" border="0"></a></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+			 <!--{/section}-->
+              <TR align=middle>
+                <TD height="22" colspan="6" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff>
+				<TABLE WIDTH=100% BORDER=0 align="center" CELLPADDING=0 CELLSPACING=0>
+                  <TR>
+                    <TD><div align="center"></div></TD>
+                  </TR>
+                </TABLE>				</TD></TR>
+                <TR align=middle>
+                  <TD colspan="6" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+                </TR>
+            </TBODY>
+			</form>
+          </TABLE>
+		  
+		  </TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必小心执行相关操作。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="edit" enctype="multipart/form-data" method="post" action="person.php?act=editsave&url=<!--{$url}-->&pid=<!--{$pid}-->" onSubmit="return echeck()">
+          <TD><TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=2 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/page_edit.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 编辑验证码  [ <a href="person.php?act=list&pid=<!--{$pid}-->" class="style3"><font color="#666666">验证码管理</font></a> ] </TD>
+            </TR>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">验证码：</div></td>
+              <td width="87%" align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><input name="place" type="text" class="fmInput" id="place" style="width:320" value="<!--{$edit.place}-->" size="40" />
+                <input name="id" type="hidden" id="id" value="<!--{$id}-->" /></td>
+            </tr>
+            <tr align="MIDDLE" style="display:none;">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">排序：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="compositor" type="text" class="fmInput" id="compositor" value="<!--{$edit.compositor}-->" size="10" />
+                <font color="#999999">最大6位整数，升序排列</font><font color="#999999">,支持负数</font></div></td>
+            </tr>
+            <tr align="MIDDLE" style="display:none;">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">是否显示：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <select name="available" class="fmInput" id="available">
+                    <option value="1" <!--{if $edit.available==1}-->selected<!--{/if}-->>显示</option>
+                    <option value="0" <!--{if $edit.available==0}-->selected<!--{/if}-->>不显示</option>
+                  </select>
+              </div></td>
+            </tr>
+            
+            
+            <tr align="MIDDLE" style="display:none;">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">工作经验：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt">
+			  <select name="exp" class="fmInput" id="exp" style="width:320">
+                  <option value="没有要求" <!--{if $edit.exp=="没有要求"}-->selected<!--{/if}-->>没有要求</option>
+                  <option value="一年以上" <!--{if $edit.exp=="一年以上"}-->selected<!--{/if}-->>一年以上</option>
+                  <option value="二年以上" <!--{if $edit.exp=="二年以上"}-->selected<!--{/if}-->>二年以上</option>
+                  <option value="三年以上" <!--{if $edit.exp=="三年以上"}-->selected<!--{/if}-->>三年以上</option>
+                  <option value="五年以上" <!--{if $edit.exp=="五年以上"}-->selected<!--{/if}-->>五年以上</option>
+                  <option value="十年以上" <!--{if $edit.exp=="十年以上"}-->selected<!--{/if}-->>十年以上</option>
+              </select></td>
+            </tr>
+            <tr align="MIDDLE" style="display:none;">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">招聘人数：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt">
+			  
+			  <select name="pnum" class="fmInput" id="pnum" style="width:320" style="display:none;">
+                  <option value="1人" <!--{if $edit.pnum=="1人"}-->selected<!--{/if}-->>1人</option>
+                  <option value="2人" <!--{if $edit.pnum=="2人"}-->selected<!--{/if}-->>2人</option>
+                  <option value="3人" <!--{if $edit.pnum=="3人"}-->selected<!--{/if}-->>3人</option>
+                  <option value="4人" <!--{if $edit.pnum=="4人"}-->selected<!--{/if}-->>4人</option>
+                  <option value="5人" <!--{if $edit.pnum=="5人"}-->selected<!--{/if}-->>5人</option>
+                  <option value="5人以上" <!--{if $edit.pnum=="5人以上"}-->selected<!--{/if}-->>5人以上</option>
+                  <option value="10人以上" <!--{if $edit.pnum=="10人以上"}-->selected<!--{/if}-->>10人以上</option>
+                  <option value="20人以上" <!--{if $edit.pnum=="20人以上"}-->selected<!--{/if}-->>20人以上</option>
+                  <option value="50人以上" <!--{if $edit.pnum=="50人以上"}-->selected<!--{/if}-->>50人以上</option>
+              </select></td>
+            </tr>
+            <tr align="MIDDLE" style="display:none;">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">薪金要求：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><input name="pay" type="text" class="fmInput" id="pay" style="width:320" value="<!--{$edit.pay}-->" size="40" /></td>
+            </tr>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="提交" type=submit class=fmButton value="确认" />
+&nbsp;
+<input type=RESET value="重置" class=fmButton /></TD>
+            </TR>
+          </TABLE></TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必上传验证码演示图片。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<!--{if $act=="view"}-->
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD><TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+            <TBODY>
+              <TR id=cat>
+                <TD height="20" colspan="2" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/page_attach.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 详细列表 [ <a href="person.php?act=list" CLASS="style3"><FONT COLOR=#666666>验证码管理</FONT></A> ]                 </TD>
+                </TR>
+              
+              <tr align="MIDDLE">
+                <td width="15%" height="35" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">ID：</div></td>
+                <td width="85%" align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <!--{$view.id}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">职位名称：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.place}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">有效时间：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.ptime}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">发布公司：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.co}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">工作城市：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.city}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">学历要求：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.duty}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">职位描述：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.bewrite}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">职位要求：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.request}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">排序：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.compositor}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">是否显示：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{if $view.available==1}-->
+                  显示
+                    <!--{else}-->
+                    不显示
+                    <!--{/if}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">工作经验：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.exp}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">招聘人数：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.pnum}--></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">薪金要求：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><!--{$view.pay}--></td>
+              </tr>
+              
+			  <!--{if $view.pic!=""}-->
+			  <!--{/if}-->
+              
+              <TR align=middle>
+                <TD colspan="2" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+              </TR>
+            </TBODY>
+          </TABLE></TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 具体验证码详细列表。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ Processed in  <!--{$ptime}--> second(s) </font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</BODY></HTML>

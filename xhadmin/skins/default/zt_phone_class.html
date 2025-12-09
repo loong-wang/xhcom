@@ -1,0 +1,523 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<script language="javascript" src="js/jquery-1.83.js"></script>
+
+</HEAD>
+<BODY>
+
+<div class="col-xs-12 col-lg-10">
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+
+<!--{if $act=="setup"}-->
+
+
+
+
+<form id="defaultForm" name="setupsave" method="post" action="phone.php?act=setupsave" enctype="multipart/form-data">
+<div class="panel panel-default">
+<div class="panel-heading">通用设置</div>
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">Logo设置：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="logo" type="file" class="form-control" id="logo" size="50" onchange="PreviewImage(this,'imgView','divNewPreview')"  accept="image/*" />
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.logo!=''}-->../upload/system/<!--{$edit.logo}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView" />
+<div id="divNewPreview"></div>
+</div>		
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">主体颜色：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="color" type="text" class="form-control" id="color" value="<!--{$edit.color}-->" data-rule-required="true" data-msg-required="请输入主体颜色" />
+<span class="help-block">上下栏目和背景色，注意是16进制，如：#333901</span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">强制竖屏：</label>
+<div class="col-sm-9 col-xs-12">
+<select name="isvar"  class="form-control" id="isvar">
+<option value="1" <!--{if $edit.isvar==1}-->selected="selected"<!--{/if}-->>是</option>
+<option value="0" <!--{if $edit.isvar==0}-->selected="selected"<!--{/if}-->>否</option>
+</select>
+<span class="help-block">改变该项设置后，请重新进入后台</span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">启动背景音乐：</label>
+<div class="col-sm-9 col-xs-12">
+<select name="issound"  class="form-control" id="issound">
+<option value="1" <!--{if $edit.issound==1}-->selected="selected"<!--{/if}-->>是</option>
+<option value="0" <!--{if $edit.issound==0}-->selected="selected"<!--{/if}-->>否</option>
+</select>
+<span class="help-block">音乐文件物理路径是：m/sound/phone.mp3 ，如需更换可直接上传覆盖</span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">拨号号码：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="number" type="text" class="form-control" id="number" value="<!--{$edit.number}-->" data-rule-required="true" data-msg-required="请输入拨号号码" />
+<span class="help-block">如：020-82568945</span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">短讯号码：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="sms" type="text" class="form-control" id="sms" value="<!--{$edit.sms}-->" data-rule-required="true" data-msg-required="请输入短讯号码" />
+<span class="help-block">如：13700009999</span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">首页轮换图一：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<input name="icover_1" type="file" class="form-control" id="icover_1"  value=""  onchange="PreviewImage(this,'imgView_1','divNewPreview_1')"/>
+<span class="input-group-addon" ><input type="checkbox" name="icover_1_del" value="1"> 清空该图片</span></div>
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.icover_1!=''}-->../upload/system/<!--{$edit.icover_1}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView_1" />
+<div id="divNewPreview_1"></div>
+</div>
+<span class="help-block">尺寸要求：宽480像素 ， 高700像素</span>
+</div>
+</div>
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">首页轮换图二：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<input name="icover_2" type="file" class="form-control" id="icover_2"  value="" onchange="PreviewImage(this,'imgView_2','divNewPreview_2')"/>
+<span class="input-group-addon" ><input type="checkbox" name="icover_2_del" value="1"> 清空该图片</span></div>
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.icover_2!=''}-->../upload/system/<!--{$edit.icover_2}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView_2" />
+<div id="divNewPreview_2"></div>
+</div>
+<span class="help-block">尺寸要求：宽480像素 ， 高700像素</span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">首页轮换图三：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<input name="icover_3" type="file" class="form-control" id="icover_3"  value="" onchange="PreviewImage(this,'imgView_3','divNewPreview_3')"/>
+<span class="input-group-addon" ><input type="checkbox" name="icover_3_del" value="1"> 清空该图片</span></div>
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.icover_3!=''}-->../upload/system/<!--{$edit.icover_3}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView_3" />
+<div id="divNewPreview_3"></div>
+</div>
+<span class="help-block">尺寸要求：宽480像素 ， 高700像素</span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">首页轮换图四：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<input name="icover_4" type="file" class="form-control" id="icover_4"  value=""  onchange="PreviewImage(this,'imgView_4','divNewPreview_4')"/>
+<span class="input-group-addon" ><input type="checkbox" name="icover_4_del" value="1"> 清空该图片</span></div>
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.icover_4!=''}-->../upload/system/<!--{$edit.icover_4}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView_4" />
+<div id="divNewPreview_4"></div>
+</div>
+<span class="help-block">尺寸要求：宽480像素 ， 高700像素</span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">首页轮换图五：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<input name="icover_5" type="file" class="form-control" id="icover_5"  value="" onchange="PreviewImage(this,'imgView_5','divNewPreview_5')"/>
+<span class="input-group-addon" ><input type="checkbox" name="icover_5_del" value="1"> 清空该图片</span></div>
+<div class="input-group " style="margin-top:.5em;">
+<img src="<!--{if $edit.icover_5!=''}-->../upload/system/<!--{$edit.icover_5}--><!--{else}-->./resource/images/nopic.jpg<!--{/if}-->" onerror="this.src='./resource/images/nopic.jpg'; this.title='图片未找到.'" class="img-responsive img-thumbnail"  width="150" id="imgView_5" />
+<div id="divNewPreview_5"></div>
+</div>
+<span class="help-block">尺寸要求：宽480像素 ， 高700像素</span>
+</div>
+</div>
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">栏目同步：</label>
+<div class="col-sm-9 col-xs-12">
+<table class="table table-hover">
+<tbody>
+<!--{section name=loop loop=$product_dir_list}-->
+<tr>
+<td class="text-left"><div style="height:30px;line-height:30px"><input name="applyto[]" value="<!--{$product_dir_list[loop].id}-->" id="cb_<!--{$product_dir_list[loop].id}-->" type="checkbox" onclick="downup(this);"> <!--{$product_dir_list[loop].cn_title}--></div></td>
+</tr>
+
+
+<!--{section name=loop2 loop=$product_dir_list[loop].dlist}-->
+							<tr>
+				
+					<td class="text-left"><div style="padding-left:50px;height:30px;line-height:30px;background:url('./resource/images/bg_repno.gif') no-repeat -245px -545px;"><input   name="applyto[]" value="<!--{$product_dir_list[loop].dlist[loop2].id}-->" id="cb_<!--{$product_dir_list[loop].id}-->_<!--{$product_dir_list[loop].dlist[loop2].id}-->" type="checkbox"  onclick="downup(this);"> <!--{$product_dir_list[loop].dlist[loop2].cn_title}--></div></td>
+				
+				</tr>
+<!--{section name=loop3 loop=$product_dir_list[loop].dlist[loop2].dlist}-->
+							<tr>
+					<td class="text-left"><div style="padding-left:80px;height:30px;line-height:30px;background:url('./resource/images/bg_repno.gif') no-repeat -225px -545px;"><input   value="<!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].id}-->"  name="applyto[]" id="cb_<!--{$product_dir_list[loop].id}-->_<!--{$product_dir_list[loop].dlist[loop2].id}-->_<!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].id}-->" type="checkbox"  onclick="downup(this);" > <!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].cn_title}--></div></td>
+				</tr>
+<!--{section name=loop4 loop=$product_dir_list[loop].dlist[loop2].dlist[loop3].dlist}-->
+<tr>
+					
+<td class="text-left"><div style="padding-left:100px;height:30px;line-height:30px;background:url('./resource/images/bg_repno.gif') no-repeat -205px -545px;"><input value="<!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].dlist[loop4].id}-->"  name="applyto[]" id="cb_<!--{$product_dir_list[loop].id}-->_<!--{$product_dir_list[loop].dlist[loop2].id}-->_<!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].id}-->_<!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].dlist[loop4].id}-->" type="checkbox"> <!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].dlist[loop4].cn_title}--></div></td>
+</tr>
+<!--{/section}-->	
+<!--{/section}-->
+<!--{/section}-->
+<!--{/section}-->
+</tbody>
+</table>
+<span class="help-block"></span>
+</div>
+</div>
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="reset" class="btn btn-danger" value="重置" /> 
+</div>
+</form>	
+
+
+<div class="input-group clearfix form-group">
+<a class="btn btn-primary" href="phone.php?act=create"><i class="fa fa-plus"></i> 添加首页模块</a>
+</div>
+<div class="cleatfix clearfix">
+			<div class="panel panel-info">
+		<div class="panel-heading">首页设置</div>
+		<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-hover">
+					<thead>
+						<tr>
+							<th class="row-hover">模块<i></i></th>
+							<th style="width:210px;">新闻条目<i></i></th>
+							<th style="width:50px;">排序<i></i></th>
+							<th style="width:100px;">显示</th>
+							<th style="width:100px;">操作</th>
+						</tr>
+
+
+		
+		
+			</thead>
+					<tbody>
+<!--{section name=loop loop=$phone_index}-->
+<tr>
+<td><!--{$phone_index[loop].cn_title}--></td>
+<td><!--{$phone_index[loop].number}--></td>
+<td><!--{$phone_index[loop].compositor}--></td>
+<td><!--{if $phone_index[loop].available==1}--><img src="skins/default/images/check_inline.gif" width="12" height="14" border="0" /><!--{else}--><img src="skins/default/images/decline_inline.gif" width="12" height="14" /><!--{/if}--></td>
+
+<td class="manage-menu"><a href="phone.php?act=create&id=<!--{$phone_index[loop].id}-->">编辑</a> <a href="phone.php?act=delconfirm&id=<!--{$phone_index[loop].id}-->">删除</a></td>
+</tr>
+<!--{/section}-->
+				
+</tbody>
+				</table>
+			</div>
+</div>
+</div></div>
+<!--{/if}-->
+
+<!--{if $act=="create"}-->
+<ul class="nav nav-tabs">
+<li class="active"><a href="phone.php?act=setup">返回管理</a></li>
+</ul>
+
+
+<form id="defaultForm" name="edit" enctype="multipart/form-data" method="post" action="phone.php?act=phonesave">
+<input name="id" type="hidden" id="id" value="<!--{$edit.id}-->" />
+<div class="panel panel-default">
+<div class="panel-heading">首页设置</div>
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">栏目调用</label>
+<div class="col-sm-9 col-xs-12">
+<select id="did" name="did" class="form-control" onchange="demo_1_5();">
+<option rel="" value="0">所有目录</option>
+<!--{section name=loop loop=$product_dir_list}-->  
+<option rel="<!--{$product_dir_list[loop].type}-->" value="<!--{$product_dir_list[loop].id}-->" <!--{if $edit.did==$product_dir_list[loop].id}-->selected="selected"<!--{/if}-->><!--{$product_dir_list[loop].cn_title}--></option> 
+
+<!--{section name=loop2 loop=$product_dir_list[loop].dlist}-->	
+		
+<option  rel="<!--{$product_dir_list[loop].dlist[loop2].type}-->" value="<!--{$product_dir_list[loop].dlist[loop2].id}-->" <!--{if $edit.did==$product_dir_list[loop].dlist[loop2].id}-->selected="selected"<!--{/if}-->>----<!--{$product_dir_list[loop].dlist[loop2].cn_title}--></option>
+
+<!--{section name=loop3 loop=$product_dir_list[loop].dlist[loop2].dlist}-->
+<option rel="<!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].type}-->" value="<!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].id}-->" <!--{if $edit.did==$product_dir_list[loop].dlist[loop2].dlist[loop3].id}-->selected="selected"<!--{/if}-->>--------<!--{$product_dir_list[loop].dlist[loop2].dlist[loop3].cn_title}--></option>
+<!--{/section}-->  
+<!--{/section}-->
+<!--{/section}-->
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="cn_title" type="text" class="form-control" id="cn_title"  value="<!--{$edit.cn_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="tk_title" type="text" class="form-control" id="tk_title"  value="<!--{$edit.tk_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="en_title" type="text" class="form-control" id="en_title" value="<!--{$edit.en_title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<span class="info" style="display:none;">
+<div class="form-group" id="account" >
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">内容： </label>
+<div class="col-sm-9 col-xs-12">
+<select name="hidesome"  class="form-control" id="hidesome"  onchange="hidesomeeced();">
+<option>请选择</option>
+<option <!--{if $edit.hidesome==1}--> selected="selected" <!--{/if}--> value="1">自动截取</option>
+<option <!--{if $edit.hidesome==2}--> selected="selected" <!--{/if}-->value="2">自定义</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+
+
+<span class="mod_content" style="display:none;">
+<div class="form-group mod_content" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">自定义内容： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="cn_informatoin" cols="50" rows="6" class="form-control" style="width:320"><!--{$edit.cn_informatoin}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+<!--{if $tk==1}-->
+<span class="mod_content" style="display:none;">
+<div class="form-group" id="account" >
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">自定义内容： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="tk_informatoin" cols="50" rows="6" class="form-control" style="width:320"><!--{$edit.tk_informatoin}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+<!--{/if}-->
+
+<!--{if $en==1}-->
+<span class="mod_content" style="display:none;">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">自定义内容： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="en_informatoin" cols="50" rows="6" class="form-control" style="width:320"><!--{$edit.en_informatoin}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+<!--{/if}-->
+
+
+
+
+
+
+<span class="other clearfix" style="display:none;">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">扩展： </label>
+<div class="col-sm-9 col-xs-12">
+<input name="hot" type="checkbox" id="hot" value="1" <!--{if $edit.hot==1}-->checked="checked"<!--{/if}--> />
+<img src="skins/default/images/hot.gif" alt="热点" width="26" height="11" border="0" />
+<input name="news" type="checkbox" id="news" value="1" <!--{if $edit.news==1}-->checked="checked"<!--{/if}--> />
+<img src="skins/default/images/new.gif" alt="最新" width="28" height="15" border="0" />
+<span class="help-block"></span>
+</div>
+</div>
+</span>
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">新闻条目：</label>
+<div class="col-sm-3">
+<div class="input-group">
+<input name="number" type="text" class="form-control" id="ename3" value="<!--{$edit.number|default:"8"}-->" size="5" /><span class="input-group-addon">/条(或字数)</span>
+</div>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">排序：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="compositor" type="text" class="form-control" id="compositor" value="<!--{$edit.compositor}-->"  />
+<span class="help-block">最大6位整数，升序排列,支持负数</span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">是否显示</label>
+<div class="col-sm-9 col-xs-12">
+<select name="available"  class="form-control" id="available">
+<option value="1" <!--{if $edit.available==1}-->selected<!--{/if}-->>显示</option>
+<option value="0" <!--{if $edit.available==0}-->selected<!--{/if}-->>不显示</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+
+</div>
+</div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="reset" class="btn btn-danger" value="重置" /> 
+</div>
+</form>
+
+
+
+<script language="javascript">extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="cn_informatoin"]';</script>
+<script language="javascript">extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="tk_informatoin"]';</script>
+<script language="javascript">extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="en_informatoin"]';</script>
+
+<script language="javascript">
+
+
+
+
+function demo_1_5(){
+checkText=$jq("#did").find("option:selected").attr("rel");
+if(checkText){
+if(checkText=="info"){
+$jq(".info").show();
+$jq(".other").hide();
+}else{
+$jq(".other").show();
+$jq(".info").hide();
+$jq(".mod_number").show();
+$jq(".mod_content").hide();
+}
+}
+}
+demo_1_5();
+
+function hidesomeeced(){
+typeid=$jq("#hidesome").val();
+if(typeid=='1'){
+$jq(".mod_content").hide();
+}else if(typeid=='2'){
+$jq(".mod_content").show();
+}else{
+$jq(".mod_content").hide();
+}
+}
+
+hidesomeeced();
+
+</script>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 启用缓存时会自动生成一个静态页面，比如设定缓存时间为<font color="#FF0000">15</font>分钟，第一个用户访问时会自动生成一个静态页面，在<font color="#FF0000">15</font>分钟内其它用户访问时不再从数据库读取数据，而是直接读取该静态页面，这时在<font color="#FF0000">15</font>分钟内后台所做任何添加删除操作会在<font color="#FF0000">15</font>分钟后才会在前台显示效果。 </font></td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ <font color="#990000">网站缓存</font>建议在1小时以上，如果更新速度比较慢，每天只有几条消息，建议缓存设定1天左右。</font></td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ <font color="#006600">页面缓存</font>建议在3天以上，如果启用页面缓存情况下更新模板，模板更新完后手动删除/cache下面所有文件。</font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ Processed in  <!--{$ptime}--> second(s) </font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</div>
+
+
+<script language="javascript">
+function downup(obj){
+cname=$jq(obj).attr('id');
+ischeck=$jq(obj).attr('checked');
+$(":checkbox[id^='"+cname+"']").each(function(){
+if (typeof(ischeck) == "undefined") {
+   $jq(this).attr("checked", false);
+}else{
+   $jq(this).attr("checked", true);
+}
+});
+}
+<!--{section name=loop loop=$applyto}-->
+$jq(":checkbox[value='<!--{$applyto[loop]}-->']").attr("checked", true);
+<!--{/section}-->
+</script>
+
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

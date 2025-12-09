@@ -1,0 +1,143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$setup.key}-->" />
+<meta name="description" content="<!--{$setup.other}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<link href="<!--{$root}-->/m/1/css/style.css" rel="stylesheet" type="text/css" />
+<script src='<!--{$root}-->/m/1/js/validator.js' type='text/javascript' language='javascript'></script>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+<body>
+<!--{include file="m/1/common/top.html"}-->
+
+<div id="content">
+<div id="main">
+
+<div id="banner">
+<div id="mySwipe" class="swipe">
+<div class="swipe-wrap" id="swipe-wrap">
+<!--{section name=loop loop=$contact_list}-->
+<div><a href="<!--{$contact_list[loop].link}-->" img="<!--{$root}-->/upload/system/<!--{$contact_list[loop].pic}-->"></a></div>
+<!--{/section}-->						
+</div>
+</div>
+<div id="banner-nav"></div>
+</div>
+</div></div>
+<script type="text/javascript"> 
+		var bannerNav, swipeWrap, navTotal, navHTML = '';
+
+		function loadImage(index) {
+			var imgBox = swipeWrap.getElementsByTagName('a');
+			var imgFile = imgBox[index].attributes["img"].nodeValue;
+			//alert(imgBox.length);
+			if(imgBox[index].getElementsByTagName('img').length < 1) {
+				var img = new Image();
+				img.onload = function() {
+					imgBox[index].appendChild(img);
+				};
+				img.src = imgFile;
+			}
+		}
+
+		window.addEventListener('DOMContentLoaded', function(){ 
+			bannerNav = document.getElementById("banner-nav");
+			swipeWrap = document.getElementById("swipe-wrap");
+			navTotal = swipeWrap.getElementsByTagName('div').length;
+			//alert(navTotal);
+
+			for (var i=0; i < navTotal; i++) {
+				var className = (i == 0) ? ' class="this"' : '';
+				navHTML += '<a href="javascript:;"'+className+'>'+(i+1)+'</a>&nbsp;';
+			}
+			
+			bannerNav.innerHTML = navHTML;
+
+			loadImage(0);
+		});
+	</script>
+
+
+<script type="text/javascript" src="<!--{$root}-->/m/1/js/swipe.min.js"></script>
+	<script type="text/javascript">
+		window.onload = function() {
+
+			var elem = document.getElementById("mySwipe");
+			window.mySwipe = Swipe(elem, {
+			  // startSlide: 4,
+			   auto: 6000,
+			   continuous: true,
+			  // disableScroll: true,
+			   //stopPropagation: true,
+			   callback: function(index, element) {
+					//alert(index);
+					loadImage(index);
+					for (var i = 0; i < navTotal; i++) {
+						var navBtn = bannerNav.getElementsByTagName('a');
+						navBtn[i].className = (i == index) ? 'this' : '';
+					}
+					 //alert(navBtn[index].className);
+			   },
+				transitionEnd: function(index, element) {
+			   }
+			}); 
+		};
+</script>
+
+
+
+
+
+
+<!--{section name=loop loop=$app_index}-->
+
+<div class="box"><dl class="box1"><h6><a href="<!--{$app_index[loop].route}-->"><!--{$lang.more}--></a></h6><h1><!--{$app_index[loop].title}--></h1></dl><dl class="box2">
+
+
+
+<!--{if $app_index[loop].type=="info"}-->
+<!--{$app_index[loop].informatoin}-->
+<!--{/if}-->
+
+
+<!--{if $app_index[loop].type=="pic"}-->
+
+
+<div class="box">
+<dl class="box2">
+<!--{section name=loop2 loop=$app_index[loop].article}-->
+<dd><a href="<!--{$app_index[loop].article[loop2].myurl}-->" title="<!--{$app_index[loop].article[loop2].title}-->">
+<img src='<!--{insert name="tool_image" width=299 height=299 filename=$app_index[loop].article[loop2].pic}-->'><h2><!--{$app_index[loop].article[loop2].title}--></h2></a></dd>
+<!--{/section}-->
+</dl>
+</div>
+
+
+
+<!--{/if}-->
+
+
+
+<!--{if $app_index[loop].type=="news"}-->
+<ul class="box2_2">
+<!--{section name=loop2 loop=$app_index[loop].article}-->
+<li><h5><!--{$app_index[loop].article[loop2].time}--></h5><a href="<!--{$app_index[loop].article[loop2].myurl}-->"><!--{$app_index[loop].article[loop2].title}--></a></li>
+<!--{/section}-->
+</ul>
+<!--{/if}-->
+</dl></div>
+<!--{/section}-->
+<!--{include file="m/1/common/bottom.html"}-->
+</body>
+</html>

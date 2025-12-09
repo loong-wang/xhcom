@@ -1,0 +1,380 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<!--根据用户选择是否调用可视化代码库-->
+<!--{if $html==1 or $html==2}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<!--{/if}-->
+<script language="javascript" src="js/jquery-1.83.js"></script>
+</HEAD>
+<BODY>
+<div class="col-xs-12 col-lg-10">
+<ul class="nav nav-tabs">
+<li <!--{if $act!="create"}-->class="active"<!--{/if}-->><a href="extend.php?act=list">管理</a></li>
+<!--{if $admin==1}--><li <!--{if $act=="create"}-->class="active"<!--{/if}-->><a href="extend.php?act=create">添加</a></li><!--{/if}-->
+</ul>
+
+
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="create"}-->
+<form id="defaultForm" name="create" enctype="multipart/form-data" method="post" action="extend.php?act=createsave">
+<div class="panel panel-default">
+<div class="panel-heading">编辑扩展字段</div>
+			<div class="panel-body">
+<!--{if $cn==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="cn_value" type="text" class="form-control" id="cn_value"  value="<!--{$edit.cn_value}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="tk_value" type="text" class="form-control" id="tk_value"  value="<!--{$edit.tk_value}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="en_value" type="text" class="form-control" id="en_value" value="<!--{$edit.en_value}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">排序： </label>
+<div class="col-sm-9 col-xs-12">
+<input name="compositor" type="text" class="form-control" id="compositor" value="0"   />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">类型：</label>
+<div class="col-sm-9 col-xs-12">
+<select id="typeof" name="typeof" onchange="hidesome();" class="form-control">
+<option value="text" <!--{if $edit.typeof=="text"}-->selected<!--{/if}-->>文本框</option>
+<option value="option" <!--{if $edit.typeof=="option"}-->selected<!--{/if}-->>下拉单选</option>
+<option style="display:none;" value="checkbox" <!--{if $edit.typeof=="checkbox"}-->selected<!--{/if}-->>多选项</option>
+<option value="file" <!--{if $edit.typeof=="file"}-->selected<!--{/if}-->>上传框</option>
+<option value="textarea" <!--{if $edit.typeof=="textarea"}-->selected<!--{/if}-->>多行文本</option>
+<option value="kindeditor" <!--{if $edit.typeof=="kindeditor"}-->selected<!--{/if}-->>编辑器</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">自动化：</label>
+<div class="col-sm-9 col-xs-12">
+<select id="automa" name="automa" class="form-control">
+<option value="1" <!--{if $edit.automa=="1"}-->selected<!--{/if}-->>是</option>
+<option value="0" <!--{if $edit.automa=="0"}-->selected<!--{/if}-->>否</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<!--{if $cn==1}-->
+<div class="form-group mod_pagesize" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">可选项目： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="cn_option" cols="30" rows="6" class="form-control"><!--{$edit.cn_option}--></textarea>
+<span class="help-block">选项分别用,隔开，注意是英字状态下的逗号</span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $tk==1}-->
+<div class="form-group mod_pagesize" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">可选项目： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="tk_option" cols="30" rows="6" class="form-control"><!--{$edit.tk_option}--></textarea>
+<span class="help-block">选项分别用,隔开，注意是英字状态下的逗号</span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group mod_pagesize" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">可选项目： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="en_option" cols="30" rows="6" class="form-control"><!--{$edit.en_option}--></textarea>
+<span class="help-block">选项分别用,隔开，注意是英字状态下的逗号</span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">应用目录：</label>
+<div class="col-sm-9 col-xs-12">
+<table class="table table-hover">
+<tbody><!--{$product_dir_extend}-->
+</tbody>
+</table>
+<span class="help-block"></span>
+</div>
+</div>
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+</div>
+</form>
+
+
+
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请按要求填写相应内容。 </font></td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 如果需要在编辑器中上传图片请不要使用Maxthon等多窗口浏览器,推荐使用IE。 </font></td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 浏览器的广告拦截等功能可能会造成可视化编辑无法正常使用,解决方法是在广告拦截中添加本站点为白名单。</font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<!--{if $act=="list"}-->
+<!--{if $admin==1}-->
+<div class="input-group clearfix form-group">
+<a class="btn btn-primary" href="extend.php?act=create"><i class="fa fa-plus"></i> 添加新字段</a>
+</div>
+<!--{/if}-->
+<form action="contact.php?act=groupconfirm&url=L2FkbWluYy9jb250YWN0LnBocD9hY3Q9bGlzdCZwYWdlPTE=" method="post">
+<div class="cleatfix">
+<div class="panel panel-info">
+<div class="panel-heading">扩展字段管理(*系统自带扩展不可删除*)</div>
+<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-hover">
+					<thead>
+						<tr>
+							<th class="row-hover">标题<i></i></th>
+							<th style="width:100px;">应用ID<i></i></th>
+							<th style="width:50px;">类型<i></i></th>
+							<th style="width:250px;">列表调用<i></i></th>
+							<th style="width:250px;">内容页调用</th>
+							<th style="width:130px;">操作</th>
+						</tr>
+			</thead>
+					<tbody>
+<!--{section name=loop loop=$extend_list}-->
+ <tr>
+<td><!--{$extend_list[loop].cn_value}--></td>
+<td><!--{$extend_list[loop].applyto}--></td>
+<td><!--{$extend_list[loop].typeof}--></td>
+<td><pre>&lt;!--{insert name="get_parms" did=$prolist[loop].id langs=$language exid=<!--{$extend_list[loop].id}-->}--&gt;</pre></td>
+<td><pre>&lt;!--{insert name="get_parms" did=$view.id langs=$language exid=<!--{$extend_list[loop].id}-->}--&gt;</pre></td>
+<td class="manage-menu"><a href="extend.php?act=edit&id=<!--{$extend_list[loop].id}-->&url=<!--{$url}-->">编辑</a>
+ <a href="extend.php?act=truconfirm&id=<!--{$extend_list[loop].id}-->&url=<!--{$url}-->">清空</a> 
+<!--{if $extend_list[loop].isdef}--><!--{else}--><a href="extend.php?act=delconfirm&id=<!--{$extend_list[loop].id}-->&url=<!--{$url}-->">删除</a><!--{/if}--></td>
+</tr>
+<!--{/section}-->		
+</tbody>
+				</table>
+			</div>
+</div>
+</div></div>
+</form>
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+
+
+
+<form id="defaultForm" name="edit" enctype="multipart/form-data" method="post" action="extend.php?act=editsave&url=<!--{$url}-->">
+<input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+<div class="panel panel-default">
+<div class="panel-heading">编辑扩展字段</div>
+			<div class="panel-body">
+<!--{if $cn==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="cn_value" type="text" class="form-control" id="cn_value"  value="<!--{$edit.cn_value}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+<!--{if $tk==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="tk_value" type="text" class="form-control" id="tk_value"  value="<!--{$edit.tk_value}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+<!--{if $en==1}-->
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<input name="en_value" type="text" class="form-control" id="en_value" value="<!--{$edit.en_value}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">排序： </label>
+<div class="col-sm-9 col-xs-12">
+<input name="compositor" type="text" class="form-control" id="compositor" value="<!--{$edit.compositor}-->"   />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">类型：</label>
+<div class="col-sm-9 col-xs-12">
+<select id="typeof" name="typeof" onchange="hidesome();" class="form-control">
+<option value="text" <!--{if $edit.typeof=="text"}-->selected<!--{/if}-->>文本框</option>
+<option value="option" <!--{if $edit.typeof=="option"}-->selected<!--{/if}-->>下拉单选</option>
+<option style="display:none;" value="checkbox" <!--{if $edit.typeof=="checkbox"}-->selected<!--{/if}-->>多选项</option>
+<option value="file" <!--{if $edit.typeof=="file"}-->selected<!--{/if}-->>上传框</option>
+<option value="textarea" <!--{if $edit.typeof=="textarea"}-->selected<!--{/if}-->>多行文本</option>
+<option value="kindeditor" <!--{if $edit.typeof=="kindeditor"}-->selected<!--{/if}-->>编辑器</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">自动化：</label>
+<div class="col-sm-9 col-xs-12">
+<select id="automa" name="automa" class="form-control">
+<option value="1" <!--{if $edit.automa=="1"}-->selected<!--{/if}-->>是</option>
+<option value="0" <!--{if $edit.automa=="0"}-->selected<!--{/if}-->>否</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<!--{if $cn==1}-->
+<div class="form-group mod_pagesize" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">可选项目： <font color="#73C7F4">(<!--{$setup.cn_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="cn_option" cols="30" rows="6" class="form-control"><!--{$edit.cn_option}--></textarea>
+<span class="help-block">选项分别用,隔开，注意是英字状态下的逗号</span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $tk==1}-->
+<div class="form-group mod_pagesize" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">可选项目： <font color="#9A6801">(<!--{$setup.tk_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="tk_option" cols="30" rows="6" class="form-control"><!--{$edit.tk_option}--></textarea>
+<span class="help-block">选项分别用,隔开，注意是英字状态下的逗号</span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<!--{if $en==1}-->
+<div class="form-group mod_pagesize" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">可选项目： <font color="#006666">(<!--{$setup.en_lang}-->) </font></label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="en_option" cols="30" rows="6" class="form-control"><!--{$edit.en_option}--></textarea>
+<span class="help-block">选项分别用,隔开，注意是英字状态下的逗号</span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">应用目录：</label>
+<div class="col-sm-9 col-xs-12">
+
+
+
+<table class="table table-hover">
+<tbody>
+<!--{$product_dir_extend}-->
+</tbody>
+</table>
+<span class="help-block"></span>
+</div>
+</div>
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+</div>
+</form>
+
+
+
+
+
+<!--{/if}-->
+<!--{if $act=="view"}-->
+<!--{/if}-->
+
+<script language="javascript">
+function downup(obj){
+cname=$jq(obj).attr('id');
+ischeck=$jq(obj).attr('checked');
+$jq(":checkbox[id^='"+cname+"']").each(function(){
+if (typeof(ischeck) == "undefined") {
+   $jq(this).attr("checked", false);
+}else{
+   $jq(this).attr("checked", true);
+}
+});
+}
+<!--{section name=loop loop=$applyto}-->
+$jq(":checkbox[value='<!--{$applyto[loop]}-->']").attr("checked", true);
+<!--{/section}-->
+</script>
+<script language="javascript">
+function hidesome(){
+typeid=$jq("#typeof").val();
+if(typeid=='option' || typeid=='checkbox'){
+$jq(".mod_pagesize").show();
+}else{
+$jq(".mod_pagesize").hide();
+}
+}
+hidesome();
+</script>
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

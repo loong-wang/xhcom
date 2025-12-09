@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title}-->-<!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<link href="<!--{$root}-->/m/css/style.css" rel="stylesheet" type="text/css" />
+<script src='<!--{$root}-->/m/js/validator.js' type='text/javascript' language='javascript'></script>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+<body>
+<!--{include file="m/common/top.html"}-->
+<!--{include file="m/common/banner.html"}-->
+<!--{include file="m/common/left.html"}-->
+<div class="blank5"></div>
+<div class="zw">
+<dl class="zw_t">
+<h1><!--{$minfo.title}--></h1>
+<p>
+<!--{if $act=='list'}-->
+
+
+
+<!--{if $minfo.type=='info'}-->
+<div id="mypic"><!--{$minfo.mob_content|default:$minfo.content}--></div>
+<!--{/if}-->
+
+
+<!--{if $minfo.type=='news'}--><!--{section name=loop loop=$prolist}-->
+<dd class="news">
+<h2><!--{$prolist[loop].title}--></h2>
+<span><!--{$prolist[loop].descrition|mbtruncate:300}--></br><a href="<!--{$prolist[loop].myurl}-->"><!--{$lang.detail}--></a></span>
+</dd>
+<!--{/section}-->
+<div class="blank5"></div>
+<div class="fpage"><!--{$page}--></div>	
+<!--{/if}-->
+
+
+
+<!--{if $minfo.type=='pic'}-->
+
+
+<!--{section name=loop loop=$prolist}-->
+<!--{if $smarty.section.loop.index is div by 2}--><div class="list_row"><!--{/if}-->
+<div class="list_cell"><a href="<!--{$prolist[loop].myurl}-->"><img src="<!--{$prolist[loop].pic}-->"></a><div class="titleme"><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].title}--></a></div></div>
+<!--{if $smarty.section.loop.index_next is div by 2 or $smarty.section.loop.last}--></div><!--{/if}-->
+<!--{/section}-->
+
+
+
+
+
+
+<div class="blank5"></div>
+<div class="fpage"><!--{$page}--></div>
+<!--{/if}-->
+
+<!--{if $minfo.type=='down'}-->
+<ul class="mainlist">
+<!--{section name=loop loop=$prolist}-->
+<li><span><a href="<!--{$prolist[loop].mydownurl}-->"><!--{$lang.down}--></a></span><a href="<!--{$prolist[loop].mydownurl}-->"><!--{$prolist[loop].title}--></a></li>
+<!--{/section}-->
+</ul>
+<div class="blank5"></div>
+<div class="fpage"><!--{$page}--></div>
+<!--{/if}-->
+<!--{/if}-->
+
+
+
+
+
+
+
+<!--{if $act=='page'}-->
+
+<h1><!--{$view.title}--></h1>
+<div class="resource"><span><!--{$lang.news_time}--><!--{$view.time}--></span><span><!--{$lang.news_source}--><!--{$view.city|default:$lang.come_form}--></span><span><!--{$lang.news_hits}--><!--{$view.hits}--></span>
+</div>
+
+<div id="gallery">
+<img src="<!--{$view.pic}-->" />
+<p>&nbsp;</p>
+<p><!--{$view.tel_content}--></p>
+<p>&nbsp;</p>
+<!--{if $view.bewrite}-->
+<p><strong><!--{$lang.detail_sys}--></strong></p>
+<p><!--{$view.bewrite}--></p>
+<p>&nbsp;</p>
+<!--{/if}-->
+</div>
+
+<script language="javascript">
+$("#gallery").find("img").removeAttr('width');
+$("#gallery").find("img").removeAttr('height');
+</script>
+
+
+<div class="context">
+    <ul>
+     
+
+<li><!--{$lang.pre}--><!--{if $nexttitle}--><a href="<!--{$nextmyurl}-->" title="<!--{$nexttitle}-->"><!--{$nexttitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></li>
+<li><!--{$lang.next}--><!--{if $pretitle}--><a href="<!--{$premyurl}-->" title="<!--{$pretitle}-->"><!--{$pretitle}--></a><!--{else}--><!--{$lang.none}--><!--{/if}--></li>
+
+
+    </ul>
+</div>
+
+<!--{/if}-->
+		</p>
+	</dl>
+</div>
+<!--{include file="m/common/bottom.html"}-->
+</body>
+</html>

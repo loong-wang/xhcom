@@ -1,0 +1,18 @@
+<!--{setconf title="(封面)子分类图片" pic="images/newscover.jpg" filename=$smarty.template onlycenter=1}--><!--{/setconf}-->
+<style>
+dl.cover{ width:29%; padding:1%;margin:1%; float:left; background:#f8f8f8; box-shadow:3px 5px 6px #e8e8e8;}
+dl.cover h1{ line-height:50px; width:100%;font-size:16px; font-weight:bold}
+dl.cover dt img{width:100%;}
+dl.cover dd p{ line-height:200%; width:100%;height:80px; overflow: hidden; font-size:14px;}
+dl.cover dd span{width:70px; height:25px; line-height:25px; border:1px solid #ccc; display:block; margin-top:7px;}
+dl.cover dd span a{ font-size:12px; text-align:center; display:block}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<!--{section name=loop loop=$nextcat}-->
+<dl class="cover">
+<h1><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].title}--></a></h1>
+<dt><img src="<!--{insert name="tool_image" width=300 height=160 filename=$nextcat[loop].pic}-->"/></dt>
+<dd><p><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].bewrite}--></a></p>
+<span><a href="<!--{$nextcat[loop].route}-->"><!--{$lang.sys_more}--></a></span>
+</dd></dl>
+<!--{/section}-->

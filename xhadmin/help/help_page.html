@@ -1,0 +1,781 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>page</title>
+<STYLE type=text/css>
+BODY {
+	FONT-SIZE: 9pt; COLOR: #636363
+}
+TH {
+	FONT-SIZE: 9pt
+}
+TD {
+	FONT-SIZE: 9pt; COLOR: #000000; LINE-HEIGHT: 140%
+}
+A {
+	TEXT-TRANSFORM: none; COLOR: #666633; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #ff6600; TEXT-DECORATION: underline
+}
+.txt {
+	FONT-SIZE: 9pt;
+	color: #636363;
+}
+.txt2 {
+	FONT-SIZE: 9pt;
+	color: #2282EC;
+}
+.english {
+	FONT-SIZE: 7pt; COLOR: #000000; FONT-FAMILY: "Verdana", "Arial", "Helvetica", "sans-serif"
+}
+.input {
+	BORDER-RIGHT: #cccccc 1px solid; BORDER-TOP: #3a3c36 1px solid; FONT: 9pt ""; BORDER-LEFT: #3a3c36 1px solid; COLOR: #000000; BORDER-BOTTOM: #cccccc 1px solid; HEIGHT: 18px; BACKGROUND-COLOR: #ffffff
+}
+.inputbb {
+	BORDER-RIGHT: #3a3c36 1px solid; BORDER-TOP: #cccccc 1px solid; FONT: 9pt ""; BORDER-LEFT: #cccccc 1px solid; COLOR: #000000; BORDER-BOTTOM: #3a3c36 1px solid; HEIGHT: 18px; BACKGROUND-COLOR: #ffffff
+}
+.box1 {
+	BORDER-RIGHT: #a7a7a7 1px solid; BORDER-TOP: #a7a7a7 1px solid; FONT-SIZE: 9pt; BORDER-LEFT: #a7a7a7 1px solid; COLOR: #333333; LINE-HEIGHT: 20px; BORDER-BOTTOM: #a7a7a7 1px solid; FONT-FAMILY: "Arial", "Verdana", "???", "??"
+}
+.box2 {
+	BORDER-RIGHT: 0px solid; BORDER-TOP: 0px solid; FONT-SIZE: 9pt; BORDER-LEFT: 0px solid; BORDER-BOTTOM: 0px solid; FONT-FAMILY: "Arial", "Verdana", "???", "??"; TEXT-ALIGN: right
+}
+.box3 {
+	BORDER-RIGHT: 0px solid; BORDER-TOP: 0px solid; FONT-WEIGHT: bold; FONT-SIZE: 9pt; BORDER-LEFT: 0px solid; COLOR: #f00000; BORDER-BOTTOM: 0px solid; FONT-FAMILY: "Arial", "Verdana", "???", "??"; BACKGROUND-COLOR: #f3f3f3; TEXT-ALIGN: right
+}
+.fmInput {
+	BORDER-TOP:    #AAAAAA 1px solid;
+	BORDER-BOTTOM: #AAAAAA 1px solid;
+	BORDER-LEFT:   #AAAAAA 1px solid;
+	BORDER-RIGHT:  #AAAAAA 1px solid;
+	FONT-SIZE: 12px;
+	BACKGROUND-COLOR: #F8F8F8;
+}
+.fmButton {
+	BORDER-TOP:    #AAAAAA 1px solid;
+	BORDER-BOTTOM: #AAAAAA 1px solid;
+	BORDER-LEFT:   #AAAAAA 1px solid;
+	BORDER-RIGHT:  #AAAAAA 1px solid;
+	FONT-SIZE: 12px;
+	BACKGROUND-COLOR: #F8F8F8;
+}
+.table {	BORDER-RIGHT: #565656 1px dotted; BORDER-TOP: #565656 1px dotted; BORDER-LEFT: #565656 1px dotted; COLOR: #6b6b6b; BORDER-BOTTOM: #565656 1px dotted
+}
+
+
+</STYLE>
+</head>
+
+<body>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td colspan="2"><strong>分页程序地址</strong>：include/page.class.php</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>如果需要<strong>修改分页样式</strong>，正常情况下只要修改相应的css即可，如果需要增加新的css样式或有大的更动请在page.class.php中查找function show($mode=1)在相应的mode case 中修改相应的代码。</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>如果要<strong>增加分页样式</strong>，请大家按照下面的代码复制进行修改。</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>
+	<textarea name="textfield" cols="70" rows="10">
+以下为Mode2样式分类的程序代码，这是一个典型的分页代码，大家可以按照这个标准进行修改
+$this->pagestr输出的就是分页的HTML代码，结合CSS可以任意修改
+
+function show($mode=10) {
+switch ($mode) {
+
+	case '2':
+
+		/**
+		 +-----------------------------------------------
+		 * Mode2 CSS 样式说明
+		 +-----------------------------------------------
+		 * p_bar      整个DIV总的样式
+		 * p_total    一共有多少条记录样式
+		 * p_pages    当前页/总页 样式
+		 * p_redirect 首页、上页样式
+		 * p_num      非当前页样式
+		 * p_curpage  当前页样式
+		 * p_redirect 下页、未页样式
+		 * p_input    文本跳转框样式
+		 +-----------------------------------------------
+		 */ 
+		 
+		 /**
+		 +-----------------------------------------------
+		 * 分页主要参数
+		 +-----------------------------------------------
+		 * var $page_name = "page"; // page标签，用来控制url页。
+		 * var $next_page = '&gt;'; // 下一页
+		 * var $pre_page = '&lt;'; // 上一页
+		 * var $first_page = 'First'; // 首页
+		 * var $last_page= 'Last'; // 尾页
+		 * var $pre_bar = '&lt;&lt;'; // 上一分页条
+		 * var $next_bar = '&gt;&gt;';// 下一分页条
+		 * var $format_left = '[';
+		 * var $format_right = ']';
+		 * var $is_ajax = false; // 是否支持AJAX分页模式
+		 * var $pagebarnum = 10; // 控制记录条的个数。
+		 * var $totalpage = 0; // 总页数
+		 * var $ajax_action_name = ''; // AJAX动作名
+		 * var $nowindex = 1; // 当前页
+		 * var $url = ""; // url地址头
+		 * var $offset = 0;
+		 * var $totaln = 0; // 总记录数
+		 +----------------------------------------------
+		 */ 
+
+
+		$this->format_left  = '';
+		$this->format_right = '';
+		$this->next_page    = '&#8250;&#8250;';
+		$this->pre_page     = '&#8249;&#8249;';
+		$this->first_page   = '|&#8249;';
+		$this->last_page    = '&#8250;|';
+
+		$this->pagestr  = '<DIV class=p_bar><A class=p_total>&nbsp;'.$this->totaln.'&nbsp;</A>';
+		$this->pagestr .= '<A class=p_pages>&nbsp;'.$this->nowindex.'/'.$this->totalpage.'&nbsp;</A>';
+		$this->pagestr .= $this->first_page('p_redirect');
+		$this->pagestr .= $this->pre_page('p_redirect');
+		$this->pagestr .= $this->nowbar('p_num', 'p_curpage');
+		$this->pagestr .= $this->next_page('p_redirect');
+		$this->pagestr .= $this->last_page('p_redirect');
+		$this->pagestr .= '<A class=p_pages style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; PADDING-TOP: 0px"><INPUT class=p_input onkeydown="if(event.keyCode==13) {window.location=\''.$this->url.'\'+this.value; return false;}" name=custompage></A></DIV>';
+		return $this->pagestr;
+		break;
+	
+	</textarea>	</td>
+  </tr>
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>Mode1样式</strong>（基本风格，10为简体，11为繁体，12为英文）</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><img src="images/page_1.gif" width="391" height="96" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>
+<textarea name="textfield" cols="70" rows="10">
+/**
+ +-------------------------------------------------------
+ * Mode1 CSS 样式说明
+ +-------------------------------------------------------
+ * a_num      非当前页样式
+ * a_curpage  当前页样式
+ +-------------------------------------------------------
+ * 其它的样式随主css的样式 
+ * 下划线之类的样式均在主css中设置
+ +-------------------------------------------------------
+ */ 
+.a_num {
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+.a_curpage {
+	font-weight: bold;
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+
+/**
+ +---------------------------------------------------------
+ * Mode 10 简体 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找"case '10':"
+ +--------------------------------------------------------- 
+ * $this->next_page  = '下页';
+ * $this->pre_page   = '上页';
+ * $this->first_page = '首页';
+ * $this->last_page  = '未页';
+ * $this->format_left  = '[';  
+ * $this->format_right = ']'; 
+ +---------------------------------------------------------
+ * 如果要去除方括号，format_left、format_right为空就行
+ +---------------------------------------------------------
+ */ 
+ 
+ /**
+ +---------------------------------------------------------
+ * Mode 11 繁体 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找"case '11':"
+ +--------------------------------------------------------- 
+ * $this->next_page  = '下頁';
+ * $this->pre_page   = '上頁';
+ * $this->first_page = '首頁';
+ * $this->last_page  = '未頁';
+ * $this->format_left  = '[';  
+ * $this->format_right = ']'; 
+ +---------------------------------------------------------
+ * 如果要去除方括号，format_left、format_right为空就行
+ +---------------------------------------------------------
+ */ 
+ 
+ /**
+ +---------------------------------------------------------
+ * Mode 12 英文 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找"case '12':"
+ +--------------------------------------------------------- 
+ * $this->next_page  = 'Next';
+ * $this->pre_page   = 'Previous';
+ * $this->first_page = 'First';
+ * $this->last_page  = 'Last';
+ * $this->format_left  = '[';  
+ * $this->format_right = ']'; 
+ +---------------------------------------------------------
+ * 如果要去除方括号，format_left、format_right为空就行
+ +---------------------------------------------------------
+ */ 
+	</textarea></td>
+  </tr>
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>Mode2样式</strong>（后台常用分页风格）</td>
+  </tr>
+  <tr>
+    <td width="2%">&nbsp;</td>
+    <td width="98%" height="30"><img src="images/page_2.gif" width="377" height="24" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>
+	<textarea name="textfield" cols="70" rows="10">
+/**
+ +-------------------------------------------------------
+ * Mode2样式说明
+ +-------------------------------------------------------
+ * p_bar      整个DIV总的样式
+ * p_total    一共有多少条记录样式
+ * p_pages    当前页/总页 样式
+ * p_redirect 首页、上页样式
+ * p_num      非当前页样式
+ * p_curpage  当前页样式
+ * p_redirect 下页、未页样式
+ * p_input    文本跳转框样式
+ +-------------------------------------------------------
+ */ 
+ 
+.p_bar {
+	CLEAR: both; MARGIN: 1px 0px;FLOAT: left;
+}
+.p_bar A {
+	PADDING-RIGHT: 4px;
+	PADDING-LEFT: 4px;
+	FONT-SIZE: 12px;
+	FLOAT: left;
+	PADDING-BOTTOM: 1px;
+	PADDING-TOP: 1px;
+	TEXT-DECORATION: none;
+	color: #666666;
+}
+.p_input {
+	BORDER-RIGHT: 0px; PADDING-RIGHT: 0px; BORDER-TOP: 0px; PADDING-LEFT: 0px; BACKGROUND: #ffffff; PADDING-BOTTOM: 0px; MARGIN: 0px; BORDER-LEFT: 0px; WIDTH: 40px; PADDING-TOP: 0px; BORDER-BOTTOM: 0px; HEIGHT: 15px
+}
+.p_total {
+	BORDER-RIGHT: #86b9d6 0px solid; BORDER-TOP: #86b9d6 1px solid; FONT-WEIGHT: bold; BORDER-LEFT: #86b9d6 1px solid; BORDER-BOTTOM: #86b9d6 1px solid; BACKGROUND-COLOR: #f5fbff
+}
+.p_pages {
+	BORDER-RIGHT: #86b9d6 1px solid; BORDER-TOP: #86b9d6 1px solid; FONT-WEIGHT: bold; VERTICAL-ALIGN: middle; BORDER-LEFT: #86b9d6 1px solid; MARGIN-RIGHT: 1px; BORDER-BOTTOM: #86b9d6 1px solid; BACKGROUND-COLOR: #f5fbff
+}
+.p_num {
+	BORDER-RIGHT: #dedeb8 1px solid; BORDER-TOP: #dedeb8 1px solid; VERTICAL-ALIGN: middle; BORDER-LEFT: #dedeb8 1px solid; MARGIN-RIGHT: 1px; BORDER-BOTTOM: #dedeb8 1px solid; BACKGROUND-COLOR: #ffffff
+}
+A.p_num:hover {
+	BORDER-RIGHT: #86b9d6 1px solid; BORDER-TOP: #86b9d6 1px solid; BORDER-LEFT: #86b9d6 1px solid; BORDER-BOTTOM: #86b9d6 1px solid; BACKGROUND-COLOR: #f5fbff; TEXT-DECORATION: none
+}
+.p_redirect {
+	BORDER-RIGHT: #dedeb8 1px solid; BORDER-TOP: #dedeb8 1px solid; FONT-SIZE: 13px; BORDER-LEFT: #dedeb8 1px solid; MARGIN-RIGHT: 1px; BORDER-BOTTOM: #dedeb8 1px solid; BACKGROUND-COLOR: #ffffff
+}
+A.p_redirect:hover {
+	BORDER-RIGHT: #86b9d6 1px solid; BORDER-TOP: #86b9d6 1px solid; BORDER-LEFT: #86b9d6 1px solid; BORDER-BOTTOM: #86b9d6 1px solid; BACKGROUND-COLOR: #f5fbff; TEXT-DECORATION: none
+}
+.p_curpage {
+	BORDER-RIGHT: #dedeb8 1px solid; BORDER-TOP: #dedeb8 1px solid; FONT-WEIGHT: bold; VERTICAL-ALIGN: middle; BORDER-LEFT: #dedeb8 1px solid; COLOR: #92a05a; MARGIN-RIGHT: 1px; BORDER-BOTTOM: #dedeb8 1px solid; BACKGROUND-COLOR: #ffffd9
+}
+
+ /**
+ +---------------------------------------------------------
+ * Mode 2  程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找"case '2':"
+ +--------------------------------------------------------- 
+ * $this->format_left  = '';
+ * $this->format_right = '';
+ * $this->next_page    = '&#8250;&#8250;';
+ * $this->pre_page     = '&#8249;&#8249;';
+ * $this->first_page   = '|&#8249;';
+ * $this->last_page    = '&#8250;|';
+ +---------------------------------------------------------
+ * 有相关需要，请修改程序源码以及css
+ +---------------------------------------------------------
+ */ 
+	</textarea>	</td>
+  </tr>
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>Mode3样式</strong>（基本风格，30为简体，31为繁体，32为英文）相比Mode 1，多了一个下拉选择框 </td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><img src="images/page_3.gif" width="467" height="107" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><textarea name="textfield" cols="70" rows="10">
+/**
+ +-------------------------------------------------------
+ * Mode3 CSS 样式说明
+ +-------------------------------------------------------
+ * a_num      非当前页样式
+ * a_curpage  当前页样式
+ +-------------------------------------------------------
+ * 其它的样式随主css的样式 
+ * 下划线之类的样式均在主css中设置
+ +-------------------------------------------------------
+ */ 
+.a_num {
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+.a_curpage {
+	font-weight: bold;
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+
+/**
+ +---------------------------------------------------------
+ * Mode 30 简体 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '30':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = '下页';
+ * $this->pre_page   = '上页';
+ * $this->first_page = '首页';
+ * $this->last_page  = '未页';
+ * $this->format_left  = '[';  
+ * $this->format_right = ']'; 
+ +---------------------------------------------------------
+ * 如果要去除方括号，format_left、format_right为空就行
+ +---------------------------------------------------------
+ */ 
+ 
+ /**
+ +---------------------------------------------------------
+ * Mode 31 繁体 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '31':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = '下頁';
+ * $this->pre_page   = '上頁';
+ * $this->first_page = '首頁';
+ * $this->last_page  = '未頁';
+ * $this->format_left  = '[';  
+ * $this->format_right = ']'; 
+ +---------------------------------------------------------
+ * 如果要去除方括号，format_left、format_right为空就行
+ +---------------------------------------------------------
+ */ 
+ 
+ /**
+ +---------------------------------------------------------
+ * Mode 32 英文 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '32':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = 'Next';
+ * $this->pre_page   = 'Previous';
+ * $this->first_page = 'First';
+ * $this->last_page  = 'Last';
+ * $this->format_left  = '[';  
+ * $this->format_right = ']'; 
+ +---------------------------------------------------------
+ * 如果要去除方括号，format_left、format_right为空就行
+ +---------------------------------------------------------
+ */ 
+	</textarea></td>
+  </tr>
+  
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>Mode4样式</strong>（基本风格，40为简体，41为繁体，42为英文）</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><img src="images/page_4.gif" width="467" height="107" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><textarea name="textfield" cols="70" rows="10">
+/**
+ +-------------------------------------------------------
+ * Mode4 CSS 样式说明
+ +-------------------------------------------------------
+ * 样式由主CSS控制
+ +-------------------------------------------------------
+ */ 
+.a_num {
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+.a_curpage {
+	font-weight: bold;
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+
+/**
+ +---------------------------------------------------------
+ * Mode 40 简体 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '40':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = '下页';
+ * $this->pre_page   = '上页';
+ * $this->first_page = '首页';
+ * $this->last_page  = '未页';
+ +---------------------------------------------------------
+ */ 
+ 
+ /**
+ +---------------------------------------------------------
+ * Mode 41 繁体 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '41':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = '下頁';
+ * $this->pre_page   = '上頁';
+ * $this->first_page = '首頁';
+ * $this->last_page  = '未頁';
+ +---------------------------------------------------------
+ */ 
+ 
+ /**
+ +---------------------------------------------------------
+ * Mode 42 英文 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '42':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = 'Next';
+ * $this->pre_page   = 'Previous';
+ * $this->first_page = 'First';
+ * $this->last_page  = 'Last';
+ +---------------------------------------------------------
+ */ 
+	</textarea></td>
+  </tr>
+  
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>Mode5样式</strong></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><img src="images/page_5.gif" width="279" height="28" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><textarea name="textfield" cols="70" rows="10">
+/**
+ +-------------------------------------------------------
+ * Mode5 CSS 样式说明
+ +-------------------------------------------------------
+ * a_num      非当前页样式
+ * a_curpage  当前页样式
+ +-------------------------------------------------------
+ * 其它的样式随主css的样式 
+ * 下划线之类的样式均在主css中设置
+ +-------------------------------------------------------
+ */ 
+.a_num {
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+.a_curpage {
+	font-weight: bold;
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+
+/**
+ +---------------------------------------------------------
+ * Mode 5  程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '5':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = '<img src="images/pages/btn_next02_off.gif" border="0">';
+ * $this->pre_page   = '<img src="images/pages/btn_prev03_off.gif" border="0">';
+ * $this->first_page = '<img src="images/pages/btn_prev02_off.gif" border="0">';
+ * $this->last_page  = '<img src="images/pages/btn_next03_off.gif" border="0">';
+ * $this->format_left  = '';
+ * $this->format_right = '';
+ +---------------------------------------------------------
+ * 本分页为图片样式分页
+ +---------------------------------------------------------
+ */ 
+ 
+	</textarea></td>
+  </tr>
+  
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>Mode6样式</strong></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><img src="images/page_6.gif" width="180" height="21" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><textarea name="textfield" cols="70" rows="10">
+/**
+ +-------------------------------------------------------
+ * Mode6 CSS 样式说明
+ +-------------------------------------------------------
+ * a_num      非当前页样式
+ * a_curpage  当前页样式
+ +-------------------------------------------------------
+ * 其它的样式随主css的样式 
+ * 下划线之类的样式均在主css中设置
+ +-------------------------------------------------------
+ */ 
+.a_num {
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+.a_curpage {
+	font-weight: bold;
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+
+/**
+ +---------------------------------------------------------
+ * Mode 6  程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '6':&quot;
+ +--------------------------------------------------------- 
+ * $this->format_left  = '';
+ * $this->format_right = '';
+ +---------------------------------------------------------
+ * 本分页为最基础的样式
+ +---------------------------------------------------------
+ */ 
+ 
+	</textarea></td>
+  </tr>
+  
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>Mode7样式</strong></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><img src="images/page_7.gif" width="398" height="98" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><textarea name="textfield" cols="70" rows="10">
+/**
+ +-------------------------------------------------------
+ * Mode7 CSS 样式说明
+ +-------------------------------------------------------
+ * a_num      非当前页样式
+ * a_curpage  当前页样式
+ +-------------------------------------------------------
+ * 其它的样式随主css的样式 
+ * 下划线之类的样式均在主css中设置
+ +-------------------------------------------------------
+ */ 
+.a_num {
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+.a_curpage {
+	font-weight: bold;
+	margin:0 3px; /* 3px为字符的左右距离 */
+}
+
+/**
+ +---------------------------------------------------------
+ * Mode 70 简体 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '70':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = '下一页';
+ * $this->pre_page   = '上一页';
+ * $this->first_page = '第一页';
+ * $this->last_page  = '最后一页';
+ * $this->format_left  = '';  
+ * $this->format_right = ''; 
+ +---------------------------------------------------------
+ * 如果要加上方括号，在format_left、format_right加上[]即可
+ +---------------------------------------------------------
+ */ 
+ 
+ /**
+ +---------------------------------------------------------
+ * Mode 71 繁体 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '71':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = '下一頁';
+ * $this->pre_page   = '上一頁';
+ * $this->first_page = '第一頁';
+ * $this->last_page  = '最後一頁';
+ * $this->format_left  = '[';  
+ * $this->format_right = ']'; 
+ +---------------------------------------------------------
+ * 如果要加上方括号，在format_left、format_right加上[]即可
+ +---------------------------------------------------------
+ */ 
+ 
+ /**
+ +---------------------------------------------------------
+ * Mode 72 英文 程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '72':&quot;
+ +--------------------------------------------------------- 
+ * $this->next_page  = 'Next';
+ * $this->pre_page   = 'Previous';
+ * $this->first_page = 'First';
+ * $this->last_page  = 'Last';
+ * $this->format_left  = '[';  
+ * $this->format_right = ']'; 
+ +---------------------------------------------------------
+ * 如果要加上方括号，在format_left、format_right加上[]即可
+ +---------------------------------------------------------
+ */ 
+ 
+	</textarea></td>
+  </tr>
+  
+  <tr>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>Mode8样式</strong>（后台常用分页风格）</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td height="30"><img src="images/page_8.gif" width="409" height="25" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><textarea name="textfield" cols="70" rows="10">
+/**
+ +-------------------------------------------------------
+ * Mode8样式说明
+ +-------------------------------------------------------
+ * pagination 主样式
+ * noncepage  当前页样式
+ +-------------------------------------------------------
+ */ 
+ 
+.pagination {
+	width: 70%;
+	float: left;
+	font-size: 12px;
+	line-height: 23px;
+	height: 23px;
+	color:#666666;
+	font-family: Verdana;
+}
+
+.pagination a {
+
+	float: left;
+	text-decoration: none;
+	font-weight: bold;
+	border: 1px solid #FFFFFF;
+	background-color: #FF6600;
+	color: #FFFFFF;
+	margin: 1px 1px 0 0;
+	padding: 0 5px 2px 5px;
+	line-height: normal;
+	}
+	
+.pagination a:hover {
+	border: 1px solid #FF6600;
+	background-color: #FFFFFF;
+	color: #FF6600;
+}
+
+.pagination .noncepage {
+	color: #ff6600;
+	background-color: #ffffff;
+	border: 1px solid #ff6600;
+	margin-right:3px;
+}
+
+.pagination .inputnumber {
+	font-family: Verdana;
+	width: 30px;
+	height: 18px;
+	border: 1px solid #ff6600;
+	font-weight: bold;
+	color: #ff6600;
+}
+
+.pagination .inputgo {
+	font-family: Verdana;
+	width: 25px;
+	height: 18px;
+	background-color: #ff6600;
+	border: 1px solid #ff6600;
+	font-size: 11px;
+	font-weight: bold;
+	color: #ffffff;
+}
+
+ /**
+ +---------------------------------------------------------
+ * Mode 8  程序代码 
+ +---------------------------------------------------------
+ * 代码文件     /include/page.class.php
+ * 修改方法     请在page.class.php中查找&quot;case '8':&quot;
+ +--------------------------------------------------------- 
+ * $this->format_left  = '';
+ * $this->format_right = '';
+ * $this->next_page    = '&#8250;&#8250;';
+ * $this->pre_page     = '&#8249;&#8249;';
+ * $this->first_page   = '|&#8249;';
+ * $this->last_page    = '&#8250;|';
+ +---------------------------------------------------------
+ * 有相关需要，请修改程序源码以及css
+ +---------------------------------------------------------
+ */ 
+	</textarea>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

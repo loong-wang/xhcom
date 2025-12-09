@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$setup.key}-->" />
+<meta name="description" content="<!--{$setup.other}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no">
+<link href="<!--{$root}-->/css/sitemap.css" rel="stylesheet" type="text/css" />
+</head>
+<body class="mapspage">
+<style>
+.linkbox ul{ padding-left:1.5em;}
+</style>
+
+<div class="w960 clear center mt1">
+	<div class="sp-title">
+    <h2><!--{$lang.top_sitemap}--></h2>
+   <span class="more">	<a href='./index.php'><!--{$lang.back_home}--></a></span>
+    </div>
+
+<!--{foreach from=$sitemap item=newview_index name=foo_index}-->
+<div class="linkbox">
+<h3><a target="_blank" href="<!--{$newview_index.route}-->"><!--{$newview_index.name}--></a></h3>
+
+<!--{if $newview_index.children}-->
+<!--{include file="moudel/system/sitemap_ul.html" data=$newview_index.children}-->
+<!--{/if}--></div>
+<!--{/foreach}-->
+
+
+</div>
+</body>
+</html>

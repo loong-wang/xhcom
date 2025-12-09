@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>生成走势图及水印</title>
+
+<script src="./resource/js/lib/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="http://www.17sucai.com/preview/80043/2014-01-03/charts/js/highcharts.js"></script>
+<script type="text/javascript">
+$(function () {
+	
+	$('#container').highcharts({
+		title: {//走势图标题
+			text: '过去一周销售金额数据',
+			x: 20 ,
+			//style:{display:"none"}可隐藏
+		},
+		subtitle: {//走势图来源
+			text: 'Source: www.91metal.com',
+			x: 20,
+			style:{display:"none"}//可隐藏
+		},
+		xAxis: {//X轴分类
+			categories: ['2013-11-06', '2013-11-07', '2013-11-08', '2013-11-09', '2013-11-10']
+		},
+		yAxis: {//Y轴会根据series的data数值自动分格并划分上下限
+			title: {
+				text: '(单位：元)',//Y轴表示的文本
+				//style:{display:"none"}可隐藏
+			}
+		},
+		tooltip: {
+			valueSuffix: '(元)'//数据的后辍
+		},
+		legend:{//线条所表示的品种分类
+			enabled:0,//0为隐藏1为显示
+			layout: 'vertical',
+			align: 'right',
+			verticalAlign: 'middle',
+			borderWidth: 0
+		},
+		credits:{//制作人；可作为本站水印
+			text:"",
+			href:"",
+			position:{x:-250,y:-180},
+			style:{"z-index":"999"}
+		},
+		series: [{//可以为多个品种
+			name: '',
+			data: [4200, 4300, 4400, 4350, 4550, 4350, 4550]
+		}]
+	});
+	  
+});
+</script>
+
+</head>
+<body>
+
+	<div id="container" style="width:450px;height:300px;margin:0 auto"></div>
+
+</body>
+</html>

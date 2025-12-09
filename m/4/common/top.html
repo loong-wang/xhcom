@@ -1,0 +1,156 @@
+<!--{if $phone.isvar}--><script src="http://cdnjs.gtimg.com/cdnjs/libs/wxmoment/0.0.2/wxmoment.min.js"></script><script language="javascript">new WxMoment.OrientationTip();</script><!--{/if}-->
+<!--{if $top.id==582 and $act=="list"}-->
+<!--{insert assign="artvaluetop" name="getID" prodir=$prodir pid=582}-->
+<div class="Header">
+    <div class="ub">
+        <div class="nav-btn"><div class="ub-img1 ico_left"></div></div>
+        <div class="ub-f1 ulev-3 ut-s tx-c nav-center"><!--{$minfo.title}--></div>
+        <div class="nav-right"><div class="ub-img1 icon-adduser ulev2"><a href="<!--{$root}-->/index.php?act=select_city"><!--{$cityname|default:$lang.china}--><img src="<!--{$root}-->/m/4/img/jiantou.png"/></a></div></div>
+    </div>
+</div>
+
+<div class="Center">
+
+<input type="hidden" id="hidcardlist" name="hidcardlist"  value="L2FzcHgvemh3bW9iaWxlL2NhcmRsaXN0LmFzcHg/Y2xhc3NpZD0xJmN0eXBlPTEmQ2l0eUlkPTE=" />
+<input type="hidden" id="hidkeyjson" name="hidkeyjson"  value="" />
+<input type="hidden" id="hidisshow" name="hidkeyjson"  value="0" />
+<input type="hidden" id="hidseachjson" name="hidseachjson"  value="" />
+<div class="proClass">
+    <div class="proClassTab" id="proClassTabList0" style="display:block;">
+        <ul><li style="border-left:#ccc solid 0px;">
+<!--{section name=loop loop=$plist}--><!--{if $plist[loop].id==$thisid or $plist[loop].id==$minfo.did}--><!--{assign var="selectname" value="<font color='#ff2a06'>"|cat:$plist[loop].title|cat:"</font>"}--><!--{/if}--><!--{/section}-->
+		<!--{$selectname|default:$lang.servicer}--><img src="<!--{$root}-->/m/4/img/jiantou2.png" /></li>
+<!--{section name=loop loop=$extend_list_none max=2}-->
+
+		<li>
+<!--{if $extend_list_none[loop].thisvalue}-->
+<font color='#ff2a06'><!--{$extend_list_none[loop].thisvalue}--></font>
+<!--{else}-->
+<!--{$extend_list_none[loop].value}-->
+<!--{/if}-->
+<img src="<!--{$root}-->/m/4/img/jiantou2.png" /></li>
+<!--{/section}-->
+		<li><!--{$lang.select}--><img src="<!--{$root}-->/m/4/img/fdj1.png" /></li><div class="clearfix"></div></ul>
+        <div class="clearfix"></div>
+    </div>
+    <div class="proClassTabListConment" style="display:none;">
+	
+<div class="proClassTabListCount" id="proClassTabList1">
+<div class="proClassTabConment" id="proClassTabConment0"  style="display:none;">
+<a href="<!--{$top.route}-->?<!--{$iturl}-->" class="seachTj Select seachYys"><!--{$lang.all}--></a>
+<!--{section name=loop loop=$plist}-->
+<a href="<!--{$plist[loop].route}-->?<!--{$iturl}-->" class="seachTj">
+<!--{if $plist[loop].id==$thisid or $plist[loop].id==$minfo.did}-->
+<font color="#ff2a06"><!--{$plist[loop].title}--><samp><!--{$lang.right}--></samp></font>
+<!--{else}-->
+<!--{$plist[loop].title}-->
+<!--{/if}-->
+</a>
+<!--{/section}-->
+</div>
+            
+            
+<!--{foreach from=$extend_list_array item=newview name=foo}-->
+<!--{if $newview.automa==1}-->
+<!--{assign var="source" value="exid["|cat:$newview.id|cat:"]="|cat:$newview.thisvalue}-->
+<!--{assign var="target" value="exid["|cat:$newview.id|cat:"]="}-->
+<div class="proClassTabConment" id="proClassTabConment<!--{$smarty.foreach.foo.index}-->"  style="display:none;">
+                <a href="?<!--{$iturl|replace:$source:$target}-->" title="0" class="seachTj Select"><!--{$lang.all}--></a>
+<!--{insert assign="artvalued" name="getlist" type="extend" pid=$newview.id}-->
+<!--{foreach from=$artvalued item=newviewd name=foo}-->
+<!--{assign var="source" value="exid["|cat:$newview.id|cat:"]="|cat:$newview.thisvalue}-->
+<!--{assign var="target" value="exid["|cat:$newview.id|cat:"]="|cat:$newviewd.value}-->
+<a href="?<!--{$iturl|replace:$source:$target}-->" class="seachTj">
+<!--{if $newview.thisvalue==$newviewd.value}-->
+<font color='#ff2a06'><!--{$newviewd.value}--></font>
+<!--{else}-->
+<!--{$newviewd.value}-->
+<!--{/if}-->
+</a>
+<!--{/foreach}-->
+            </div>
+<!--{/if}-->
+<!--{/foreach}-->
+            <div class="proClassTabSubmit"><a id="QxSeachTj"><!--{$lang.cancle}--></a><a id="CzSeachTj"><!--{$lang.reset}--></a><a id="QdSeachTj"><!--{$lang.yes}--></a></div>
+        </div>
+		
+		
+		
+		
+    </div>
+	
+	
+	
+	
+    <div class="proClassTabListConment1" style="display:none;">
+        <div id="layout_pop">
+        <div class="proClassTabListCount1">
+            <div class="slide-head"><div class="lt"><img src="<!--{$root}-->/m/4/img/yyhy-01.png" /></div><div class="ctr"><!--{$lang.select}--></div><div class="rt"><!--{$lang.yes}--></div></div>
+            <div class="item-cont">
+			  
+			    <ul class="item-li" id="attr-item-li" style="top: 0px;">
+<li id="item_lanmu" data-key="lanmu0" data-val=""><span><!--{$lang.servicer}--></span>
+<label><img src="<!--{$root}-->/m/4/img/yyhy-02.png" /></label><small>
+<!--{if $plist[loop].id==$thisid or $plist[loop].id==$minfo.did}--><!--{assign var="selectname" value="<font color='#ff2a06'>"|cat:$plist[loop].title|cat:"</font>"}--><!--{/if}-->
+<!--{$selectname|default:$lang.noneset}--></small></li>
+<!--{foreach from=$extend_list_array item=newview name=foo}-->
+<!--{if $newview.automa==1}-->
+					<li id="item_lanmu" data-key="lanmu<!--{$newview.id}-->" data-val=""><span><!--{$newview.value}--></span>
+<!--{assign var="source" value="exid["|cat:$newview.id|cat:"]="|cat:$newview.thisvalue}-->
+<!--{assign var="target" value="exid["|cat:$newview.id|cat:"]="}-->
+<label ><img src="<!--{$root}-->/m/4/img/yyhy-02.png" /></label><small><!--{$newview.thisvalue|default:$lang.noneset}--></small></li>
+<!--{/if}-->
+<!--{/foreach}-->  
+				</ul>
+
+			    <div class="btnBox">
+				    <div class="clear-val"><!--{$lang.clearsec}--></div>
+				    <div class="rt"><a href="<!--{$artvaluetop.route}-->"><!--{$lang.yes}--></a></div>
+			    </div>
+		    </div>
+        </div>
+        <div class="proClassTabListCount2" style="display: none;">
+		    <div class="slide-head">
+			    <div class="lt2"><img src="<!--{$root}-->/m/4/img/yyhy-01.png" /></div>
+			    <div class="ctr2"><!--{$lang.selecter}--></div>
+			    <div class="rt2"></div>
+		    </div>
+		    <div class="item-cont">
+			    <ul class="item-li item-li2" id="attr_lanmu0" style="display: none;">
+			        <li data-key="-1"><span><a href="<!--{$top.route}-->?<!--{$iturl}-->"><!--{$lang.all}--></a></span></li>
+<!--{section name=loop loop=$plist}--><li data-key="2" class=""><span><a href="<!--{$plist[loop].route}-->?<!--{$iturl}-->"><!--{$plist[loop].title}--></a></span></li><!--{/section}-->
+                    
+			    </ul>
+<!--{foreach from=$extend_list_array item=newview name=foo}-->
+<!--{if $newview.automa==1}-->
+			   <ul class="item-li item-li2" id="attr_lanmu<!--{$newview.id}-->" style="display: none;">
+<!--{assign var="source" value="exid["|cat:$newview.id|cat:"]="|cat:$newview.thisvalue}-->
+<!--{assign var="target" value="exid["|cat:$newview.id|cat:"]="}-->
+			        <li data-key="-1"><span><a href="?<!--{$iturl|replace:$source:$target}-->"><!--{$lang.all}--></a></span></li>
+
+<!--{insert assign="artvalued" name="getlist" type="extend" pid=$newview.id}-->
+<!--{foreach from=$artvalued item=newviewd name=foo}-->
+<!--{assign var="source" value="exid["|cat:$newview.id|cat:"]="|cat:$newview.thisvalue}-->
+<!--{assign var="target" value="exid["|cat:$newview.id|cat:"]="|cat:$newviewd.value}-->
+<li data-key="<!--{$newviewd.value}-->" class=""><span><a href="?<!--{$iturl|replace:$source:$target}-->"><!--{$newviewd.value}--></a></span></li>
+<!--{/foreach}-->
+</ul>
+<!--{/if}-->
+<!--{/foreach}-->  
+				
+		    </div>
+	    </div>
+        </div>
+    </div>
+</div>
+
+<!--{else}-->
+    <div class="Header">
+    <div class="ub">
+        <div class="nav-btn"><div class="ub-img1 ico_left"></div></div>
+        <div class="ub-f1 ulev-3 ut-s tx-c nav-center"><!--{$minfo.title}--></div>
+        <div class="nav-right"><div class="ub-img1 icon-adduser ulev2"><a href="<!--{$root}-->/index.php?act=select_city"><!--{$cityname|default:$lang.china}--><img src="<!--{$root}-->/m/4/img/jiantou.png"/></a></div></div>
+    </div>
+</div>
+<div class="Center">
+<!--{/if}-->

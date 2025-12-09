@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title}-->-<!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<link href="<!--{$root}-->/css/style.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/css/member.css" rel="stylesheet" type="text/css" />
+<script language="javascript" src="<!--{$root}-->/js/global.js"></script>
+<script language="javascript" src="<!--{$root}-->/js/MSClass.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/js/jquery-1.83.js"></script>
+<script language="javascript">
+function regetImageN(obj) {
+    var today = new Date();
+	var today_ms = ""
+		+ today.getFullYear() + (today.getMonth() + 1) + today.getDate()
+		+ today.getMinutes() + today.getSeconds() + today.getMilliseconds();
+    w=$(obj).width();
+	h=$(obj).height();
+    obj.src = '<!--{$root}-->/include/auth/getimage.php?width='+w+'&height='+h+'&'+today_ms;
+}
+
+</script>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+<body>
+
+<!--{include file="common/top.html"}-->
+
+<div class="sys_member">
+<div class="membermid">
+<div class="midinner">
+<!--{if $act=="login"}--><!--{include file="common/auth/login.html"}--><!--{/if}-->
+<!--{if $act=="findout"}--><!--{include file="common/auth/findout.html"}--><!--{/if}-->
+<!--{if $act=="reg"}--><!--{include file="common/auth/reg.html"}--><!--{/if}-->
+
+<!--{if $act=="index" or  $act=="edit" or  $act=="password" or  $act=="mail"}--><!--{include file="common/auth/default.html"}--><!--{/if}-->
+</div>
+</div>
+</div>
+
+<!--{include file="common/bottom.html"}-->
+</body>
+</html>

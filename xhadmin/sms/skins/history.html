@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>巨腾信息科技有限公司管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<script src="js/date-time/bootstrap-datepicker.min.js"></script>
+<script src="js/date-time/bootstrap-timepicker.min.js"></script>
+<link rel="stylesheet" href="skins/default/images/datepicker.css" />
+<link rel="stylesheet" href="skins/default/images/bootstrap-timepicker.css" />
+<style>
+ul.report{ padding:0; margin:0;}
+ul.report li{
+border:1px solid #ccc;
+border-left:none;
+width:20%;
+float:left;
+height:30px; 
+line-height:30px;
+list-style:none;
+font-size:12px;
+text-align:center;
+}
+ul.report li:nth-child(5n+1){
+border-left:1px solid #ccc;
+}
+ul.report li.sending{
+background:#5CB85C;
+color:#fff;
+}
+
+ul.report li.waring{
+background:#EF130C;
+}
+ul.report li.waring a{color:#fff;}
+</style>
+</HEAD>
+<BODY >
+
+<div class="col-xs-12 col-lg-10">
+
+<!--{if $act=="view"}-->
+
+
+<div class="alert alert-danger">
+报告数据：<BR />
+1)：计划发送 <!--{$sizeof}--> 条<br />
+2)：客户成功接收 <!--{$okmsg}--> 条<br />
+3)：该计划总消耗 <!--{$count}--> 条数。<br />
+4)：<span style=" background:#5CB85C; color:#fff;">绿色</span>背景是正在发送中；<br />
+5)：<span style=" background:#EF130C; color:#fff;">红色</span>背景是未成功送达的，点击对应项可查看原因；<br />
+6)：未有任何标志的手机号码，是已正常接收。
+</div>
+
+
+<div class="cleatfix">
+<div class="panel panel-info">
+<div class="panel-heading">报告详情</div>
+<div class="panel-body">
+
+<ul class="report">
+<!--{section name=loop loop=$histroy_view}-->
+
+<!--{if $histroy_view[loop].report_status==""}-->
+<li class="sending"><!--{$histroy_view[loop].mobile}--></li>
+<!--{elseif $histroy_view[loop].report_status=="SUCCESS"}-->
+<li><!--{$histroy_view[loop].mobile}--></li>
+<!--{else}-->
+<li class="waring"><a href="javascript:callback('<!--{$histroy_view[loop].mobile}-->','<!--{$histroy_view[loop].country}-->','<!--{$histroy_view[loop].fee}-->','<!--{$histroy_view[loop].user_receive_time}-->','<!--{$histroy_view[loop].report_status}-->','<!--{$histroy_view[loop].description}-->');"><!--{$histroy_view[loop].mobile}--></a></li>
+<!--{/if}-->
+<!--{/section}-->
+</ul>
+</div>
+</div></div>
+<div class="form-group">
+<input name="Submit3" type="button"  class="btn btn-success" onClick="javascript:location.reload();" value="刷新报告">
+<input name="Submit3" type="button"  class="btn btn-danger" onClick="javascript:history.go(-1)" value="取消并返回">
+</div>
+<!--{/if}-->
+
+
+<!--{if $act=="list"}-->
+
+<div class="alert alert-danger">
+发送历史：<BR />
+1)：点击查看《运营商回执》时，如《报告描述》未见字眼，请稍后重新刷新本页面；<Br />
+2)：历来一共消耗了：<strong><!--{$history.talnum}--></strong> 条短信；<br />
+<!--{if $history.min>0}-->
+3)：第一次发送时间：<!--{$history.min|date_format:'%Y-%m-%d %H:%M:%S'}-->；<br />
+<!--{/if}-->
+<!--{if $history.max>0}-->
+4)：最后一次发送时间：<!--{$history.max|date_format:'%Y-%m-%d %H:%M:%S'}-->
+<!--{/if}-->
+
+</div>
+
+
+<FORM name="templetser" action="sms.php?model=history" method="get">
+<input name="act" type="hidden" id="act" value="list">
+<input name="ser" type="hidden" id="ser" value="1">
+<input name="model" type="hidden" id="model" value="history">
+<div class="panel panel-info">
+<div class="panel-heading">搜索报告</div>
+<div class="panel-body">
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">选择类型</label>
+<div class="form_date col-lg-8 col-xs-12 col-md-2 pull-left col-sm-3">
+<select name="typeof" class="form-control" id="typeof">
+<option value="0" <!--{if $typeof=="" or $typeof==0}-->selected<!--{/if}-->>综合</option>
+<option value="1" <!--{if $typeof==1}-->selected<!--{/if}--> >单发</option>
+<option value="2" <!--{if $typeof==2}-->selected<!--{/if}-->>群发</option>
+</select>
+</div>
+</div>
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">发送时间段</label>
+
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 col-sm-3 pull-left">
+                    <input name="stime" class="date-picker form-control" size="16" type="text" value="<!--{$stime}-->" readonly  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择初始日期">
+                </div><label for="dtp_input2" class="pull-left control-label">-</label>
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 pull-left col-sm-3">
+                    <input name="etime" class="date-picker form-control" size="16" type="text" value="<!--{$etime}-->" readonly  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择结束日期">
+                </div>
+				<div class="pull-right col-xs-12 col-sm-3 col-lg-2"><button class="btn btn-default"><i class="fa fa-search"></i> 搜索</button></div>
+</div>
+</div>
+</div>
+</FORM>
+
+<input name="Submit3" type="button"  class="btn btn-success" onClick="javascript:location.reload();" value="刷新本页">
+<div class="clearfix" style="height:8px;"></div>
+
+<div class="cleatfix">
+<div class="panel panel-info">
+<div class="panel-heading">报告列表</div>
+<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-condensed" style="word-break:break-all; word-wrap:break-all;font-size:12px;" border="0">
+<thead>
+<tr>
+<th>报告日期</th>
+<th style="width:120px;">签名</th>
+<th style="width:540px;">模板</th>
+<th style=" width:150px;">备注</th>
+</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$history_list}-->
+<tr>
+<td><!--{$history_list[loop].time|date_format:"%y-%m-%d <Br> %H:%M:%S"}--></td>
+<td><!--{$history_list[loop].content}--></td>
+<td><pre><strong><!--{$history_list[loop].text}--></strong><br />参数一：<!--{$history_list[loop].parm_1}--> | 参数二：<!--{$history_list[loop].parm_2}--> | 参数三：<!--{$history_list[loop].parm_3}--> | 发送号码：<!--{$history_list[loop].num}-->个</pre></td>
+<td>
+<!--{if $history_list[loop].num<=1}-->
+单发至：<!--{$history_list[loop].mobile}--><br /><!--{if $history_list[loop].report_status==''}-->《运营商回执》未生成<!--{else}-->查看<a href="javascript:callback('<!--{$history_list[loop].mobile}-->','<!--{$history_list[loop].country}-->','<!--{$history_list[loop].fee}-->','<!--{$history_list[loop].user_receive_time}-->','<!--{$history_list[loop].report_status}-->','<!--{$history_list[loop].description}-->');">《运营商回执》</a><!--{/if}--><!--{else}-->点击查看<a href="sms.php?model=history&act=view&id=<!--{$history_list[loop].id}-->">《群发报告》</a><!--{/if}-->
+</td>
+</tr>
+<!--{/section}-->
+</tbody>
+</table>
+</div>
+</div>
+</div></div>
+<div class="clearfix" style="height:8px;"></div>
+<input name="Submit3" type="button"  class="btn btn-success" onClick="javascript:location.reload();" value="刷新本页">
+
+<div class="pull-right"><!--{$page}--></div>
+
+<!--{/if}-->
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+<script language="javascript">
+function callback(mobile,country,fee,user_receive_time,report_status,description){
+alert("目标号码："+mobile+"\r\n"+"国家代码："+country+"\r\n"+"计费条数："+fee+"\r\n"+"实际接收时间："+user_receive_time+"\r\n"+"报告状态："+report_status+"\r\n"+"报告描述："+description);
+}
+</script>
+<script type="text/javascript">
+$(document).ready(function() {
+$('.date-picker').datepicker();
+});
+
+</script>
+</BODY></HTML>

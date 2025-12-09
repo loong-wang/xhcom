@@ -1,0 +1,31 @@
+<!--{setconf title="默认样式" pic="images/news.jpg" filename=$smarty.template}--><!--{/setconf}-->
+
+<div class="divdescin"><!--{$minfo.content}--></div>
+
+<ul class="e2">
+
+<!--{section name=loop loop=$prolist}-->
+
+<li>
+
+<!--{if $prolist[loop].truepic!=""}--><a href='<!--{$prolist[loop].myurl}-->' class='preview'><img src="<!--{insert name="tool_image" width=120 height=90 filename=$prolist[loop].pic}-->"/></a><!--{/if}--><a title="<!--{$prolist[loop].title}-->" href="<!--{$prolist[loop].myurl}-->" class="title"><!--{$prolist[loop].title}--></a>
+
+<span class="info">
+
+<small><!--{$lang.sys_date}--></small><!--{$prolist[loop].time}-->
+
+<small><!--{$lang.sys_hits}--></small><!--{$prolist[loop].hits}--> 
+
+<small><!--{$lang.sys_author}--></small><!--{$prolist[loop].author}--> 
+
+</span>
+
+<p class="intro"><!--{$prolist[loop].descrition|mbtruncate:200}--></p>
+
+</li>
+
+<!--{/section}-->
+
+</ul>
+
+<!--{include file="moudel/system/fpage.html"}-->

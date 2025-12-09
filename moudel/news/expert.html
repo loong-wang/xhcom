@@ -1,0 +1,46 @@
+<!--{setconf title="专家列表" pic="images/expert.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.fn-clear:after { visibility:hidden; display:block; font-size:0; content:" "; clear:both; height:0;}
+.fn-clear { zoom:1; /* for IE6 IE7 */}
+.fn-hide { display:none;}
+.fn-left,.fn-right { display:inline;}
+.fn-left { float:left;}
+.fn-right { float:right;}
+.team-list{ width:100%;background:red;}
+.team-list ul{ width:100%; float:left;}
+.team-list li{ padding:1% 0; border-bottom:1px dotted #333;overflow: hidden; }
+.team-list li h4 { font-size:14px; line-height:200%; margin-bottom:1%;}
+.team-list li a{ color:#b21825;}
+.team-list li p { font-size:14px; line-height:180%;}
+.team-list li .pic-area{padding:0; border:0;}
+.team-list li .pic-area img{ border:1px solid #ccc; padding:1px;}
+.team-list li .text-area{ float:right;}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+
+<div class="team-list">
+<ul>
+<!--{section name=loop loop=$prolist}-->
+<li class="fn-clear">
+<div class="fn-left pic-area">
+<a href="<!--{$prolist[loop].myurl}-->"><img class="imgRound" src="<!--{insert name="tool_image" width=150 height=150 filename=$prolist[loop].pic}-->"/></a>
+</div>
+<div class="fn-right text-area" style="float:right;">
+<h4><a href="<!--{$prolist[loop].myurl}-->"><!--{$lang.sys_name}--><!--{$prolist[loop].title}--></a></h4>
+<p><!--{$prolist[loop].bewrite|default:$prolist[loop].descrition|mbtruncate:230}-->
+<a href="<!--{$prolist[loop].myurl}-->"><!--{$lang.sys_more_sym}--></a></p>
+</div>
+</li>
+<!--{/section}-->
+</ul>
+</div>
+<!--{include file="moudel/system/fpage.html"}-->
+
+
+<script type="text/javascript" src="<!--{$root}-->/js/jquery.corner.js"></script> 
+<script type="text/javascript">
+$(function(){
+$(".imgRound").corner("83px");
+$(".team-list li .text-area").width($(".team-list").width()-$(".team-list li .pic-area").width()-30);
+});
+</script>

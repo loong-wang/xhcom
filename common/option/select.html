@@ -1,0 +1,8 @@
+<select name="extend_<!--{$langs}-->_<!--{$id}-->"><option value="">请选择</option>
+<!--{section name=loop5 loop=$option}-->
+<!--{if $option[loop5].val}-->
+<option value="<!--{$option[loop5].val}-->" <!--{if $option[loop5].val==$option_vaule}-->selected="selected"<!--{/if}-->><!--{$option[loop5].val}--></option>
+<!--{/if}-->
+<!--{/section}-->
+</select>
+

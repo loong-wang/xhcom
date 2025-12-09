@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="renderer" content="webkit" />
+<title><!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title}-->-<!--{if $shucity}--><!--{$shucity}--><!--{/if}--><!--{$subroot.truename|default:$setup.name}--></title>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<link href="<!--{$root}-->/webse/fontawesome/css/fontawesome.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/fontawesome/css/all.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/statics/style/global.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/scssapi/?tar=webse/scss/commons.scss" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/jquery.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/public.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/tab.js"></script>
+<meta name="robots" contect="all"/>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+
+<body>
+<!--{include file="webse/common/top.html"}-->
+<!--{if $act=='list'}--><!--{include assign="content" file=$minfo.extend}--><!--{/if}-->
+<!--{if $act=='page'}--><!--{include assign="content" file=$minfo.pagepage}--><!--{/if}-->
+	
+<div class="c-main">
+<div class="cBox">
+<div class="mainpage">
+
+<div class="c-right">
+<!--{include file="webse/common/here.html"}-->
+<!--{$content}-->
+</div>
+<!--{include file="webse/common/left.html"}-->
+</div>
+
+</div></div>
+
+
+<!--{include file="webse/common/bottom.html"}-->
+
+</body>
+
+</html>

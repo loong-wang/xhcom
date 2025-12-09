@@ -1,0 +1,21 @@
+1、打开include/config.php，把
+include_once(dirname(__FILE__).'/image.php');
+复制到最后一段
+
+2、把include/image.php文件复制到相应位置
+
+2、建立dataimage\upload\system这个目录级
+
+3、调用：格式如：
+<img src='<!--{insert name="tool_image" width=20 height=40 filename=http://localhost/upload/system/{1334D0E6-598F-BDA1-32D9-7366A4B38182}.jpg}-->'>
+
+width:是宽度
+height:是高度
+filename:文件路径
+
+
+
+如果要用水印
+在根目录建立watermark.png水印文件，然后
+调用方法改为：
+<img src='<!--{insert name="tool_image" watermark=1 width=20 height=40 filename=http://localhost/upload/system/{1334D0E6-598F-BDA1-32D9-7366A4B38182}.jpg}-->'>

@@ -1,0 +1,327 @@
+.clearfix:after{/*伪元素是行内元素 正常浏览器清除浮动方法*/
+	content: "";
+	display: block;
+	height: 0;
+	clear:both;
+	visibility: hidden;
+}
+.clearfix{
+	*zoom: 1;/*ie6清除浮动的方式 *号只有IE6-IE7执行，其他浏览器不执行*/
+}
+$bodyColor: #666666;  //body字体颜色
+$aColor:#666666;  //全局a标签字体颜色
+$navColor:#666666; //导航字体颜色
+$tableColor: #333333;  //号码筛选字体颜色
+$bannerbg:#0396e4;   //banner图标颜色
+$linkColor:#8c8c8c;  //城市靓号-站内导航-友情链接的字体颜色
+$tit-1Color:#333333;  //首页 移动 联通 电信手机模板标题字体颜色
+$numberColor:#0066CC;   //首页号码颜色
+$numContentColor:#8C632F;  //首页号码中间颜色
+$numRightColor: #CC0000;   //首页号码右边颜色
+
+$backgroundColor :#0396e4;  // 背景颜色
+$borderColor:#0396e4;   //边框颜色
+$color:#0396e4;  //字体颜色
+$fontSzie:14px;  //字体大小
+$wdith:1170px;
+$line-height:25px;
+@mixin border-b($color, $width) {
+	border-bottom: $width solid $color;
+  }
+  @mixin border($color, $width) {
+	border: $width solid $color;
+  }
+  a{
+	  &:hover{color: $color;}
+  }
+.v-search-box-input{
+	border-color: $borderColor;
+}
+.v-search-box-button{
+	background-color: $backgroundColor;
+}
+@mixin  position($position){  //定位参数
+	position: $position;
+}
+body{
+	color: $bodyColor;
+}
+a{color:$aColor;}
+.searchItem table a{color:$tableColor;}
+.nav ul li a{color: $navColor;}
+#focus .btn span{color:$bannerbg;}
+.tit-1{color:$tit-1Color;}
+.leftNum  li a span,.TBmobileData li a span,.mobdetail span{color:$numberColor;}
+.leftNum  li a span.layui-text-red,.TBmobileData li a span.layui-text-red,.mobdetail span.layui-text-red{color: $numContentColor;}
+.leftNum  li a span.layui-text-blue,.TBmobileData li a span.layui-text-blue,.mobdetail span.layui-text-blue{color:$numRightColor;}
+.c-main .c-left .active a{background-color: $backgroundColor;}
+.e2 li a.title:link,.e2 li a.title:visited{
+
+	color:$color;
+	
+	}
+	
+.xwnr p.back a{background-color: $backgroundColor;}
+.fa-search{
+	@include position(absolute);
+    left: 10px;
+	top: 16px;
+	color: $backgroundColor;
+	cursor: pointer;
+}
+.top-so{
+	ul li{
+		display: inline;
+		padding: 5px;
+		float: left;
+	}
+}
+.top-3 {
+	.top-time {
+		margin-left: 70px;
+    	margin-top: -10px;
+		span{
+			font-size: $fontSzie;
+			color: #b5b5b5;
+		}
+	}
+}
+
+.nav-cats{	background-color: $backgroundColor;}
+.nav-container{
+ @include border-b(2px , $backgroundColor); 
+}
+.searchItem{
+	@include border(2px , $backgroundColor); 
+	border-top: 2px solid transparent;
+}
+.nav-cats .searchItem{
+	border-top: 2px solid $borderColor;
+}
+a.selected{
+	background-color: $backgroundColor;
+}
+.searchItem input[type="button"], .searchItem input[type="submit"]{
+	background-color: $backgroundColor;
+}
+.searchItem{
+	table{
+		a{
+	&:hover{
+	color: $color;
+	@include border(1px , $backgroundColor); 
+}
+	}
+}  
+	
+}
+.currentItem a{
+	&:visited{ color:$color; }
+}
+.currentItem a.sel_clr:hover{
+	@include border(1px , #71bae0); 
+	background-color: $backgroundColor;
+
+}
+.currentItem{
+	a{
+	@include border(1px , $backgroundColor); 
+	color: $color;
+	&:hover{
+		@include border(1px , #71bae0); 
+		color: $color;
+	}
+}
+} 
+.so-titBar{
+	.cur{background-color: $backgroundColor;}
+} 
+a.selected{
+	&:hover{
+		background-color: $backgroundColor;
+	}
+}
+
+.commonBox_content{
+	background-color: $backgroundColor;
+	h3{
+		padding-bottom: 10px;
+		color: #fff900;
+	}
+}
+
+// 行业动态
+.dynamic{
+	background-color: #f5f5f5;
+	width: 100%;
+	overflow: hidden;
+	.dynamic-content{
+		width: $wdith;
+		padding: 1px 0;
+		margin: 0 auto;
+		ul li{
+			
+		    width: 354px;
+			margin: 10px;
+			height: 290px;
+			display: inline-block;
+			background: #fff;
+			&:nth-child(1){margin-left: 0;}
+			&:nth-child(3){margin-right: 0;}
+			overflow: hidden;
+			padding: 10px;
+			.dynamic-all {
+				@include border-b(2px , #cacaca); 
+				position: relative;
+				span{
+					@include border-b(2px , $backgroundColor); 
+					float: left;
+					font-size: 16px;
+					font-weight: 600;
+					color: #333;
+					line-height: $line-height;
+					position: absolute;
+					left: 0;
+					bottom: -2px;
+				}
+				a{
+					line-height: $line-height;
+					float: right;
+				}
+			}
+			.dynamic-text{
+				margin-top: 30px;
+				p{
+					overflow: hidden;
+					text-overflow: ellipsis;
+					display: -webkit-box;
+					-webkit-line-clamp: 1;
+					-webkit-box-orient: vertical;
+					padding-left: 5px;
+					padding-right: 5px;
+					text-align: left;
+					i{padding-right: 5px;}
+					a{
+						font-size: $fontSzie;
+					}
+				}
+			}
+		}
+	}
+}
+
+//行业动态结束
+
+// 链接
+.nav-link{
+	@include border(1px , #e2e3e6); 
+	width: 1170px;
+	margin-top: 35px;
+    margin-bottom: 35px;
+	.lianghao{
+		@include border-b(1px , #e2e3e6); 
+		margin: 15px;
+		height: auto;
+		padding-bottom: 10px;
+		&:last-child{@include border-b(0px , #e2e3e6); }
+		.lianghao-l{
+			float: left;
+			h3{
+				margin: 0;
+				line-height: 22px;
+				font-size: $fontSzie;
+			}
+		}
+		.lianghao-r{
+			text-align: left;
+			float: right;
+			width: 1037px;
+			a{
+				padding-right: 10px;
+				text-align: left;
+				line-height: 22px;
+				color: $linkColor;
+				&:hover{color: $color;}
+			}
+		}
+	}
+}
+
+.container07{
+	ul{
+		li{
+			img{
+				vertical-align: middle;
+				margin-right: 15px;
+			}
+		}
+	}
+} 
+
+
+//内页
+.formTable-n .submitBt{
+	background-color: $backgroundColor;
+	padding-left: 10px;
+    padding-right: 10px;
+}
+.listright{
+	border-top: 2px solid $borderColor;
+}
+.c-main .c-left .title{
+	background-color: $backgroundColor;
+}
+.nav ul li a:hover{color: $color;}
+
+
+// 底部
+.footer{
+	.w1200{
+		.center01{
+			width: 908px;
+			height: 183px;
+			border-right: 1px solid;
+			ul{
+				li{
+					display: inline-table;
+					width: 180px;
+					font-size: $fontSzie;
+					color: #666666;
+					h3{
+						color: #fff;
+						font-size: 16px;
+						margin-bottom: 20px;
+						margin-top: 10px;
+					}
+					a{
+						display: block;
+						font-size:$fontSzie;
+						line-height: 30px;
+						&:hover{
+							color: #ffffff;
+						}
+						span{color:$color;}
+					}
+					span{
+						font-size: $fontSzie;
+						line-height: 30px;
+					}
+				}
+			}
+		}
+	}
+}
+.footers{
+	background: #2D2E30;
+	p{
+		margin: 0;
+		padding: 20px 0;
+		font-size: $fontSzie;
+		color: #bbb;
+		a{
+			font-size: $fontSzie;
+		color: #bbb;
+		&:hover{color: #ffffff;}
+		}
+	}
+}

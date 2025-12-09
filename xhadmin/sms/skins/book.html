@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>巨腾信息科技有限公司管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+</HEAD>
+<BODY >
+
+<div class="col-xs-12 col-lg-10">
+
+<ul class="nav nav-tabs">
+<li <!--{if $act=="list" or $id}-->class="active"<!--{/if}-->><a href="sms.php?model=book">管理</a></li>
+<li <!--{if $act=="ctrl" and !$id}-->class="active"<!--{/if}-->><a href="sms.php?model=book&act=ctrl">添加</a></li>
+</ul>
+
+
+<div class="alert alert-danger">
+注意事项：<BR />
+1)：通讯录的导入必须用.csv格式；<br />
+2)：.csv文件中首列填写电话号码，一列一行，单个通讯录最多可接受200个电话号码；<Br />
+3)：只支持中国大陆手机号码(如：13987654321)。
+</div>
+<!--{if $act=="list"}-->
+<div class="input-group clearfix form-group">
+<a class="btn btn-primary" href="sms.php?model=book&act=ctrl"><i class="fa fa-plus"></i> 添加通讯录</a>
+</div>
+
+
+<div class="cleatfix">
+<div class="panel panel-info">
+<div class="panel-heading">通讯录</div>
+<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-hover">
+<thead>
+<tr>
+<th class="row-hover">通讯录名称<i></i></th>
+<th style="width:360px;">备注<i></i></th>
+<th style="width:80px;">号码数量<i></i></th>
+<th style="width:110px;">导入时间<i></i></th>
+<th style="width:120px;">操作</th>
+</tr>		
+</thead>
+<tbody>
+<!--{section name=loop loop=$book_list}-->
+<tr>
+<td><!--{$book_list[loop].title}--></td>
+<td><!--{$book_list[loop].bewrite}--></td>
+<td class="text-center"><!--{$book_list[loop].num}--></td>
+<td><!--{$book_list[loop].time|date_format:"%Y-%m-%d"}--></td>
+<td class="manage-menu"><a href="sms.php?model=book&act=ctrl&id=<!--{$book_list[loop].id}-->">编辑</a> <a target="_blank" href="sms.php?model=book&act=excle&id=<!--{$book_list[loop].id}-->">导出</a> <a href="sms.php?model=book&act=delconfirm&id=<!--{$book_list[loop].id}-->">删除</a></td>
+</tr>
+<!--{/section}-->
+				
+</tbody>
+</table>
+</div>
+</div>
+</div></div>
+
+<!--{/if}-->
+<!--{if $act=="ctrl"}-->
+<form id="defaultForm" name="create" enctype="multipart/form-data" method="post" action="sms.php?model=book&act=ctrlsave">
+<div class="panel panel-default">
+<div class="panel-heading"><!--{$edit.title|default:'添加通讯录'}--></div>
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">标题： </label>
+<div class="col-sm-9 col-xs-12">
+<input name="id" type="hidden" value="<!--{$edit.id}-->" />
+<input name="title" type="text" class="form-control" id="title"  value="<!--{$edit.title}-->" data-rule-required="true" data-msg-required="请输入标题"  />
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">上传通讯录：</label>
+<div class="col-sm-9 col-xs-12">
+<input type="file" name="MyFile" id="MyFile" accept="text/csv" <!--{if !$edit.id}-->data-rule-required="true" data-msg-required="请上传通讯录"<!--{/if}--> />
+<span class="help-block"></span>
+</div>
+</div>
+
+<!--{if $edit.id}-->
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">上传模式：</label>
+<div class="col-sm-9 col-xs-12">
+<select name="isadd"  id="isadd" class="form-control">
+<option value="1">覆盖模式</option>
+<option value="0" selected="selected">追加模式</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<div class="form-group mod_pagesize" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">现存数据(共<!--{$e}-->条)：</label>
+<div class="col-sm-9 col-xs-12">
+
+
+<a class="btn btn-primary" target="_blank" href="sms.php?model=book&act=excle&id=<!--{$edit.id}-->"><i class="fa fa-plus"></i> 下载回本地</a>
+<table class="table table-condensed">
+  <tbody><tr>
+    <th style="width:100%;">手机号码</th>
+  </tr>
+
+  <tr>
+    <td><!--{section name=loop loop=$tel_list}--><!--{$tel_list[loop].phone}--><!--{if $smarty.section.loop.last!=1}-->,<!--{/if}--><!--{/section}--></td>
+  </tr>
+
+  </tbody>
+  </table>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+
+<div class="form-group mod_pagesize" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">备注：</label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="bewrite" cols="30" rows="6" class="form-control"><!--{$edit.bewrite}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+</div>
+</form>
+<!--{/if}-->
+
+
+
+
+</div>
+<script type="text/javascript">
+$(function(){
+$("#defaultForm").validate({
+submitHandler:function(form){
+$('input[type=submit]').addClass('disabled'); // Disables visually
+$('input[type=submit]').val('正在上传'); // Disables visually
+$('input[type=submit]').prop('disabled', true); // Disables visually + functionall 
+form.submit();
+}    
+});
+});
+</script>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

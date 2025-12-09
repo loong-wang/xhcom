@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+</HEAD>
+<BODY >
+
+
+
+<div class="col-xs-12 col-lg-10">
+										<ul class="nav nav-tabs">
+		<li class="active"><a href="javascript:;;"><i class="icon-user"></i> 统计设置</a></li>	</ul>
+<div class="main">
+<form id="defaultForm" name="setupsave" method="post" action="twatch.php?act=setupsave" enctype="multipart/form-data">
+		<div class="panel panel-default">
+			<div class="panel-heading">
+				常用配置编辑
+			</div>
+
+			
+			
+			
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">开启统计</label>
+<div class="col-sm-9 col-xs-12">
+<select name="status_open"  id="status_open" class="form-control">
+<option value="1" <!--{if $edit.status_open==1}-->selected="selected"<!--{/if}-->>是</option>
+<option value="0" <!--{if $edit.status_open==0}-->selected="selected"<!--{/if}-->>否</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+</div>
+
+
+
+
+
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">统计系统</label>
+<div class="col-sm-9 col-xs-12">
+<select name="status_type"  id="status_type" class="form-control" onchange="panleshow(this);">
+<option value="1" <!--{if $edit.status_type==1}-->selected="selected"<!--{/if}-->>本系统</option>
+<option value="2" <!--{if $edit.status_type==2}-->selected="selected"<!--{/if}-->>第三方</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+</div>
+
+
+
+<script language="javascript">
+function panleshow(obj){
+val=$(obj).find("option:selected").val();
+if(val==1){
+$("#party_panle").addClass('hide');
+}else{
+$("#party_panle").removeClass('hide');
+}
+}
+</script>
+
+
+<div id="party_panle" class="<!--{if $edit.status_type=='1'}-->hide<!--{/if}-->">
+
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">第三方统计代码</label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="status_code" style="height:150px;" name="status_code" class="form-control" cols="60"><!--{$edit.status_code}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+</div>
+
+
+<div class="panel-body">
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">第三方备注信息</label>
+<div class="col-sm-9 col-xs-12">
+<textarea id="status_notice" style="height:150px;" name="status_notice" class="form-control" cols="60"><!--{$edit.status_notice}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+</div>
+</div>
+
+			
+		</div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="hidden" name="token" value="56fde7ce" />
+</div>
+
+
+
+
+
+</form>
+</div>
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

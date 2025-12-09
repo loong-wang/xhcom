@@ -1,0 +1,35 @@
+<div class="container clearfix memberctrl">
+    <div class="sidebar-wrap">
+        <div class="sidebar-title">
+            <h1><strong><!--{$lang.system_member_cp}--></strong></h1>
+        </div>
+        <div class="sidebar-content">
+            <ul class="sidebar-list">
+                
+                <li>
+                    <a href="javascript:;;"><i class="icon-font">&#xe018;</i><!--{$lang.system_member_cp_menu}--></a>
+                    <ul class="sub-menu">
+                        <li><a href="member.php"><i class="icon-font">&#xe017;</i><!--{$lang.system_member_cp_index}--></a></li>
+                        <li><a href="member.php?act=edit"><i class="icon-font">&#xe037;</i><!--{$lang.system_member_cp_edit}--></a></li>
+                        <li><a href="member.php?act=password"><i class="icon-font">&#xe046;</i><!--{$lang.system_member_cp_password}--></a></li>
+						<li><a href="member.php?act=mail"><i class="icon-font">&#xe008;</i><!--{$lang.system_member_cp_sendmail}--></a></li>
+                        <li><a href="member.php?act=logout"><i class="icon-font">&#xe045;</i><!--{$lang.system_member_cp_logout}--></a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="main-wrap">
+        <div class="crumb-wrap">
+            <div class="crumb-list"><i class="icon-font"></i><a href="member.php" color="#white"><!--{$lang.system_member_cp}--></a><span class="crumb-step">&gt;</span><span class="crumb-name"><!--{$ltitle}--></span></div>
+        </div>
+        <div class="search-wrap">
+            <div class="search-content">
+			<!--{if $act=="index"}--><!--{include file="common/auth/cpanel/index.html"}--><!--{/if}-->
+			<!--{if $act=="edit"}--><!--{include file="common/auth/cpanel/edit.html"}--><!--{/if}-->
+			<!--{if $act=="password"}--><!--{include file="common/auth/cpanel/password.html"}--><!--{/if}-->
+			<!--{if $act=="mail"}--><!--{include file="common/auth/cpanel/mail.html"}--><!--{/if}-->
+			</div>
+        </div>
+    </div>
+</div>

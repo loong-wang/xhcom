@@ -1,0 +1,547 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+
+<div class="col-xs-12 col-lg-10">
+<ul class="nav nav-tabs">
+<li <!--{if $act!="create"}-->class="active"<!--{/if}-->><a href="manager.php?act=list">管理</a></li>
+<li <!--{if $act=="create"}-->class="active"<!--{/if}-->><a href="manager.php?act=create">添加</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+
+<!--{if $act=="create"}-->
+
+
+<form id="defaultForm" name="create" method="post" action="manager.php?act=createsave" enctype="multipart/form-data">
+<input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+<div class="panel panel-default">
+<div class="panel-heading">编辑用户</div>
+<div class="panel-body">	
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">用户组：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="groupid" class="form-control" id="groupid">
+<!--{section name=loop loop=$manager_dir_list}-->
+<option value="<!--{$manager_dir_list[loop].id}-->" <!--{if $edit.groupid==$manager_dir_list[loop].id}-->selected="selected"<!--{/if}-->><!--{$manager_dir_list[loop].title}--></option>                    
+<!--{/section}-->
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">主机名：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="hostname" type="text" class="form-control" id="hostname" value="<!--{$edit.hostname}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">用户名：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="username" type="text" class="form-control" id="username" value="<!--{$edit.username}-->" data-rule-required="true" data-msg-required="请输入用户名" />
+<span class="help-block"></span>
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">密码：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="password" type="password" class="form-control" id="password" />
+<span class="help-block"></span>
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">是否有效：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="available"  class="form-control" id="available">
+<option value="1" selected>有效</option>
+<option value="0">无效</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">真实姓名：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="truename" type="text" class="form-control" id="truename" value="<!--{$edit.truename}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">性别：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="gender"  class="form-control" id="gender">
+<option value="0" <!--{if $edit.gender==0}-->selected<!--{/if}-->>男</option>
+<option value="1" <!--{if $edit.gender==1}-->selected<!--{/if}-->>女</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手　　机：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="mobile" type="text" class="form-control" id="mobile" value="<!--{$edit.mobile}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">咨询二维码：</label>
+<!--{include file="model/uploadfile.html" offset="avatar" showpic=true}-->
+</div>
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">关注二维码：</label>
+<!--{include file="model/uploadfile.html" offset="wcpic" showpic=true}-->
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">价格上浮：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<span class="input-group-addon" id="prefix">上浮：</span><input name="discount" type="text" value="10" class="form-control" id="discount"  value="<!--{$edit.discount}-->"  />
+<span class="input-group-addon curpoint" id="copy_button" data-clipboard-text=""  >%</span>
+</div>
+<span class="help-block">写百分比，如上浮10%，则写10即可</span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">提醒公告：</label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="content" class="form-control" ><!--{$edit.content}--></textarea>
+<span class="help-block">留空即使用主站公告</span>
+</div>
+</div>
+<script language="javascript">extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="content"]';
+</script>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">官方账户：</label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="webacc" class="form-control" ><!--{$edit.webacc}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<script language="javascript">extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="webacc"]';
+</script>
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">当用户组为子站帐号是时，是否允许子站帐号登陆后台：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="islogin"  class="form-control" id="islogin">
+<option value="0" <!--{if $edit.islogin==0}-->selected<!--{/if}-->>禁止</option>
+<option value="1" <!--{if $edit.islogin==1}-->selected<!--{/if}-->>允许</option>
+
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="hidden" name="token" value="56fde7ce" />
+</div>
+</form>
+<!--{/if}-->
+<!--{if $act=="list"}-->
+
+
+<div class="input-group clearfix form-group">
+<a class="btn btn-primary" href="manager.php?act=create"><i class="fa fa-plus"></i> 添加新用户</a>
+</div>
+
+
+<FORM name="templetser" action="manager.php" method="get">
+<input name="act" type="hidden" id="act" value="list">
+<input name="ser" type="hidden" id="ser" value="1">
+<div class="panel panel-info">
+<div class="panel-heading">用户搜索</div>
+<div class="panel-body">
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">选择用户组</label>
+<div class="col-sm-3">
+<select class="form-control" name="did" id="did">
+<option value="0" <!--{if $did==0 or $ser!=1}-->selected="selected"<!--{/if}-->>所有用户组</option> 
+<!--{section name=loop loop=$manager_dir_list}-->
+<option value="<!--{$manager_dir_list[loop].id}-->" <!--{if $did==$manager_dir_list[loop].id}-->selected="selected"<!--{/if}-->><!--{$manager_dir_list[loop].title}--></option>
+<!--{/section}-->
+</select>	
+</div>
+<div class="col-sm-3">
+<select class="form-control" name="key" id="key">
+<option value="uid" <!--{if $key=="id"}-->selected<!--{/if}-->>id</option>
+<option value="username" <!--{if $key=="username" or $ser!=1}-->selected<!--{/if}-->>用户名</option>
+<option value="city" <!--{if $key=="city"}-->selected<!--{/if}-->>城市</option>
+<option value="address" <!--{if $key=="address"}-->selected<!--{/if}-->>地址</option>  
+</select>		
+</div>
+<div class="col-sm-3">
+<select name="available" id="select2" class="form-control">
+<option value="1" <!--{if $available==1}-->selected<!--{/if}-->>有效</option>
+<option value="0" <!--{if $available==0}-->selected<!--{/if}-->>无效</option>
+<option value="2" <!--{if $available==2 or $ser!=1}-->selected<!--{/if}-->>不限</option>
+</select>
+</div>
+</div>
+
+
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">排序条件</label>
+<div class="col-sm-3">
+<select class="form-control" name="order" id="order">
+<option value="uid" <!--{if $order=="id" or $ser!=1}-->selected<!--{/if}-->>id</option>                
+<option value="regdate" <!--{if $order=="regdate"}-->selected<!--{/if}-->>加入时间</option>  
+</select>	
+</div>
+
+
+<div class="col-sm-3">
+<select class="form-control" name="sc" id="sc">
+<option value="desc" <!--{if $sc=="desc"  or $ser!=1}-->selected<!--{/if}-->>降序</option>
+<option value="asc" <!--{if $sc=="asc"}-->selected<!--{/if}-->>升序</option> 
+</select>		
+</div>
+
+<div class="col-sm-3">
+<select name="pe" id="pe" class="form-control">
+<option value="1" <!--{if $pe=="1"}-->selected<!--{/if}-->>1</option>
+<option value="2" <!--{if $pe=="2"}-->selected<!--{/if}-->>2</option>
+<option value="5" <!--{if $pe=="5"}-->selected<!--{/if}-->>5</option>
+<option value="8" <!--{if $pe=="8"}-->selected<!--{/if}-->>8</option>
+<option value="10" <!--{if $pe=="10"  or $ser!=1}-->selected<!--{/if}-->>10</option>
+<option value="12" <!--{if $pe=="12"}-->selected<!--{/if}-->>12</option>
+<option value="15" <!--{if $pe=="15"}-->selected<!--{/if}-->>15</option>
+<option value="20" <!--{if $pe=="20"}-->selected<!--{/if}-->>20</option>
+<option value="25" <!--{if $pe=="25"}-->selected<!--{/if}-->>25</option>
+<option value="30" <!--{if $pe=="30"}-->selected<!--{/if}-->>30</option>
+<option value="50" <!--{if $pe=="50"}-->selected<!--{/if}-->>50</option>
+<option value="70" <!--{if $pe=="70"}-->selected<!--{/if}-->>70</option>
+<option value="85" <!--{if $pe=="85"}-->selected<!--{/if}-->>85</option>
+<option value="100" <!--{if $pe=="100"}-->selected<!--{/if}-->>100</option>
+<option value="200" <!--{if $pe=="200"}-->selected<!--{/if}-->>200</option>
+</select>
+</div>
+</div>
+
+
+
+
+<div class="form-group clearfix">
+
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">搜索关键词</label>
+<div class="col-sm-6 col-lg-8 col-xs-12">
+<input name="ss" type="text" class="form-control" value="<!--{if $ser==1}--><!--{$ss}--><!--{/if}-->" placeholder="请输入搜索关键词">
+</div>
+<div class="pull-right col-xs-12 col-sm-3 col-lg-2"><button class="btn btn-default"><i class="fa fa-search"></i> 搜索</button></div>
+</div>
+</div>
+</div>
+</FORM>
+
+
+
+
+
+
+
+
+<form action="manager.php?act=groupconfirm&url=<!--{$url}-->" method="post">
+<div class="cleatfix">
+			<div class="panel panel-info">
+		<div class="panel-heading">用户管理</div>
+		<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-hover">
+					<thead>
+						<tr>
+						<th style="width:30px"></th>
+							<th class="row-hover">用户名<i></i></th>
+							<th style="width:160px;">用户组<i></i></th>
+							<th style="width:230px;">姓名<i></i></th>
+							<th style="width:100px;">是否有效</th>
+							<th style="width:150px;">操作</th>
+						</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$manager_list}-->
+<tr>
+<td><input name="moderate[]" type="checkbox" id="moderate" value="<!--{$manager_list[loop].uid}-->"></td>
+<td><!--{if $manager_list[loop].groupid==6}--><a target="_blank" href="<!--{$manager_list[loop].url}-->"><i class="fa fa-link" aria-hidden="true"></i></a><!--{/if}--> <!--{$manager_list[loop].username}--></td>
+<td><!--{$manager_list[loop].d_title}--></td>
+<td><!--{$manager_list[loop].truename}--></td>
+<td><!--{if $manager_list[loop].available==1}--><img src="skins/default/images/check_inline.gif" width="12" height="14" border="0" /><!--{else}--><img src="skins/default/images/decline_inline.gif" width="12" height="14" /><!--{/if}--></td>
+<td class="manage-menu"><a href="manager.php?act=edit&id=<!--{$manager_list[loop].uid}-->&url=<!--{$url}-->">编辑</a> <!--{if $openwx and ( $manager_list[loop].groupid==1 or  $manager_list[loop].groupid==2)}--><a href="manager.php?act=edit&id=<!--{$manager_list[loop].uid}-->&url=<!--{$url}-->#weichat">微信授权</a> <!--{/if}--><a href="manager.php?act=delconfirm&id=<!--{$manager_list[loop].uid}-->&url=<!--{$url}-->">删除</a></td>
+</tr>
+<!--{/section}-->
+				
+</tbody>
+				</table>
+			</div>
+</div>
+</div></div>
+
+<input name="button" type="button" class="btn btn-primary col-lg-1" value="全选"  onclick='CheckAll(this.form,4)'>
+<input type="submit" class="btn btn-danger" value="提交" /> 
+<input type="radio" name="operation" value="available" checked="checked" /><font color="#0066ff"> 有效</font>
+<input name="operation" type="radio" value="del"  /><font color="#FF5B5B"> 删除</font>
+<input type="radio" name="operation" value="move">
+批移至
+<select name="did" class="fmInput" id="did">                        
+<!--{section name=loop loop=$manager_dir_list}-->
+<option value="<!--{$manager_dir_list[loop].id}-->"><!--{$manager_dir_list[loop].title}--></option>                    
+<!--{/section}-->
+</select>
+<div class="pull-right"><!--{$page}--></div>
+</form>
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+<form id="defaultForm" enctype="multipart/form-data" method="post" action="manager.php?act=editsave&url=<!--{$url}-->">
+<input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+<div class="panel panel-default">
+<div class="panel-heading">编辑用户</div>
+<div class="panel-body">	
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">主机名：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="hostname" type="text" class="form-control" id="hostname" value="<!--{$edit.hostname}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+<!--{if $groupid==1}-->
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">用户组：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="groupid" class="form-control" id="groupid">
+<!--{section name=loop loop=$manager_dir_list}-->
+<option value="<!--{$manager_dir_list[loop].id}-->" <!--{if $edit.groupid==$manager_dir_list[loop].id}-->selected="selected"<!--{/if}-->><!--{$manager_dir_list[loop].title}--></option>                    
+<!--{/section}-->
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">用户名：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="username" type="text" class="form-control" id="username" value="<!--{$edit.username}-->" data-rule-required="true"  data-msg-required="请输入用户名" />
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">密码：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="password" type="password" class="form-control" id="password" />
+<span class="help-block">留空为不修改密码</span>
+</div>
+</div>
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">是否有效：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="available"  class="form-control" id="available">
+<option value="1" <!--{if $edit.available==1}-->selected<!--{/if}-->>有效</option>
+<option value="0" <!--{if $edit.available==0}-->selected<!--{/if}-->>无效</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">真实姓名：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="truename" type="text" class="form-control" id="truename" value="<!--{$edit.truename}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">手　　机：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="mobile" type="text" class="form-control" id="mobile" value="<!--{$edit.mobile}-->" />
+<span class="help-block"></span>
+</div>
+</div>
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">咨询二维码：</label>
+<!--{include file="model/uploadfile.html" offset="avatar" showpic=true}-->
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">关注二维码：</label>
+<!--{include file="model/uploadfile.html" offset="wcpic" showpic=true}-->
+</div>
+
+
+<!--{if $openwx}-->
+<a name="weichat"></a>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">扫一扫授权：</label>
+<div class="col-sm-4 col-xs-12">
+<!--{php}-->
+global $weixin_setup,$root,$editlist;
+$time=strtotime($date . ' +2 day');
+$rename=md5($editlist['username'].$editlist['password']);
+$url=urlencode($root.'/'.ADMINURL.'/index.php?act=oauth&user='.$editlist['username'].'&authcode='.$rename.'&time='.$time);
+$adminurl="https://open.weixin.qq.com/connect/oauth2/authorize?appid=".$weixin_setup['wechat_appid']."&redirect_uri=".$url."&response_type=code&scope=snsapi_userinfo&state=STATE#wechat_redirect";
+$rename=$rename.$time;
+
+include_once('../phpqrcode/admin.php');
+<!--{/php}-->
+<span class="help-block">让指定微信号扫一扫，无需管理员帐号密码，即可登陆后台。(该二维码48小时内有效)<Br /><Br />
+如出现《redirect_uri参数错误》，请前往 MP后台->《公众号设置》->《功能设置》，设置《JS接口安全域名》及《网页授权域名》</span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">价格上浮：</label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<span class="input-group-addon" id="prefix">上浮：</span><input name="discount" type="text" class="form-control" id="discount"  value="<!--{$edit.discount}-->"  />
+<span class="input-group-addon curpoint" id="copy_button" data-clipboard-text=""  >%</span>
+</div>
+<span class="help-block">写百分比，如上浮10%，则写10即可</span>
+</div>
+</div>
+<!--{if $groupid==1}-->
+	  <div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">当用户组为子站帐号是时，是否允许子站帐号登陆后台：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="islogin"  class="form-control" id="islogin">
+<option value="0" <!--{if $edit.islogin==0}-->selected<!--{/if}-->>禁止</option>
+<option value="1" <!--{if $edit.islogin==1}-->selected<!--{/if}-->>允许</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+<!--{/if}-->
+	  
+	  
+	  
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">提醒公告：</label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="content" class="form-control" ><!--{$edit.content}--></textarea>
+<span class="help-block">留空即使用主站公告</span>
+</div>
+</div>
+<script language="javascript">extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="content"]';
+</script>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">官方账户：</label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="webacc" class="form-control" ><!--{$edit.webacc}--></textarea>
+<span class="help-block"></span>
+</div>
+</div>
+<script language="javascript">extendval=((typeof(extendval) == 'undefined')?"":extendval)+',textarea[name="webacc"]';
+</script>
+
+
+
+<!--{if $c}-->
+<link rel="stylesheet" href="resource/css/bootstrap-tagsinput.css">
+<div class="form-group clearfix" id="account">
+<label class="col-md-2 control-label">已授权人员：</label>
+<div class="col-md-10">
+<input name="weixin_acount" id="weixin_acount" type="text" />
+<span class="help-block">删除授权人员后，必须点击“提交”，才正式生效</span>
+</div>
+</div>
+<script src="resource/js/bootstrap-tagsinput.js"></script>
+<script src="resource/js/app.js"></script>
+<script src="resource/js/app_bs3.js"></script>
+<script>
+$('#weixin_acount').tagsinput({
+  itemValue: 'value',
+  itemText: 'text',
+});
+<!--{section name=loop loop=$c}-->
+$('#weixin_acount').tagsinput('add', { "value": "<!--{$c[loop].openid}-->" , "text": "<!--{$c[loop].nickname}-->"  });
+<!--{/section}-->
+</script>
+<!--{/if}-->
+
+<!--{/if}-->
+
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="hidden" name="token" value="56fde7ce" />
+</div>
+</form>
+<!--{/if}-->
+<!--{if $act=="view"}-->
+<!--{/if}-->
+</div>
+
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

@@ -1,0 +1,31 @@
+<!--{setconf title="单行带简介列表样式" pic="images/line.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.linepic{ width:100%; float:left; margin-top:2%;}
+.r-box2{ width:100%;margin-bottom:2%;}
+.r-box2 dl{width: 100%; color: #666;  overflow: hidden; padding-bottom: 2%;}
+.r-box2 dl .imgline{ width:23%; margin-right:2%; float:left;}
+.r-box2 dl .imgline img{ max-width:100%;border: solid 1px #CDCDCD;}
+.r-box2 dt{ font-size: 18px; font-weight: bold; margin-bottom: 22px;}
+.r-box2 dd{ font-size: 14px; line-height: 25px;}
+.line{ width: 100%; height: 1px; border-bottom:1px dashed #ccc;}
+.tile{margin-top: 12px; text-align: right;}
+.tile a{ color: #077BC0;}
+.tile a:hover{text-decoration:underline;}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="linepic">
+<!--{section name=loop loop=$prolist}-->
+<div class="r-box2">
+<dl>
+<div class="imgline"><a href="<!--{$prolist[loop].myurl}-->"><img src="<!--{insert name="tool_image" width=200 height=200 filename=$prolist[loop].pic}-->"/></a></div>
+<dt><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].title}--></a></dt>							
+<dd>
+<!--{$prolist[loop].bewrite|nl2br|default:$prolist[loop].descrition|mbtruncate:450}-->
+<dd class="tile"><a href="<!--{$prolist[loop].myurl}-->"><!--{$lang.sys_readplus}--></a></dd>
+</dd>
+</dl>
+<div class="line"></div>
+</div>
+<!--{/section}-->
+</div>
+<!--{include file="moudel/system/fpage.html"}-->

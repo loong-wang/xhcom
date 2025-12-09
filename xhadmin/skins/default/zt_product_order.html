@@ -1,0 +1,644 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<title>订单管理</title>
+<link href="skins/default/images/css.css" rel="stylesheet" type="text/css">
+<!--根据用户选择是否调用可视化代码库-->
+<!--{if $html==1 or $html==2}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<!--{/if}-->
+<SCRIPT language=JavaScript>
+<!--
+function check() {
+	if (document.create.cn_title.value=="" && document.create.tk_title.value=="" && document.create.en_title.value=="") {
+		alert("请输入订单标题！");
+		//create.title.focus();
+		return false;
+	}
+}
+
+function echeck() {
+	if (document.edit.cn_title.value=="" && document.edit.tk_title.value=="" && document.edit.en_title.value=="") {
+		alert("请输入订单标题！");
+		//edit.title.focus();
+		return false;
+	}
+}
+
+function CheckAll(form){
+	for (var i=0;i<form.elements.length-4;i++){
+		var e = form.elements[i];
+		e.checked == true ? e.checked = false : e.checked = true;
+	}
+}
+-->
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="list"}-->
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TR>
+        <TD><TABLE border=0 cellPadding=4 cellSpacing=1 width="100%">
+          <TR id=cat>
+            <TD width="100%" height="20" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><img src="../images/icons/ser.gif" width="16" height="16"> 订单搜索...</TD>
+          </TR>
+          <TR align=middle>
+            <TD height="22" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff>
+			<table width="100%"  border="0" cellspacing="0" cellpadding="3">
+              <FORM name="templetser" action="product_order.php" method="get">
+                <tr>
+                  <td align="right" class="txt"><div align="left">
+                      <span class="tdbg">
+
+						  <select name="p_estate" class="fmInput" id="select3">
+                                    <option value="3" <!--{if $p_estate=="3" or $ser!=1}-->selected<!--{/if}-->>所有状态</option>
+                                    <option value="0" <!--{if $p_estate=="0"}-->selected<!--{/if}-->>未处理</option>
+                                    <option value="1" <!--{if $p_estate=="1"}-->selected<!--{/if}-->>已付款到支付宝</option>
+                                    <option value="2" <!--{if $p_estate=="2"}-->selected<!--{/if}-->>交易完成</option>
+                          </select>
+                        </span>
+                       <select name="paytype" class="fmInput" id="select3">
+                                    <option value="0" <!--{if $paytype=="0" or $ser!=1}-->selected<!--{/if}-->>所有付款方式</option>
+                                    <option value="1" <!--{if $paytype=="1"}-->selected<!--{/if}-->>现金支付</option>
+                                    <option value="2" <!--{if $paytype=="2"}-->selected<!--{/if}-->>网上支付</option>
+                                    <option value="3" <!--{if $paytype=="3"}-->selected<!--{/if}-->>邮局汇款</option>
+                                    <option value="4" <!--{if $paytype=="4"}-->selected<!--{/if}-->>银行汇款</option>
+                                    <option value="5" <!--{if $paytype=="5"}-->selected<!--{/if}-->>支票形式</option>
+                       </select>
+					  <select name="key" class="fmInput" id="select3">					 
+                        <option value="id" <!--{if $key=="id"}-->selected<!--{/if}-->>id</option>
+                        <option value="p_username" <!--{if $key=="p_username"}-->selected<!--{/if}-->>用户名</option>
+                        <option value="tono" <!--{if $key=="tono" or $ser!=1}-->selected<!--{/if}-->>订单号</option>
+						<option value="phone" <!--{if $key=="phone"}-->selected<!--{/if}-->>电话</option>     
+						<option value="address " <!--{if $key=="address "}-->selected<!--{/if}-->>地址</option>               
+                        </select>
+
+                      <input name="stime" type="text" id="stime" value="<!--{$stime}-->" size="6">
+                      <input name="etime" type="text" id="etime" value="<!--{$etime}-->" size="6">
+                      <input name="ss" type="text" class="input2" value="<!--{if $ser==1}--><!--{$ss}--><!--{/if}-->" size=7 maxlength=255>
+                      <select name="order" id="order">
+                        <option value="id" <!--{if $order=="id"}-->selected<!--{/if}-->>id</option>
+                        <option value="time" <!--{if $order=="time" or $ser!=1}-->selected<!--{/if}-->>时间</option>         
+                        </select>
+                      <select name="sc" id="sc">
+                        <option value="desc" <!--{if $sc=="desc"  or $ser!=1}-->selected<!--{/if}-->>降序</option>
+                        <option value="asc" <!--{if $sc=="asc"}-->selected<!--{/if}-->>升序</option>
+                        </select>
+                      <select name="pe" id="pe">
+                        <option value="1" <!--{if $pe=="1"}-->selected<!--{/if}-->>1</option>
+                        <option value="2" <!--{if $pe=="2"}-->selected<!--{/if}-->>2</option>
+                        <option value="5" <!--{if $pe=="5"}-->selected<!--{/if}-->>5</option>
+                        <option value="8" <!--{if $pe=="8"}-->selected<!--{/if}-->>8</option>
+                        <option value="10" <!--{if $pe=="10"  or $ser!=1}-->selected<!--{/if}-->>10</option>
+                        <option value="12" <!--{if $pe=="12"}-->selected<!--{/if}-->>12</option>
+                        <option value="15" <!--{if $pe=="15"}-->selected<!--{/if}-->>15</option>
+                        <option value="20" <!--{if $pe=="20"}-->selected<!--{/if}-->>20</option>
+                        <option value="25" <!--{if $pe=="25"}-->selected<!--{/if}-->>25</option>
+                        <option value="30" <!--{if $pe=="30"}-->selected<!--{/if}-->>30</option>
+                        <option value="50" <!--{if $pe=="50"}-->selected<!--{/if}-->>50</option>
+                        <option value="70" <!--{if $pe=="70"}-->selected<!--{/if}-->>70</option>
+                        <option value="85" <!--{if $pe=="85"}-->selected<!--{/if}-->>85</option>
+                        <option value="100" <!--{if $pe=="100"}-->selected<!--{/if}-->>100</option>
+                        <option value="200" <!--{if $pe=="200"}-->selected<!--{/if}-->>200</option>
+                        </select>
+                      <input name="act" type="hidden" id="act" value="list">
+                      <input name="ser" type="hidden" id="ser" value="1">
+                      <input name="Submit" type="submit" class="fmButton" value="搜索">
+                    </div></td>
+                  </tr>
+              </FORM>
+            </table></TD>
+          </TR>
+        </TABLE></TD>
+      </TR>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="10"></td>
+  </tr>
+  <tr>
+    <td><!--{$page}--></td>
+  </tr>
+</table>
+
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD>
+		 
+		  <TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+		   <form action="product_order.php?act=groupconfirm&url=<!--{$url}-->" method=post>
+            <TBODY>
+              <TR id=cat>
+                <TD width="18%" height="20" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/page.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 订单管理   [ <a href="product_order.php?act=create" class="style3"><font color="#666666">添加订单</font></a> ] </TD>
+                <TD width="12%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">定单号</font></strong></div></TD>
+                <TD width="9%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">价格</font></strong></div></TD>
+                <TD width="12%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">联系电话</font></strong></div></TD>
+                <TD width="13%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">付款方式</font></strong></div></TD>
+                <TD width="12%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">支付状态</font></strong></div></TD>
+                <TD width="14%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">时间</font></strong></div></TD>
+                <TD width="10%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center" class="txt"><font color="#666666"><strong>管理</strong></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+             <!--{section name=loop loop=$product_order_list}-->
+			  <TR align=middle>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left">
+                  <input name="moderate[]" type="checkbox" id="moderate" value="<!--{$product_order_list[loop].id}-->">
+                  <a href="product_order.php?act=view&id=<!--{$product_order_list[loop].id}-->" title="点击查看详细资料">
+                  <!--{$product_order_list[loop].p_username}-->
+                  </a> [<a href="product_order.php?act=view&id=<!--{$product_order_list[loop].id}-->" title="点击查看详细资料">查看订单</a>] </div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$product_order_list[loop].tono}-->
+                </font></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$product_order_list[loop].price}-->
+                </font></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$product_order_list[loop].phone}-->
+                </font></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                <!--{if $product_order_list[loop].paytype==1}-->
+				现金支付
+				<!--{elseif $product_order_list[loop].paytype==2}-->
+				网上支付
+				<!--{elseif $product_order_list[loop].paytype==3}-->
+				邮局支付
+				<!--{elseif $product_order_list[loop].paytype==4}-->
+				邮局汇款
+				<!--{elseif $product_order_list[loop].paytype==5}-->
+				支票方式
+				<!--{/if}-->
+
+                </font></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                <!--{if $product_order_list[loop].p_estate==0}-->
+				未处理
+				<!--{elseif $product_order_list[loop].p_estate==1}-->
+				已付款到支付宝
+				<!--{elseif $product_order_list[loop].p_estate==2}-->
+				交易完成				
+				<!--{/if}-->
+                </font></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                <!--{$product_order_list[loop].time}-->
+                </font></div></TD>
+                <TD align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><FONT COLOR="#0066ff"><a href="product_order.php?act=edit&id=<!--{$product_order_list[loop].id}-->&url=<!--{$url}-->"><img src="skins/default/images/edit_inline.gif" width="12" height="12" border="0"></a></font> <FONT COLOR="#0066ff"><a href="product_order.php?act=delconfirm&id=<!--{$product_order_list[loop].id}-->&url=<!--{$url}-->"><img src="skins/default/images/close_dashboard.gif" width="12" height="12" border="0"></a></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+			 <!--{/section}-->
+              <TR align=middle>
+                <TD height="22" colspan="8" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff>
+				<TABLE WIDTH=100% BORDER=0 align="center" CELLPADDING=0 CELLSPACING=0>
+                  <TR>
+                    <TD><div align="center">
+                      <input name="operation" type="radio" value="del" checked="checked" />
+                      <font color="#FF5B5B">删除</font>
+                      <input name='chkall' type='button' class="fmButton" onclick='CheckAll(this.form)' value='全选' />
+                      <input name="Submit" type="reset" class="fmButton" value="重置" />
+                      <input name="Submit" type="submit" class="fmButton" value="提交" />
+                    </div></TD>
+                  </TR>
+                </TABLE>				</TD></TR>
+                <TR align=middle>
+                  <TD colspan="8" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+                </TR>
+            </TBODY>
+			</form>
+          </TABLE>
+		  
+		  </TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必小心执行相关操作。 </font></td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ <font color="#FF0000">删除</font>操作会同时删除该目录下面文章，务必请小心使用。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+	<!--{if $html==1}-->
+	  <script type="text/javascript"> 
+	  window.onload = function() {		
+			  if (document.edit.cn_content) {	
+		var cn_oFCKeditor = new FCKeditor( 'cn_content' ) ;
+		cn_oFCKeditor.ToolbarSet = 'Default_1'; 
+		cn_oFCKeditor.Height= 250; 
+		cn_oFCKeditor.Width = 568; 	
+		cn_oFCKeditor.BasePath	= "../include/fckeditor/";
+		cn_oFCKeditor.ReplaceTextarea() ;
+	  }
+	  if (document.edit.en_content) {
+		var en_oFCKeditor = new FCKeditor( 'en_content') ;
+		en_oFCKeditor.ToolbarSet = 'Default_1'; 
+		en_oFCKeditor.Height= 250; 
+		en_oFCKeditor.Width = 568; 	
+		en_oFCKeditor.BasePath	= "../include/fckeditor/";
+		en_oFCKeditor.ReplaceTextarea() ;
+	  }
+	  if (document.edit.tk_content) {
+		var tk_oFCKeditor = new FCKeditor( 'tk_content') ;
+		tk_oFCKeditor.ToolbarSet = 'Default_1'; 
+		tk_oFCKeditor.Height= 250; 
+		tk_oFCKeditor.Width = 568; 	
+		tk_oFCKeditor.BasePath	= "../include/fckeditor/";
+		tk_oFCKeditor.ReplaceTextarea() ;
+	  }
+
+		
+		edit.cn_title.focus();
+	 }
+	  </script> 
+	<!--{elseif $html==2}-->	
+	  <script type="text/javascript"> 
+	  window.onload = function() {	  if (document.edit.cn_content) {
+		var cn_oFCKeditor = new FCKeditor( 'cn_content' ) ;
+		cn_oFCKeditor.ToolbarSet = 'Default_2'; 
+		cn_oFCKeditor.Height= 250; 
+		cn_oFCKeditor.Width = 568; 	
+		cn_oFCKeditor.BasePath	= "../include/fckeditor/";
+		cn_oFCKeditor.ReplaceTextarea() ;
+	   }
+		if (document.edit.en_content) {
+		var en_oFCKeditor = new FCKeditor( 'en_content') ;
+		en_oFCKeditor.ToolbarSet = 'Default_2'; 
+		en_oFCKeditor.Height= 250; 
+		en_oFCKeditor.Width = 568; 	
+		en_oFCKeditor.BasePath	= "../include/fckeditor/";
+		en_oFCKeditor.ReplaceTextarea() ;
+		}
+		if (document.edit.tk_content) {
+		var tk_oFCKeditor = new FCKeditor( 'tk_content') ;
+		tk_oFCKeditor.ToolbarSet = 'Default_2'; 
+		tk_oFCKeditor.Height= 250; 
+		tk_oFCKeditor.Width = 568; 	
+		tk_oFCKeditor.BasePath	= "../include/fckeditor/";
+		tk_oFCKeditor.ReplaceTextarea();
+		}
+		edit.cn_title.focus();
+	 }
+	  </script> 	
+	<script type="text/javascript"> 
+	function OnKeyword(uname) {
+		edit.keyword.value = edit.keyword.value + uname ;
+		edit.keyword.focus();
+	}
+	</script> 	
+	<!--{/if}-->  
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="edit" enctype="multipart/form-data" method="post" action="product_order.php?act=editsave&url=<!--{$url}-->" onSubmit="return echeck()">
+          <TD><TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=2 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/page_edit.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 编辑订单  [ <a href="product_order.php?act=list" class="style3"><font color="#666666">订单管理</font></a> ] </TD>
+            </TR>
+
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单编号：</div></td>
+              <td width="861" align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><font color="#666666">
+                <!--{$edit.tono}-->
+                <input name="id" type="hidden" id="id" value="<!--{$edit.id}-->" />
+              </font></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单名称：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="subject" type="text" class="fmInput" id="subject" style="WIDTH:97" value="<!--{$edit.subject}-->" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单总价：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="price" type="text" class="fmInput" id="price" style="WIDTH:97" value="<!--{$edit.price}-->" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单状态：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                      <div align="left">
+                        <select name="p_estate" class="fmInput" id="p_estate" style="WIDTH:200">
+                          <option value="0" <!--{if $edit.p_estate=="0"}-->selected<!--{/if}-->>未处理</option>
+                          <option value="1" <!--{if $edit.p_estate=="1"}-->selected<!--{/if}-->>已付款到支付宝</option>
+                          <option value="2" <!--{if $edit.p_estate=="2"}-->selected<!--{/if}-->>交易完成</option>
+                         </select>
+                      </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单描述：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <textarea name="body" rows="4" class="fmInput" id="body" style="WIDTH:200"><!--{$edit.body}-->
+                </textarea>
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">真实姓名：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="p_username" type="text" class="fmInput" id="p_username" style="WIDTH:97" value="<!--{$edit.p_username}-->" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">联系电话：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="phone" type="text" class="fmInput" id="phone" style="WIDTH:97" value="phone" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">付款方式：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <select name="paytype" class="fmInput" id="paytype" style="WIDTH:200">
+                                <option value="1" <!--{if $edit.paytype=="1"}-->selected<!--{/if}-->>现金支付</option>
+                                <option value="2" <!--{if $edit.paytype=="2"}-->selected<!--{/if}-->>网上支付</option>
+                                <option value="3" <!--{if $edit.paytype=="3"}-->selected<!--{/if}-->>邮局汇款</option>
+                                <option value="4" <!--{if $edit.paytype=="4"}-->selected<!--{/if}-->>银行汇款</option>
+                                <option value="5" <!--{if $edit.paytype=="5"}-->selected<!--{/if}-->>支票方式</option>
+                  </select>
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">联系地址：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="address" type="text" class="fmInput" id="address" style="WIDTH:97" value="<!--{$edit.address}-->" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">邮政编码：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="postalcode" type="text" class="fmInput" id="postalcode" style="WIDTH:97" value="<!--{$edit.postalcode}-->" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">手机：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="mob" type="text" class="fmInput" id="mob" style="WIDTH:97" value="<!--{$edit.mob}-->" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">电子邮件：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="email" type="text" class="fmInput" id="email" style="WIDTH:97" value="<!--{$edit.email}-->" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="130" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">其它要求：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="content" type="text" class="fmInput" id="content" style="WIDTH:97" value="<!--{$edit.content}-->" maxlength="255" />
+              </div></td>
+            </tr>
+
+            <TR ALIGN=MIDDLE>
+              <TD width="130" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="left">
+  <input name="提交" type=submit class=fmButton value="确认" />
+  &nbsp;
+  <input type=RESET value="重置" class=fmButton />
+              </div></TD>
+            </TR>
+          </TABLE></TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必上传订单演示图片。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<!--{if $act=="view"}-->
+
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD>
+		 
+		  <TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+		   <form action="product_order.php?act=groupconfirm&url=<!--{$url}-->" method=post>
+            <TBODY>
+              <TR id=cat>
+                <TD width="30%" height="20" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/page.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 查看订单详细产品</TD>
+                <TD width="21%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">编号</font></strong></div></TD>
+                <TD width="13%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">单价</font></strong></div></TD>
+                <TD width="19%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">数量</font></strong></div></TD>
+                <TD width="17%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">复价</font></strong></div></TD>
+                </TR>
+            <!--{section name=loop loop=$clist}-->
+			  <TR align=middle>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left">                  
+                  <a href="../product.php?act=page&id=<!--{$clist[loop].id}-->" title="点击查看详细资料">
+                  <!--{$clist[loop].cn_title}-->
+                  </a></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$clist[loop].cn_serial}-->
+                </font></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$clist[loop].price2}-->
+                </font></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$clist[loop].num}-->
+                </font></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$clist[loop].ctotal}-->
+                </font></div></TD>
+                </TR>
+			 <!--{/section}-->
+                <TR align=middle>
+                  <TD colspan="5" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+                </TR>
+            </TBODY>
+			</form>
+          </TABLE>
+		  
+		  </TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD><TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+            <TBODY>
+              <TR id=cat>
+                <TD height="20" colspan="2" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/page_attach.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 详细列表 [ <a href="product_order.php?act=list" CLASS="style3"><FONT COLOR=#666666>订单管理</FONT></A> ]                 </TD>
+                </TR>
+              
+              <tr align="MIDDLE">
+                <td width="135" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单编号：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><font color="#666666">
+                  <!--{$view.tono}-->
+                </font></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单名称：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.subject}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单总价：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.price}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单状态：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                    <div align="left">
+                        <!--{if $view.p_estate==0}-->
+						未处理
+						<!--{elseif $view.p_estate==1}-->
+						已付款到支付宝
+						<!--{elseif $view.p_estate==2}-->
+						交易完成				
+						<!--{/if}-->
+                    </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">订单描述：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.body}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">真实姓名：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.p_username}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">联系电话：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.phone}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">付款方式：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                        <!--{if $view.paytype==1}-->
+						现金支付
+						<!--{elseif $view.paytype==2}-->
+						网上支付
+						<!--{elseif $view.paytype==3}-->
+						邮局支付
+						<!--{elseif $view.paytype==4}-->
+						邮局汇款
+						<!--{elseif $view.paytype==5}-->
+						支票方式
+						<!--{/if}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">联系地址：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.address}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">邮政编码：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.postalcode}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">手机：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.mob}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">电子邮件：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.email}-->
+                    </font></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">其它要求：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><font color="#666666">
+                    <!--{$view.content}-->
+                    </font></div></td>
+              </tr>
+              
+			  <!--{if $view.pic!=""}-->
+			  <!--{/if}-->
+              
+              <TR align=middle>
+                <TD colspan="2" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+              </TR>
+            </TBODY>
+          </TABLE></TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 具体订单详细列表。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ Processed in  <!--{$ptime}--> second(s) </font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</BODY></HTML>

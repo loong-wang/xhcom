@@ -1,0 +1,78 @@
+<!--{if $mod=="view"}-->
+
+<div class="c-left">
+
+<div class="title titlenone"><h1><!--{$weblang.left_simmobile}--></h1></div>
+
+<!--{insert assign="artvalue" name="mobRes" num=12 d8=$view.d8 d9=$view.d9 d10=$view.d10 d11=$view.d11}-->
+
+<div class="leftNum">
+
+<ul class="leftdata">
+
+<!--{foreach from=$artvalue.data item=newview name=foo}-->
+
+<li ><div><!--{$newview.price1}--> <!--{$newview.city}--></div>
+
+<a href="<!--{$newview.myurl}-->" target="_blank"><!--{$newview.mobile}--></a> 
+
+</li>
+
+<!--{/foreach}-->
+
+</ul></div>
+
+<br />
+
+<div class="title titlenone"><h1><!--{$weblang.left_history}--></h1></div>
+<!--{if $view.ids}-->
+<!--{insert assign="artvalue" name="mobRes" num=12 ids=$view.ids}-->
+<div class="leftNum">
+
+<ul class="leftdata">
+
+<!--{foreach from=$artvalue.data item=newview name=foo}-->
+
+<li ><div><!--{$newview.price1}--> <!--{$newview.city}--></div>
+
+<a href="<!--{$newview.myurl}-->" target="_blank"><!--{$newview.mobile}--></a> 
+
+</li>
+
+<!--{/foreach}-->
+
+</ul></div>
+<!--{/if}-->
+</div>
+
+
+
+
+
+
+
+<!--{else}-->
+
+<div class="c-left">
+
+<div class="title"><h1><!--{$top.addon_title|default:$top.title}--></h1></div>
+
+<div class="cols">
+
+<div class="column" >
+
+
+
+<!--{section name=loop loop=$plist}-->
+
+  <h3 class="btn <!--{if $plist[loop].id==$thisid or $plist[loop].id==$minfo.did}-->active<!--{/if}-->"><a href="<!--{$plist[loop].route}-->"><!--{$plist[loop].title}--></a></h3>
+
+<!--{/section}-->
+
+</div>
+
+</div>
+
+</div>
+
+<!--{/if}-->

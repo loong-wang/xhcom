@@ -1,0 +1,154 @@
+﻿/**
++-------------------------------------------------------
+* Mode8样式说明
+*/
+body{
+
+}
+.lang{
+width:990px;
+}
+
+.helogo{
+width:990px;
+}
+.indexpage{
+width:990px;
+}
+.rightcontent{
+width:762px;
+}
+
+
+
+.nnewslist{ width:720px;}
+.nnewslist ul{ width:720px;}
+.nnewslist ul li {width:720px;}
+.nnewstitle{ width:718px;}
+.nnewsjian{ width:560px;}
+
+.protlist{
+margin:12px 25px;
+}
+
+.indexnot{
+width:990px;
+}
+
+
+.pagemainter{
+width:990px;
+height:375px;
+}
+.pageright{
+width:308px;
+float:right;
+}
+
+
+
+.pagecenter{
+width:372px;
+float:left;
+margin-left:12px;
+}
+.w1024{
+width:372px;
+}
+.pageleft{
+width:289px;
+float:left;
+}
+
+
+
+.rightbg{
+height:340px;
+background:url(../images/1024pageright.jpg) left top no-repeat;
+}
+
+#CSSBox{float:left;width:250px;height:314px;margin:0 auto;overflow:hidden;}
+#CSSBox ul li{ float:left; list-style:none; margin:0 5px; padding:5px 0; text-align:center; width:250px; text-align:center;}
+#CSSBox ul li img{
+width:250px;
+height:314px;
+border:0;
+}
+#CSSBox ul li span{ display:block; text-align:center; font-size:12px;}
+#LeftButton{cursor:pointer;height:314px; margin:0;width:25px;float:left;background:url('../images/index_r15_c11.jpg') 3px center no-repeat;}
+#RightButton{cursor:pointer;height:314px; margin:0;width:20px;float:left;background:url('../images/index_r15_c14.jpg') left center no-repeat;}
+#wrapper{width:305px;}
+
+.mynews li{
+float:left;
+width:590px;
+}
+
+.thismag li{
+width:555px;
+}
+
+
+
+
+#maz-wrapper{margin-left:60px;}
+#maz-CSSBox{width:710px;}
+#maz-wrapper{width:736px;}
+
+
+
+
+.indexpage{
+width:930px;
+padding:70px 30px 0;
+}
+
+.titlepage{
+width:990px;
+}
+
+
+.cleft{
+display:none;
+}
+
+
+
+
+
+.thatmag{
+width:430px;
+height:334px;
+padding:24px 15px;
+}
+.thatmag b{
+width:100%;
+font-size:16px;
+font-weight:700;
+padding:0;
+margin:0;
+display:block;
+margin-bottom:12px;
+color:#007F37;
+}
+.thatmag ul,.thatmag li{
+float:left;
+}
+.thatmag li{
+width:225px;
+}
+
+.thatmag li.img{
+width:195px;
+}
+
+.thatmag li.img img{
+width:170px;
+}
+.thatmag li.img span{
+display:block;
+font-size:14px;font-weight:700;
+color:#CC0000;
+}
+
+

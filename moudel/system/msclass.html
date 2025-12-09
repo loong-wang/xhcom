@@ -1,0 +1,48 @@
+<!--{if !$width}--><!--{assign var="width" value=200}--><!--{/if}-->
+<!--{if !$height}--><!--{assign var="height" value=200}--><!--{/if}-->
+<!--{if !$onelink}--><!--{assign var="onelink" value=3}--><!--{/if}-->
+<!--{if !$margin}--><!--{assign var="margin" value=10}--><!--{/if}-->
+<!--{if !$max}--><!--{assign var="max" value=12}--><!--{/if}-->
+<style>
+#CSSBox_<!--{$offset}-->{
+float:left;height:<!--{math equation="x+30" x=$height}-->px;margin:0 auto;overflow:hidden;
+}
+#CSSBox_<!--{$offset}--> ul li{ float:left; list-style:none; border:0px solid red; width:<!--{$width}-->px; margin:0 <!--{$margin}-->px;}
+#CSSBox_<!--{$offset}--> ul li span{ display:block; text-align:center; font-size:12px; margin-top:4px; overflow:hidden;line-height:150%;}
+#LeftButton_<!--{$offset}-->{margin-right:<!--{$margin}-->px;width:24px;float:left;background:url('../images/system/zbz.gif') center center no-repeat; cursor:pointer;height:<!--{$height}-->px;}
+#RightButton_<!--{$offset}-->{margin-left:<!--{$margin}-->px;width:24px;float:right;background:url('../images/system/ybz.gif') center center no-repeat; cursor:pointer;height:<!--{$height}-->px;}
+#wrapper_<!--{$offset}-->{width:<!--{math equation="(x+y*2)*z+2*(24+y)" x=$width y=$margin z=$onelink}-->px; margin:0 auto;}
+</style>
+<div id="wrapper_<!--{$offset}-->">
+<div id="LeftButton_<!--{$offset}-->"></div>
+<div id="CSSBox_<!--{$offset}-->">
+<ul id="CSSContent_<!--{$offset}-->">
+<!--{section name=loopms loop=$data max=$max}-->
+<li>
+<a href="<!--{$data[loopms].myurl}-->"><img src="<!--{insert name="tool_image" width=$width height=$height filename=$data[loopms].pic}-->"/></a>
+<span><a href="<!--{$data[loopms].myurl}-->"><!--{$data[loopms].title}--></a></span>
+</li>
+<!--{/section}-->
+<li>
+</ul>
+</div>
+<div id="RightButton_<!--{$offset}-->"></div>
+</div>
+<script type="text/javascript">
+new Marquee(
+{
+	MSClass	  : ["CSSBox_<!--{$offset}-->","CSSContent_<!--{$offset}-->"],
+	Direction : 2,
+	PrevBtnID : "LeftButton_<!--{$offset}-->",
+	NextBtnID : "RightButton_<!--{$offset}-->",
+	Step	  : 0.3,
+	Width	  : <!--{math equation="(x+y*2)*z" x=$width y=$margin z=$onelink}-->,
+	Height	  : <!--{math equation="x+40" x=$height}-->,
+	Timer	  : 20,
+	DelayTime : 3000,
+	WaitTime  : 100000,
+	ScrollStep: <!--{math equation="(x+y*2)*z" x=$width y=$margin z=$onelink}-->,
+	SwitchType: 0,
+	AutoStart : true
+});
+</script>

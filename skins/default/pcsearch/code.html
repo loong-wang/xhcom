@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<link href="<!--{$root}-->/css/style.css" rel="stylesheet" type="text/css" />
+<script language="javascript" src="<!--{$root}-->/js/global.js"></script>
+<script language="javascript" src="<!--{$root}-->/js/MSClass.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/js/jquery-1.83.js"></script>
+</head>
+<body>
+<div class="about_bj">
+<!--{include file="common/top.html"}--><!--{include file="common/banner.html"}-->
+<div class="mainpage">
+<div class="about">
+	<div class="about1">
+<!--{$lang.here}--><!--{$lang.top_home}--><!--{$value}-->
+    </div>
+	<div class="about2">
+
+        <div class="about2b">
+<!--{if $msg}-->
+<!--{$msg}--> >><a href="javascript:history.go(-1)"><!--{$lang.vali_back}--></a>
+<!--{else}-->
+<form action="" method="post"  onSubmit="return Validator.Validate(this,2)">
+<table width="80%" border="0" cellspacing="0" cellpadding="5" align="center">
+  <tr>
+    <td width="100"><!--{$lang.vali_code}-->:</td>
+    <td><input name="place" dataType="Require" msg="<!--{$lang.vali_code}-->" /></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input name="submit" type="submit" value="<!--{$lang.vali_sbumit}-->" style="width:80px;"/> <input name="reset" type="reset" value="<!--{$lang.vali_reset}-->" style="width:80px;"/></td>
+  </tr>
+</table>
+</form>
+<!--{/if}-->
+
+
+        </div>
+    </div>
+</div>
+</div>
+</div>
+<!--{include file="common/bottom.html"}-->
+
+</body>
+</html>

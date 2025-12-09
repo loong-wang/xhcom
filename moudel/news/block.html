@@ -1,0 +1,29 @@
+<!--{setconf title="块状样式" pic="images/block.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.news{ width:100%;height:auto;}
+.news dl{ width:29%; height:250px; float:left;box-shadow:none; background:#f8f8f8; margin:1% 2% 1% 0; padding:1%;border:1px solid #d8d8d8; overflow:hidden;}
+.news dl:hover{background:#0099FF;}
+.news dl:hover *{ color:#fff;}
+.news dl dt{padding:0; margin:0; line-height:normal;}
+.news dl dt img{ max-width:100%;}
+.news dl dd{ height:121px;width:100%;display:block;}
+.news dl dd h1{ width:100%; margin:auto;line-height:35px; font-weight:bold; height:35px; overflow:hidden}
+.news dl dd p{ width:100%; margin:auto;height:40px; overflow:hidden; font-size:12px; line-height:20px; margin-bottom:8px;}
+.news dl dd span a:hover{color:#FFF;text-align:center}
+.news dl dd span{width:70px; height:25px; line-height:180%;border:1px solid #ccc; display:block}
+.news dl dd span a{ font-size:12px;text-align:center; display:block}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="news">
+<!--{section name=loop loop=$prolist}-->
+<dl>
+<dt><a href="<!--{$prolist[loop].myurl}-->"><img src="<!--{insert name="tool_image" width=260 height=139 filename=$prolist[loop].pic}-->"/></a></dt>
+<dd>
+<h1><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].title}--></a></h1>
+<p><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].descrition|mbtruncate:110}--></a></p>
+<span><a href="<!--{$prolist[loop].myurl}-->"><!--{$lang.sys_more}--></a></span>
+</dd>
+</dl>
+<!--{/section}-->
+</div>
+<!--{include file="moudel/system/fpage.html"}-->

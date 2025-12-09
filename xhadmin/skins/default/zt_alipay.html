@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<title>网站配置</title>
+<link href="skins/default/images/css.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+.STYLE3 {color: #990000}
+.STYLE4 {color: #006600}
+-->
+</style>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="setup"}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<script type="text/javascript"> 
+	  window.onload = function() {		
+		var cn_oFCKeditor = new FCKeditor( 'order_content' ) ;
+		cn_oFCKeditor.ToolbarSet = 'Default_2'; 
+		cn_oFCKeditor.Height= 250; 
+		cn_oFCKeditor.Width = 568; 	
+		cn_oFCKeditor.BasePath	= "../include/fckeditor/";
+		cn_oFCKeditor.ReplaceTextarea() ;		
+
+	 }
+	  </script> 
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="setupsave" method="post" action="alipay.php?act=setupsave" enctype="multipart/form-data">
+          <TD><TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=3 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/money_yen.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 支付管理 [ <font color="#666666">支付宝更详细信息请配置include/alipay_config.php</font> ] </TD>
+            </TR>
+
+            <TR ALIGN=MIDDLE>
+              <TD width="20%" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">支付宝Email帐号：</div></TD>
+              <TD width="80%" colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="ali_email" type="text" class="fmInput" id="ali_email" value="<!--{$edit.ali_email}-->" size="57" /></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">合作者身份ID：</div></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="ali_partner" type="text" class="fmInput" id="ali_partner" value="<!--{$edit.ali_partner}-->" size="57" /></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">交易安全校验码：</div></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="ali_code" type="text" class="fmInput" id="ali_code" value="<!--{$edit.ali_code}-->" size="57" /></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">物流费用：</div></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="ali_fee" type="text" class="fmInput" id="ali_fee" value="<!--{$edit.ali_fee}-->" size="57" /></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">支付说明：</div></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><textarea name="order_content" cols="50" rows="8" class="fmInput" id="ename4" style="width:320"><!--{$edit.order_content}--></textarea></TD>
+            </TR>
+
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="提交" type=submit class=fmButton value="确认" />
+				&nbsp;
+				<input type=RESET value="重置" class=fmButton /></TD>
+            </TR>
+          </TABLE></TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 支付宝更详细信息请配置include/alipay_config.php。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ Processed in  <!--{$ptime}--> second(s) </font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</BODY></HTML>

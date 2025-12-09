@@ -1,0 +1,23 @@
+<div class="am-header-right am-header-nav">
+<button class="am-btn am-icon-bars" data-am-offcanvas="{target: '#doc-oc-demo2', effect: 'push'}"></button>
+<div id="doc-oc-demo2" class="am-offcanvas">
+<div class="am-offcanvas-bar">
+<ul class="am-menu-nav am-avg-sm-1">
+<!--{if $product_dir}-->
+<!--{section name=loop loop=$product_dir}-->
+<li><a href="<!--{$product_dir[loop].phoneurl}-->" class="am-parent" ><strong><!--{$product_dir[loop].title|mbtruncate:16}--></strong></a></li>
+<!--{if $product_dir[loop].dlist and $product_dir[loop].showsub==1}-->
+<li class="am-parent">
+<ul class="am-menu-sub  am-avg-sm-3 am-collapse am-in">
+<!--{section name=loop2 loop=$product_dir[loop].dlist}-->
+<li><a href="<!--{$product_dir[loop].dlist[loop2].phoneurl}-->"><!--{$product_dir[loop].dlist[loop2].title|mbtruncate:8}--></a></li>
+<!--{/section}-->
+</ul>
+</li>
+<!--{/if}-->
+<!--{/section}-->
+<!--{/if}-->
+</ul>
+</div>
+</div>
+</div>

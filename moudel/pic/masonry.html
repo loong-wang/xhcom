@@ -1,0 +1,32 @@
+<!--{setconf title="列表瀑布流样式" pic="images/masonry.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.masonry{ width:100%;}
+.masonry .grid-item{width:29%;
+padding:1%;background:#eee; margin:0 1%;margin-bottom:2%; text-align:center;
+}
+.masonry .grid-item:hover{ background:#ddd;}
+.masonry .grid-item span{ display:block; font-size:12px; line-height:160%; padding-top:6px;}
+.grid-item img{ max-width:100%;}
+</style>
+<script type="text/javascript" src="<!--{$root}-->/js/jquery.masonry.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function(){
+var $container = $('#gridmas');    
+$container.imagesLoaded(function(){
+$container.masonry({
+itemSelector: '.grid-item',
+columnWidth: 0
+});
+});   
+});
+</script>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="clearfix"></div>
+<div class="masonry">
+<div id="gridmas">
+<!--{section name=loop loop=$prolist}-->
+<div class="grid-item"><img src="<!--{insert name="tool_image" width=500 height=500 filename=$prolist[loop].pic}-->" /><span><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].title}--></a></span></div>
+<!--{/section}-->
+</div>
+</div>
+<!--{include file="moudel/system/fpage.html"}-->

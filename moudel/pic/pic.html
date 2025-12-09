@@ -1,0 +1,15 @@
+<!--{setconf title="默认列表样式" pic="images/pic.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.mainpic{ width:100%; float:left; margin-top:2%;}
+.products-li{width:21%;float:left; margin:1%; padding:0 1%;overflow:hidden;}
+.products-li img{ max-width:100%; border:1px solid #ccc;}
+.products-li img:hover{ border:1px solid #CC3300;}
+.pictitle{height:34px; line-height:150%;overflow:hidden; font-size:12px; padding-top:6px; text-align:center;}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="mainpic">
+<!--{section name=loop loop=$prolist}-->
+<div class="products-li"><a href="<!--{$prolist[loop].myurl}-->"><img src="<!--{insert name="tool_image" width=300 height=300 filename=$prolist[loop].pic}-->"/></a><div class="pictitle"><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].title}--></a></div></div>
+<!--{/section}-->
+</div>
+<!--{include file="moudel/system/fpage.html"}-->

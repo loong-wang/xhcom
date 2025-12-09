@@ -1,0 +1,32 @@
+<!--{setconf title="默认下载样式" pic="images/down.jpg" filename=$smarty.template}--><!--{/setconf}-->
+
+<style>
+.downtable{border-collapse:collapse;border-spacing:0;border-left:1px solid #888;border-top:1px solid #888;background:#efefef;}
+.downtable th,.downtable td{border-right:1px solid #888;border-bottom:1px solid #888;padding:1%;}
+.downtable th{font-weight:bold;background:#ccc;}
+.downtable tr.orderer{ background:#e1e1e1;}
+.downtable tr img.ico{ width:60px;}
+</style>
+
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="clearfix"></div>
+<div class="hei20"></div>
+<table width="100%" border="1" cellspacing="0" cellpadding="0" class="downtable">
+  <tr>
+    <th>&nbsp;</th>
+    <th align="center"><!--{$lang.sys_filesize}--></th>
+    <th align="center"><!--{$lang.sys_filetype}--></th>
+    <th align="center"><!--{$lang.sys_filetime}--></th>
+    <th align="center"><!--{$lang.sys_fileurl}--></th>
+  </tr>
+<!--{section name=loop loop=$prolist}-->
+  <tr <!--{if $smarty.section.loop.index_next is div by 2}--> class="orderer"<!--{/if}-->>
+    <td><!--{$prolist[loop].title}--></td>
+    <td align="center"><!--{$prolist[loop].filesize}--></td>
+    <td align="center"><!--{$prolist[loop].filetype}--></td>
+    <td align="center"><!--{$prolist[loop].filetime}--></td>
+    <td align="center"><a target="_blank" href="<!--{$prolist[loop].mydownurl}-->"><img class="ico" src="<!--{$root}-->/images/system/downpng.png"></a></td>
+  </tr>
+<!--{/section}-->
+</table>
+<!--{include file="moudel/system/fpage.html"}-->

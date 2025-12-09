@@ -1,0 +1,498 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<title>文章目录管理</title>
+<link href="skins/default/images/css.css" rel="stylesheet" type="text/css">
+<!--根据用户选择是否调用可视化代码库-->
+<SCRIPT language=JavaScript>
+<!--
+function check() {
+	if (document.create.cn_title.value=="" && document.create.tk_title.value=="" && document.create.en_title.value=="") {
+		alert("请输入文章目录标题！");
+		//create.title.focus();
+		return false;
+	}
+}
+
+function echeck() {
+	if (document.create.cn_title.value=="" && document.create.tk_title.value=="" && document.create.en_title.value=="") {
+		alert("请输入文章目录标题！");
+		//edit.title.focus();
+		return false;
+	}
+}
+
+function CheckAll(form){
+	for (var i=0;i<form.elements.length-5;i++){
+		var e = form.elements[i];
+		e.checked == true ? e.checked = false : e.checked = true;
+	}
+}
+-->
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="create"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form action="article_dir.php?act=createsave" method="post" enctype="multipart/form-data" name="create" onSubmit="return check()">
+          <TD>
+		  <TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=3 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/page_add.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 添加文章目录 [ <a href="article_dir.php?act=list" class="style3"><font color="#666666">文章目录管理</font></a> ] </TD>
+            </TR>
+            <!--{if $did!=""}-->
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt>&nbsp;</TD>
+              <TD ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">上级目录：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left"><!--{$cn_title}-->
+                <input name="did" type="hidden" id="did" value="<!--{$did}-->" /></div></TD>
+            </TR>
+			<!--{/if}-->
+			<!--{if $cn==1}-->
+            <TR ALIGN=MIDDLE>
+              <TD width="35" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"><font color="#73C7F4">简</font></div></TD>
+              <TD width="100" ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">目录名称：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <input name="cn_title" type="text" class="fmInput" id="cn_title" size="50">
+              </div></TD>
+            </TR>
+            <!--{/if}-->
+            <!--{if $tk==1}-->
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#9A6801">繁</font></div></td>
+              <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">目录名称：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="tk_title" type="text" class="fmInput" id="ename2" size="50" />
+              </div></td>
+            </tr>
+            <!--{/if}-->
+            <!--{if $en==1}-->
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#006666">英</font></div></td>
+              <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">目录名称：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="en_title" type="text" class="fmInput" id="ename3" size="50" />
+              </div></td>
+            </tr>
+            <!--{/if}-->
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">跳转链接：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="url" type="text" class="fmInput" id="en_title" size="50" />
+                <font color="#999999">不需跳转请留空</font></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">排序：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                  <input name="compositor" type="text" class="fmInput" id="compositor" value="0" size="10">
+                  <font color="#999999">最大6位整数，升序排列</font><font color="#999999">,支持负数</font></div></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">是否显示：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <select name="available" class="fmInput" id="available">
+                  <option value="1" selected="selected">显示</option>
+                  <option value="0">不显示</option>
+                </select>
+              </div></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">目录图片：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><input name="pic" type="file" id="pic" /></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"><font color="#73C7F4">简</font></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">说明介绍：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><textarea name="cn_bewrite" cols="50" rows="4" class="fmInput" id="en_title22"></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"><font color="#9A6801">繁</font></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">说明介绍：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><textarea name="tk_bewrite" cols="50" rows="4" class="fmInput" id="tk_bewrite"></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"><font color="#006666">英</font></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">说明介绍：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><textarea name="en_bewrite" cols="50" rows="4" class="fmInput" id="en_bewrite"></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 colspan="2" ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><INPUT name="提交" TYPE=submit CLASS=fmButton VALUE="确认">
+                &nbsp;
+                <INPUT TYPE=RESET VALUE="重置" CLASS=fmButton></TD>
+            </TR>
+          </TABLE>
+		  </TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请按要求填写相应内容。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<!--{if $act=="list"}-->
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD>
+		 
+		  <TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+		   <form action=article_dir.php?act=groupconfirm&url=<!--{$url}--> method=post>
+            <TBODY>
+              <TR id=cat>
+                <TD width="35%" height="20" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/page.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 文章目录管理  [ <a href="article_dir.php?act=create" class="style3"><font color="#666666">添加</font></a> ] </TD>
+                <TD valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center" class="txt"><strong><font color="#666666">英文标题</font></strong></div>                  
+                  <div align="center" class="txt"></div>                  </TD>
+                <TD width="10%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">添加分类</font></strong></div></TD>
+                <TD width="8%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">排序</font></strong></div></TD>
+                <TD width="8%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">显示</font></strong></div></TD>
+                <TD width="12%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center" class="txt"><font color="#666666"><strong>管理</strong></font></div>                  
+                  <div align="center"></div></TD>
+                </TR>
+			<!--目录循环-->
+             <!--{section name=loop loop=$article_dir_list}-->
+			  <TR align=middle>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left">
+                  <input name="moderate[]" type="checkbox" id="moderate" value="<!--{$article_dir_list[loop].id}-->">
+                  <a href="article_dir.php?act=view&id=<!--{$article_dir_list[loop].id}-->" title="点击查看详细资料"><!--{$article_dir_list[loop].cn_title}--></a></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center">
+                  <font color="#666666">
+                  <!--{$article_dir_list[loop].en_title}--></font>                </div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><a href="article_dir.php?act=create&did=<!--{$article_dir_list[loop].id}-->"><font color="#666666">添加二级分类</font></a></div></TD>
+                <TD height="22" align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$article_dir_list[loop].compositor}-->
+                </font></div></TD>
+                <TD height="22" align=center background="skins/default/images/bg.gif" bgColor=#ffffff>
+				<div align="center">
+                  <!--{if $article_dir_list[loop].available==1}-->
+                  <img src="skins/default/images/check_inline.gif" width="12" height="14" border="0" />
+                  <!--{else}-->
+                  <img src="skins/default/images/decline_inline.gif" width="12" height="14" />
+                  <!--{/if}-->
+                </div>				</TD>
+                <TD align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><FONT COLOR="#0066ff"><a href="article_dir.php?act=edit&id=<!--{$article_dir_list[loop].id}-->"><img src="skins/default/images/edit_inline.gif" width="12" height="12" border="0"></a></font> <FONT COLOR="#0066ff"><a href="article_dir.php?act=delconfirm&id=<!--{$article_dir_list[loop].id}-->"><img src="skins/default/images/close_dashboard.gif" width="12" height="12" border="0"></a></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+				
+				<!--子目录嵌套循环-->
+				<!--{section name=loop2 loop=$article_dir_list[loop].dlist}-->
+				<TR align=middle>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  <input name="moderate[]" type="checkbox" id="moderate" value="<!--{$article_dir_list[loop].dlist[loop2].id}-->">
+                  <a href="article_dir.php?act=view&id=<!--{$article_dir_list[loop].dlist[loop2].id}-->" title="点击查看详细资料"><!--{$article_dir_list[loop].dlist[loop2].cn_title}--></a></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center">
+                  <font color="#666666">
+                  <!--{$article_dir_list[loop].dlist[loop2].en_title}--></font>                </div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><a href="article_dir.php?act=create&did=<!--{$article_dir_list[loop].dlist[loop2].id}-->"></a></div></TD>
+                <TD height="22" align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><font color="#666666">
+                  <!--{$article_dir_list[loop].dlist[loop2].compositor}-->
+                </font></div></TD>
+                <TD height="22" align=center background="skins/default/images/bg.gif" bgColor=#ffffff>
+				<div align="center">
+                  <!--{if $article_dir_list[loop].dlist[loop2].available==1}-->
+                  <img src="skins/default/images/check_inline.gif" width="12" height="14" border="0" />
+                  <!--{else}-->
+                  <img src="skins/default/images/decline_inline.gif" width="12" height="14" />
+                  <!--{/if}-->
+                </div>				</TD>
+                <TD align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><FONT COLOR="#0066ff"><a href="article_dir.php?act=edit&id=<!--{$article_dir_list[loop].dlist[loop2].id}-->"><img src="skins/default/images/edit_inline.gif" width="12" height="12" border="0"></a></font> <FONT COLOR="#0066ff"><a href="article_dir.php?act=delconfirm&id=<!--{$article_dir_list[loop].dlist[loop2].id}-->"><img src="skins/default/images/close_dashboard.gif" width="12" height="12" border="0"></a></font></div>                  
+                <div align="center"></div></TD>
+                </TR>
+				<!--{/section}-->
+			 <!--{/section}-->
+              <TR align=middle>
+                <TD height="22" colspan="6" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff>
+				<TABLE WIDTH=100% BORDER=0 align="center" CELLPADDING=0 CELLSPACING=0>
+                  <TR>
+                    <TD><div align="center">
+                      <input name="operation" type="radio" value="available" checked="checked" />
+                      <font color="#0066ff">显示</font>
+                      <input name="operation" type="radio" value="del" />
+                      <font color="#FF5B5B">删除</font>
+                      <input name='chkall' type='button' class="fmButton" onclick='CheckAll(this.form)' value='全选' />
+                      <input name="Submit" type="reset" class="fmButton" value="重置" />
+                      <input name="Submit" type="submit" class="fmButton" value="提交" />
+                    </div></TD>
+                  </TR>
+                </TABLE>				</TD></TR>
+                <TR align=middle>
+                  <TD colspan="6" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+                </TR>
+            </TBODY>
+			</form>
+          </TABLE>
+		  
+		  </TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必小心执行相关操作。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="edit" enctype="multipart/form-data" method="post" action="article_dir.php?act=editsave&url=<!--{$url}-->" onSubmit="return echeck()">
+          <TD><TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=3 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/page_edit.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 编辑文章目录  [ <a href="article_dir.php?act=list" class="style3"><font color="#666666">文章目录管理</font></a> ] </TD>
+            </TR>
+			<!--{if $cn==1}-->
+            <TR ALIGN=MIDDLE>
+              <TD width="35" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"><font color="#73C7F4">简</font></div></TD>
+              <TD width="100" ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">标题：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <input name="cn_title" type="text" class="fmInput" id="cn_title" value="<!--{$edit.cn_title}-->" size="50" />
+                <input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+              </div></TD>
+            </TR>
+            <!--{/if}-->
+            <!--{if $tk==1}-->
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#9A6801">繁</font></div></td>
+              <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">标题：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="tk_title" type="text" class="fmInput" id="ename2" value="<!--{$edit.tk_title}-->" size="50" />
+              </div></td>
+            </tr>
+            <!--{/if}-->
+            <!--{if $en==1}-->
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#006666">英</font></div></td>
+              <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">标题：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="en_title" type="text" class="fmInput" id="ename3" value="<!--{$edit.en_title}-->" size="50" />
+              </div></td>
+            </tr>
+            <!--{/if}-->
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt">跳转链接：</td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><input name="url" type="text" class="fmInput" id="en_title" value="<!--{$edit.url}-->" size="50" />
+                  <font color="#999999">不需跳转请留空</font></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt">扩展读取：</td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><input name="extend" type="text" class="fmInput" id="en_title2" value="<!--{$edit.extend}-->" size="50" />
+                  <font color="#999999">可以根据ID读取其它目录，格式12|13|16</font></td>
+            </tr>
+            
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">排序：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                  <input name="compositor" type="text" class="fmInput" id="compositor" value="<!--{$edit.compositor}-->" size="10" />
+                  <font color="#999999">最大6位整数，升序排列</font><font color="#999999">,支持负数</font></div></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="center"></div></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">是否显示：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <select name="available" class="fmInput" id="available">
+                  <option value="1" <!--{if $edit.available==1}-->selected<!--{/if}-->>显示</option>
+                  <option value="0" <!--{if $edit.available==0}-->selected<!--{/if}-->>不显示</option>
+                </select>
+              </div></TD>
+            </TR>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">目录图片：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><input name="pic" type="file" class="fmInput" id="pic" size="50" /> 
+                <!--{if $edit.pic!=""}--><a href="../upload/system/<!--{$edit.pic}-->" target="_blank"><img src="../upload/system/<!--{$edit.pic}-->" alt="点击查看大图" height="20" border="0" /></a><!--{/if}--></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#73C7F4">简</font></div></td>
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">说明介绍：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><textarea name="cn_bewrite" cols="50" rows="4" class="fmInput" id="en_title22"><!--{$edit.cn_bewrite}--></textarea></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#9A6801">繁</font></div></td>
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">说明介绍：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><textarea name="tk_bewrite" cols="50" rows="4" class="fmInput" id="tk_bewrite"><!--{$edit.tk_bewrite}--></textarea></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#006666">英</font></div></td>
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">说明介绍：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><textarea name="en_bewrite" cols="50" rows="4" class="fmInput" id="en_bewrite"><!--{$edit.en_bewrite}--></textarea></td>
+            </tr>
+            
+            <TR ALIGN=MIDDLE>
+              <TD width="35" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD colspan="2" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><INPUT name="提交" TYPE=submit CLASS=fmButton VALUE="确认">
+                &nbsp;
+                <INPUT TYPE=RESET VALUE="重置" CLASS=fmButton></TD>
+            </TR>
+          </TABLE></TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 请务必上传文章目录演示图片。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<!--{if $act=="view"}-->
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD><TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+            <TBODY>
+              <TR id=cat>
+                <TD height="20" colspan="3" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/page_attach.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 详细列表 [ <a href="article_dir.php?act=list" CLASS="style3"><FONT COLOR=#666666>文章目录管理</FONT></A> ]                 </TD>
+                </TR>
+              
+              <tr align="MIDDLE">
+                <td width="35" height="35" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td width="100" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">ID：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <!--{$view.id}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#73C7F4">简</font></div></td>
+                <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">标题：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{$view.cn_title}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#9A6801">繁</font></div></td>
+                <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">标题：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{$view.tk_title}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#006666">英</font></div></td>
+                <td align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">标题：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{$view.en_title}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">跳转链接：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <!--{$view.url}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">扩展读取：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <!--{$view.compositor}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">排序：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{$view.compositor}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">是否显示：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{if $view.available==1}-->显示<!--{else}-->不显示<!--{/if}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">目录图片：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left"><!--{if $view.pic!=""}--><img src="../upload/system/<!--{$view.pic}-->" border="0" /><!--{/if}--></div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#73C7F4">简</font></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">说明介绍：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <!--{$view.cn_bewrite}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#9A6801">繁</font></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">说明介绍：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <!--{$view.tk_bewrite}-->
+                </div></td>
+              </tr>
+              <tr align="MIDDLE">
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="center"><font color="#006666">英</font></div></td>
+                <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">说明介绍：</div></td>
+                <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <!--{$view.en_bewrite}-->
+</div></td>
+              </tr>
+              <TR align=middle>
+                <TD colspan="3" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+              </TR>
+            </TBODY>
+          </TABLE></TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 具体文章目录详细列表。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ Processed in  <!--{$ptime}--> second(s) </font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</BODY></HTML>

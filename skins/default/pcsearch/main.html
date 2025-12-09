@@ -1,0 +1,100 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<title><!--{$view.seo_title|default:$view.title|default:$minfo.seo_title|default:$minfo.title}-->-<!--{$setup.name}--></title>
+
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+
+<!--{if $setup.mip_active}--><link rel="canonical" href="<!--{assign var="url" value=$root|cat:$smarty.server.REQUEST_URI}--><!--{$url}-->">
+
+<link rel="miphtml" href="<!--{$root}-->/mip<!--{$smarty.server.REQUEST_URI|replace:'tk/':''|replace:'en/':''}-->"><!--{/if}-->
+
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+
+<meta name="robots" contect="all"/>
+
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8" />
+
+<link href="<!--{$root}-->/css/style.css" rel="stylesheet" type="text/css" />
+
+<script language="javascript" src="<!--{$root}-->/js/global.js"></script>
+
+<script language="javascript" src="<!--{$root}-->/js/MSClass.js"></script>
+
+<script type="text/javascript" src="<!--{$root}-->/js/jquery-1.83.js"></script>
+
+<script type="text/javascript" src="<!--{$root}-->/js/index1.js"></script>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+
+</head>
+
+<body>
+
+
+
+<!--{include file="common/top.html"}-->
+
+<!--{include file="common/banner.html"}-->
+
+
+
+<div class="system">
+
+<div class="system_main">
+
+
+
+<!--{if $act=='list'}--><!--{include assign="content" file=$minfo.extend}--><!--{/if}-->
+
+<!--{if $act=='page'}--><!--{include assign="content" file=$minfo.pagepage}--><!--{/if}-->
+
+
+
+
+
+<div class="system_center">
+
+<!--{if $onlycenter!=1}--><div class="system_2_left"><!--{include file="common/left.html"}--></div><!--{/if}-->
+
+ <div class="system_2_middle">
+
+  <!--{include file="common/here.html"}-->
+
+  <!--{$content}-->
+
+ </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+</div>
+
+</div>
+
+<!--{include file="common/bottom.html"}-->
+
+</body>
+
+</html>

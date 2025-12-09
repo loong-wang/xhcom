@@ -1,0 +1,26 @@
+<!--{setconf title="下载方格样式" pic="images/grid.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+
+.downgrid,.downgrid ul{ width:100%;}
+.downgrid ul li{ width:28%; padding:1%; border:1px solid #ccc; margin:1%; float:left; text-align:center; line-height:160%; font-size:12px;}
+.downgrid ul li:hover{border:1px solid orange;}
+.downgrid ul li img{ max-width:100%;}
+.downgrid ul li h1{ width:100%; font-size:14px; height:20px; line-height:20px; overflow:hidden;}
+.downgrid ul li div.downbtn{ width:140px; height:35px;line-height:35px; margin:1% auto 0;border:1px solid #dcdcdc; background:#f6f6f6;text-align:center; border-radius:8px;}
+.downgrid ul li div.downbtn a{ display:block;}
+</style>fdfd
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="clearfix"></div><div class="hei20"></div>
+<div class="downgrid">
+<ul>
+<!--{section name=loop loop=$prolist}-->
+ <li><img src="<!--{insert name="tool_image" width=300 height=300 filename=$prolist[loop].pic}-->"/>
+  <h1><!--{$prolist[loop].title}--></h1>
+  <!--{$lang.sys_filetype}-->:<!--{$prolist[loop].filetype}--><br />
+  <!--{$lang.sys_filesize}-->:<!--{$prolist[loop].filesize}-->
+  <div class="downbtn"><a target="_blank" href="<!--{$prolist[loop].mydownurl}-->"><!--{$lang.sys_fileurl}--></a></div>
+ </li>
+<!--{/section}-->
+</ul>
+</div>
+<!--{include file="moudel/system/fpage.html"}-->

@@ -1,0 +1,29 @@
+﻿.accordionWrapper{display:block; background-color:#000; overflow:hidden; height:251px; width:961px}
+.accordionWrapper img{vertical-align:top; border:0; margin:0; padding:0}
+.accordionWrapper div{display:inline; float:left; margin:auto;}
+.accordionWrapper div.title{cursor:pointer; border-left: 1px solid #656565; border-top: 1px solid #656565}
+.accordionWrapper div.content{display:none;}
+ .set
+        {
+            border-bottom: 1px solid #000;
+        }
+        .set1
+        {
+            background-color: #000000;
+        }
+        .set2
+        {
+            background-color: #000000;
+        }
+        .set3
+        {
+            background-color: #000000;
+        }
+        .set4
+        {
+            background-color: #000000;
+        }
+        .set5
+        {
+            background-color: #000000;
+        }

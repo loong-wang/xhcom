@@ -1,0 +1,448 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<title>关于我们配置管理</title>
+<link href="skins/default/images/css.css" rel="stylesheet" type="text/css">
+<script language="javascript" src="../include/ajax/jquery.pack.js"></script>
+<SCRIPT language=JavaScript>
+<!--{if $act=="menu"}-->
+// 加载后执行的代码
+$(document).ready(function() {
+	$("#dirlist").hide();  
+});
+<!--{/if}-->
+<!--{if $act=="menu"}-->
+	<!--{if $edit.includetype==0}-->
+	// 加载后执行的代码
+	$(document).ready(function() {
+		$("#dirlist").hide();  
+	});
+	<!--{else}-->
+	$(document).ready(function() {
+		$("#dirlist").show();  
+	});
+	<!--{/if}-->
+	<!--{if $edit.toc==0}-->
+	// 加载后执行的代码
+	$(document).ready(function() {
+		$("#csslist").hide();  
+		$("#tablelist").show(); 
+	});
+	<!--{else}-->
+	$(document).ready(function() {		 
+		$("#tablelist").hide();
+		$("#csslist").show(); 
+	});
+	<!--{/if}-->
+<!--{/if}-->
+</SCRIPT>
+<!--根据用户选择是否调用可视化代码库-->
+<SCRIPT language=JavaScript>
+function include_type(type) {
+	if(type == 'hide') {
+		$("#dirlist").hide();
+	} else if(type == 'show') {
+		$("#dirlist").show();
+	}
+}
+function include_toc(type) {
+	if(type == 'table') {
+		$("#csslist").hide();  
+		$("#tablelist").show(); 
+	} else if(type == 'css') {
+		$("#tablelist").hide();
+		$("#csslist").show(); 
+	}
+}
+<!--
+function check()  {
+	if (document.create.title.value=="")  {
+		alert("请输入关于我们配置名称！");
+		create.title.focus();
+		return false;
+	}
+	if (document.create.dir.value=="")  {
+		alert("请选择调用目录！");
+		create.dir.focus();
+		return false;
+	}
+}
+function CheckAll(form){
+	for (var i=0;i<form.elements.length-7;i++){
+		var e = form.elements[i];
+		e.checked == true ? e.checked = false : e.checked = true;
+	}
+}
+-->
+</SCRIPT>
+<style type="text/css">
+<!--
+.STYLE3 {LINE-HEIGHT: normal; font-size: 9pt;}
+-->
+</style>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+
+<!--{if $act=="setup"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="setup" method="post" action="about_setup.php?act=setupsave">
+          <TD>
+		  <TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=2 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/tag_blue_add.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 关于我们配置 [ <a href="about_setup.php?act=list" class="style3"><font color="#666666">关于我们配置管理</font></a> ] </TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD width="14%" HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">标题关键字：</div></TD>
+              <TD width="86%" ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <input name="titlekeyword" type="text" class="fmInput" id="titlekeyword" value="<!--{$edit.titlekeyword}-->" size="50" />
+                <font color="#999999">&nbsp;</font></div></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">关键字：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <input name="keyword" type="text" class="fmInput" id="keyword" value="<!--{$edit.keyword}-->" size="50" />
+              </div></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt>页面加载CSS：</TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><textarea name="css" cols="50" rows="6" class="fmInput" id="css"><!--{$edit.css}--></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><INPUT name="提交" TYPE=submit CLASS=fmButton VALUE="确认">
+                &nbsp;
+                <INPUT TYPE=RESET VALUE="重置" CLASS=fmButton></TD>
+            </TR>
+          </TABLE>
+		  </TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a">&nbsp;</td>
+  </tr>
+</table>
+<!--{/if}-->
+
+<!--{if $act=="menu"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="create" method="post" action="about_setup.php?act=menusave">
+          <TD>
+		  <TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=2 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/tag_blue_add.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 关于我们菜单调用 [ <a href="about_setup.php?act=list" class="style3"><font color="#666666">关于我们配置管理</font></a> ] </TD>
+            </TR>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">调用标签：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><font face="Courier New, Courier, monospace">&lt;!--{$about_menu}--&gt;</font></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td width="135" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">目录调用类型：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="includetype" type="radio" value="0" <!--{if $edit.includetype==0}-->checked="checked"<!--{/if}--> onclick="include_type('hide')"/>
+                调用所有目录
+                <input type="radio" name="includetype" value="1" <!--{if $edit.includetype==1}-->checked="checked"<!--{/if}--> onclick="include_type('show')"/>
+                调用部分目录</div></td>
+            </tr>
+            <tr align="MIDDLE" id="dirlist">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">调用目录：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <select name="dirs[]" size="8" multiple="multiple" class="fmInput" id="dirs[]">
+                  <!--{section name=loop loop=$about_dir_list}-->
+                  <option value="<!--{$about_dir_list[loop].id}-->" <!--{if $about_dir_list[loop].ds==1}-->selected="selected" <!--{/if}-->><!--{$about_dir_list[loop].cn_title}--></option><!--{/section}-->
+                </select>
+                <font color="#999999">&nbsp;可以按Ctrl或Shift键进行多选操作</font></div></td>
+            </tr>
+			
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt>输出类型：</TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <input name="toc" type="radio" value="0" <!--{if $edit.toc==0}-->checked="checked"<!--{/if}--> onclick="include_toc('table')"/>
+                表格模式
+                <input type="radio" name="toc" value="1" <!--{if $edit.toc==1}-->checked="checked"<!--{/if}--> onclick="include_toc('css')"/>
+                DIV+CSS模式			  </TD>
+            </TR>
+			
+			<tbody align="MIDDLE" id="tablelist">
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">Table表格头：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="table_head" cols="65" rows="3" class="fmInput" id="table_head"><!--{$edit.table_head}--></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">Table表格脚：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="table_bottom" cols="65" rows="3" class="fmInput" id="table_bottom"><!--{$edit.table_bottom}--></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">TR附带参数：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="tr" cols="65" rows="2" class="fmInput" id="tr"><!--{$edit.tr}--></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">TD附带参数：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="td" cols="65" rows="2" class="fmInput" id="td"><!--{$edit.td}--></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">标题链接前代码：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="atitle" cols="65" rows="2" class="fmInput" id="atitle"><!--{$edit.atitle}--></textarea></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">标题前代码：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><div align="left">
+                <textarea name="title_head" cols="65" rows="2" class="fmInput" id="title_head"><!--{$edit.title_head}--></textarea>
+              </div></TD>
+            </TR>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">标题后代码：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="title_bottom" cols="65" rows="2" class="fmInput" id="title_bottom"><!--{$edit.title_bottom}--></textarea>			  </TD>
+            </TR>
+			</tbody>
+			
+            <tbody align="MIDDLE" id="csslist">
+			<TR ALIGN=MIDDLE>
+			  <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">CSS：</div></TD>
+			  <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="div_css" cols="65" rows="10" class="fmInput" id="div_css"><!--{$edit.div_css}--></textarea></TD>
+			  </TR>
+			<TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">DIV头：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="div_head" cols="65" rows="4" class="fmInput" id="div_head"><!--{$edit.div_head}--></textarea></TD>
+            </TR>
+			<TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="right">DIV脚：</div></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt>
+			  <textarea name="div_bottom" cols="65" rows="3" class="fmInput" id="div_bottom"><!--{$edit.div_bottom}--></textarea></TD>
+            </TR>
+			</tbody>
+			
+
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD ALIGN=LEFT BACKGROUND="skins/default/images/bg.gif" BGCOLOR=#FFFFFF CLASS=txt><INPUT name="提交" TYPE=submit CLASS=fmButton VALUE="确认">
+                &nbsp;
+                <INPUT TYPE=RESET VALUE="重置" CLASS=fmButton></TD>
+            </TR>
+          </TABLE>
+		  </TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a">&nbsp;</td>
+  </tr>
+</table>
+<!--{/if}-->
+<!--{if $act=="list"}-->
+<table width="98%" height="10" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="100%" height="20"><TABLE align=center bgColor=#c4c4c4 border=0 cellPadding=0 cellSpacing=0 width="100%">
+      <TBODY>
+        <TR>
+          <TD>
+		 
+		  <TABLE width="100%" border=0 cellPadding=4 cellSpacing=1 class="txt">
+		   <form action=about_setup.php?act=groupconfirm&url=<!--{$url}--> method=post>
+            <TBODY>
+              <TR id=cat>
+                <TD width="30%" height="20" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><IMG SRC="../images/icons/tag_blue.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 配置管理<font color="#666666"> [试用功能]  </font></TD>
+                <TD width="63%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center"><strong><font color="#666666">调用标签</font></strong></div></TD>
+                <TD width="7%" valign="bottom" background="skins/default/images/cat.gif" bgColor=#f1f1f1 class="txt"><div align="center" class="txt"><font color="#666666"><strong>配置</strong></font></div>                  
+                  <div align="center"></div></TD>
+                </TR>
+				
+			  <TR align=middle>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="left">
+                  <a href="about_setup.php?act=menu">&nbsp;关于我们菜单调用</a></div></TD>
+                <TD height="22" align=left background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center">
+                  <font face="Courier New, Courier, monospace">&lt;!--{$about_menu}--&gt;</font></div></TD>
+                <TD align=center background="skins/default/images/bg.gif" bgColor=#ffffff><div align="center"><FONT COLOR="#0066ff"><a href="about_setup.php?act=menu"><img src="skins/default/images/edit_inline.gif" width="12" height="12" border="0"></a></font> <FONT COLOR="#0066ff"><a href="about_setup.php?act=delconfirm&id=<!--{$about_include_list[loop].id}-->&url=<!--{$url}-->"></a></font></div>                  
+                <div align="center"></div></TD>
+              </TR>
+				
+			 <TR align=middle>
+                  <TD colspan="3" align=middle background="skins/default/images/bg.gif" bgColor=#ffffff></TD>
+                </TR>
+            </TBODY>
+			</form>
+          </TABLE>
+		  
+		  </TD>
+        </TR>
+      </TBODY>
+    </TABLE></td>
+  </tr>
+</table>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 直接将调用标签放入模板即可调用。</font></td>
+  </tr>
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ 本功能会试用功能。 </font></td>
+  </tr>
+</table>
+<!--{/if}-->
+
+<!--{if $act=="edit"}-->
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+  <TR>
+    <TD WIDTH=100% HEIGHT=20><TABLE ALIGN=CENTER BGCOLOR=#C4C4C4 BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH=100%>
+      <TR>
+        <form name="edit" enctype="multipart/form-data" method="post" action="about_setup.php?act=editsave&url=<!--{$url}-->" onSubmit="return echeck()">
+          <TD><TABLE BORDER=0 CELLPADDING=4 CELLSPACING=1 WIDTH=100%>
+            <TR>
+              <TD HEIGHT=20 COLSPAN=2 VALIGN=BOTTOM BACKGROUND="skins/default/images/cat.gif" BGCOLOR=#F1F1F1 CLASS=txt><IMG SRC="../images/icons/tag_blue_edit.gif" WIDTH=16 HEIGHT=16 align="absmiddle"> 编辑关于我们配置  [ <a href="about_setup.php?act=list" class="style3"><font color="#666666">关于我们配置管理</font></a> ] </TD>
+            </TR>
+
+            <tr align="MIDDLE">
+              <td width="135" height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">代码调用名：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="title" type="text" class="fmInput" id="title" value="<!--{$edit.title}-->" size="50" />
+                  <font color="#999999">&nbsp;英文或数字</font>
+                  <input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">默认模板：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <select name="skins" class="fmInput" id="skins">
+                  <!--{section name=loop loop=$skins_list}-->
+				  <option value="<!--{$skins_list[loop]}-->" <!--{if $skins_list[loop]==$edit.skins}--> selected="selected" <!--{/if}-->><!--{$skins_list[loop]}--></option>
+                  <!--{/section}-->
+                </select>
+              </div></td>
+            </tr>
+			
+			
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">调用类型：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <input name="includetype" type="radio" value="0" <!--{if $edit.includetype==0}-->checked="checked"<!--{/if}--> onclick="include_type('hide')"/>
+                调用所有目录
+                <input type="radio" name="includetype" value="1" <!--{if $edit.includetype==1}-->checked="checked"<!--{/if}--> onclick="include_type('show')"/>
+                调用部分目录</div></td>
+            </tr>
+            <tr align="MIDDLE" id="dirlist">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">调用目录：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                <select name="dirs[]" size="6" multiple="multiple" class="fmInput" id="dirs[]">
+                  <!--{section name=loop loop=$about_dir_list}-->
+                  <option value="<!--{$about_dir_list[loop].id}-->" <!--{if $about_dir_list[loop].ds==1}-->selected="selected" <!--{/if}-->><!--{$about_dir_list[loop].cn_title}--></option><!--{/section}-->
+                </select>
+              </div></td>
+            </tr>
+			
+			
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">内容调用方式：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <select name="showmode" class="fmInput" id="showmode" style="WIDTH:255">
+                    <option value="0" <!--{if $edit.showmode==0}--> selected="selected" <!--{/if}-->>获取固定目录</option>
+                    <option value="1" <!--{if $edit.showmode==1}--> selected="selected" <!--{/if}-->>GET获取目录ID</option>
+                  </select>
+                  <font color="#999999">&nbsp;如果想从浏览器上获取ID请选“Get获取目录id”</font></div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">固定(默认)目录：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+				<select name="dir" class="fmInput" id="dir" style="WIDTH:255">
+				<!--{section name=loop loop=$about_dir_list}-->
+                  <option value="<!--{$about_dir_list[loop].id}-->" <!--{if $about_dir_list[loop].dc==$about_dir_list[loop].id}-->selected="selected" <!--{/if}-->><!--{$about_dir_list[loop].cn_title}--></option>
+				<!--{/section}-->                
+                </select>	
+                  <font color="#999999">&nbsp;“Get获取目录id时”如果i d为空时设定的默认目录 </font></div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">GET方式ID名：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="getname" type="text" class="fmInput" id="getname" style="WIDTH:250" value="<!--{$edit.getname}-->" maxlength="255" />
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">内容调用字数：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <input name="showword" type="text" class="fmInput" id="showword" style="WIDTH:250" value="<!--{$edit.showword}-->" maxlength="255" />
+                  <font color="#999999" class="STYLE3">数值为0表示不限字数,数值大于等于0</font></div></td>
+            </tr>
+			<tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">是否启用：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                   <select name="available" class="fmInput" id="available">
+                  <option value="1" <!--{if $edit.available==1}-->selected<!--{/if}-->>启用</option>
+                  <option value="0" <!--{if $edit.available==0}-->selected<!--{/if}-->>不启用</option>
+                </select>
+              </div></td>
+            </tr>
+            <tr align="MIDDLE">
+              <td height="22" align="right" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="right">代码说明：</div></td>
+              <td align="left" background="skins/default/images/bg.gif" bgcolor="#FFFFFF" class="txt"><div align="left">
+                  <textarea name="content" cols="38" rows="4" class="fmInput" id="content"><!--{$edit.content}--></textarea>
+              </div></td>
+            </tr>
+            <TR ALIGN=MIDDLE>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt></TD>
+              <TD HEIGHT=22 ALIGN=RIGHT BACKGROUND="skins/default/images/bg.gif" bgcolor="#FFFFFF" CLASS=txt><div align="left">
+  <input name="提交" type=submit class=fmButton value="确认" />
+  &nbsp;
+  <input type=RESET value="重置" class=fmButton />
+              </div></TD>
+            </TR>
+          </TABLE></TD>
+        </form>
+      </TR>
+    </TABLE></TD>
+  </TR>
+</TABLE>
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="16" class="a">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="22" class="a">&nbsp;</td>
+  </tr>
+</table>
+<!--{/if}-->
+<table width="98%"  border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="22" class="a"><font color="#A87E00">※ Processed in  <!--{$ptime}--> second(s) </font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</BODY></HTML>

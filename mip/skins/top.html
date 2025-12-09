@@ -1,0 +1,19 @@
+	<div class="fixed_header">
+	<div class="context"><a href="<!--{$root}-->/"><!--{$setup.name|mbtruncate:24:''}--></a></div>
+	<div class="mip-nav-wrapper">
+		<mip-nav-slidedown data-id="bs-navbar" class="mip-element-sidebar container" data-showbrand="0">
+			<nav id="bs-navbar" class="navbar-collapse collapse navbar navbar-static-top">
+				<ul class="nav navbar-nav navbar-right">
+					<li class="index-body"><a href="<!--{$root}-->/"><!--{$lang.home}--></a></li>
+<!--{section name=loop loop=$product_dir}-->
+<!--{if $product_dir[loop].type!='down'}-->
+<li class="doc-body"><a href="<!--{$product_dir[loop].route}-->"><!--{$product_dir[loop].title}--></a></li>
+<!--{/if}-->
+<!--{/section}-->
+<li class="navbar-wise-close"> <span id="navbar-wise-close-btn"></span> </li>
+				</ul>
+			</nav>
+		</mip-nav-slidedown>
+	</div>
+</div>
+<div class="headHeight"></div>

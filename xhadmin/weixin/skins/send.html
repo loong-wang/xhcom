@@ -1,0 +1,408 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>巨腾信息科技有限公司管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<script language="javascript" src="js/suggest.js"></script>
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+
+<div class="col-xs-12 col-lg-10">
+
+<ul class="nav nav-tabs">
+<li class="active"><a href="weixin.php?model=send&act=list">管理</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<!--{if $act=="stroy"}-->
+<table class="table datatable table-bordered">
+					<thead>
+						<tr class="success">
+							<th width="120px" height="auto" class="row-hover">MSG_ID<i></i></th>
+							<th width="120px" class="text-center">群发时间</th>
+							<th width="100px" class="text-center">内容类型</th>
+							<th class="text-center">群发内容</th>
+							<th class="text-center">发送结果</th>
+						</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$rec_list}-->
+<tr>
+<td><!--{$rec_list[loop].msg_id}--></td>
+<td class="text-center"><!--{$rec_list[loop].time}--></td>
+<td class="text-center"><!--{$rec_list[loop].msgtype}--></td>
+<td class="text-center"><pre><!--{$rec_list[loop].content|strip_tags}--></pre></td>
+<td class="text-center result">
+<!--{if $rec_list[loop].result}-->
+<!--{$rec_list[loop].result}--> <a href="weixin.php?model=send&act=result&msg_id=<!--{$rec_list[loop].msg_id}-->" class="btn btn-primary review" role="button">重新检测</a>
+<!--{else}-->
+<a href="weixin.php?model=send&act=result&msg_id=<!--{$rec_list[loop].msg_id}-->" class="btn btn-primary review" role="button">查看</a>
+<!--{/if}-->
+</td>
+</tr>
+<!--{/section}-->
+</tbody>
+</table>
+
+
+<script language="javascript">
+$(".review").click(function(){
+$(this).addClass('disabled'); // Disables visually
+$(this).html('获取中...'); // Disables visually
+$(this).prop('disabled', true); // Disables visually + functionall
+var mythis = $(this);
+url=$(this).attr('href');
+$.post(url, { content: ''},
+function(data){
+mythis.parent('.result').html(data);
+});
+return false;
+});
+</script>
+
+
+
+<link rel="stylesheet" type="text/css" href="./resource/css/dataTables.bootstra.css">
+
+<script type="text/javascript" src="./resource/js/lib/jquery.dataTables.js"></script>
+<script type="text/javascript" src="./resource/js/lib/dataTables.bootstrap.js"></script>
+<script>$(document).ready(function() {
+    			$('.datatable').dataTable( {
+"bFilter": false,
+        				"oLanguage": {
+								"sUrl": "zh_CN.json"
+							} 
+					});
+} );</script>
+<input name="button" type="button" class="btn btn-danger" value="返回"  onclick='javascript:history.go(-1);'>
+<!--{/if}-->
+
+
+<!--{if $act=="list"}-->
+
+
+<div class="alert alert-danger">
+注意事项：<BR />
+1)：微信公众平台群发消息的人数没有限制，只能群发给粉丝，不支持群发给非订阅用户；<br />
+2)：订阅号（认证用户、非认证用户）在1天只能群发1条消息（每天0点更新，次数不会累加）；<Br />
+3)：服务号（认证用户、非认证用户），1个月（按自然月）内可发送4条群发消息（每月月底0点更新，次数不会累加）；<Br />
+4)：公众平台群发消息目前只支持中文和英文，暂时不支持其他语言；<Br />
+5)：只有<strong>用户组</strong>设置为<strong>所有用户</strong>时，该群发才会进入历史消息<Br />
+6)：为保障用户体验，微信公众平台严禁恶意营销以及诱导分享朋友圈，严禁发布色情低俗、暴力血腥、政治谣言等各类违反法律法规及相关政策规定的信息。一旦发现，我们将严厉打击和处理。
+</div>
+
+
+<form id="defaultForm" name="create" method="post" action="weixin.php?model=send&act=step2&url=<!--{$url}-->" enctype="multipart/form-data">
+<input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+<div class="panel panel-default">
+<div class="panel-heading">创建群发</div>
+<div class="panel-body">	
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">用户组：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="groupid" class="form-control" id="groupid">
+<option value="-1">所有用户</option>
+<!--{section name=loop loop=$group}-->
+<option value="<!--{$group[loop].groupid}-->"><!--{$group[loop].name}--></option>  
+<!--{/section}-->
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">消息类型：</label>
+<div class="col-sm-4 col-xs-12">
+<select name="type" class="form-control" id="type">
+<option value="picword">图文消息</option>  
+<option value="word">文本消息</option>  
+<option style="display:none;" value="voice">语音消息</option>  
+<option style="display:none;" value="pic">图片消息</option>  
+<option style="display:none;" value="video">视频消息</option>  
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<div class="form-group clearfix" id="account" style="position:relative;">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">预览帐号：</label>
+<div class="col-sm-4 col-xs-12">
+<input data-rule-required="true" data-msg-required="请选择预览帐号"  id="kw" class="form-control" name="test_account" type="input" onblur="closediv();if(this.value=='') this.value=this.defaultValue" onclick="keyupdeal(event,this.value);" onkeydown="keydowndeal(event);" onkeyup="keyupdeal(event,this.value);" onfocus="if(this.value==this.defaultValue) this.value='';" autocomplete="off" /><div onmouseout="javascript:_out();" onmouseover="javascript:_over();" style="display: none; top: 154px; left: 10px;" id="search_suggest"></div>
+<span class="help-block">搜索帐号，必须是已经关注公众号，并在“用户管理”中成功拉取</span>
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<input id="openid" name="openid" value="" type="hidden" />
+<input type="submit" name="submit" value="下一步" class="btn btn-primary col-lg-1" />
+<input type="button" name="button" value="群发历史" class="btn btn-success" onclick="location.href='weixin.php?model=send&act=stroy'" />
+<input type="hidden" name="token" value="56fde7ce" />
+</div>
+</form>
+<script language="javascript">
+$("#defaultForm").submit(function(){
+kw=$("#kw").val();
+htmlobj=$.ajax({url:"weixin.php?model=send&act=check&test_account="+kw,async:false});
+//$("#myDiv").html(htmlobj.responseText);
+if(htmlobj.responseText){
+$("#openid").val(htmlobj.responseText);
+}else{
+alert("无效的预览帐号，请重新选择");
+return false;
+}
+});
+</script>
+<!--{/if}-->
+
+
+<!--{if $act=="step2"}-->
+
+
+
+
+<!--{if $type=="picword"}-->
+
+
+<div class="alert alert-danger alert-dismissable">
+注意事项：<BR />
+1)：需要先在“图文消息”中建立条文，<a href="weixin.php?model=article&act=ctrl">我要发布图文</a>；<br />
+2)：图文消息必须先发布后，才可以在此处群发<Br />
+</div>
+
+
+
+<div id="messageid" class="alert alert-success hide" style="position:fixed; top:0; z-index:1; width:98%;"><button type="button" class="close"  onclick="hidethis();">&times;</button><span></span></div>
+
+
+
+<div class="row masonry-container">
+<!--{section name=loop loop=$article_list_array}-->
+
+          <div class="col-md-4 col-sm-6 item">
+		  
+            <div class="thumbnail">
+			
+              <img src="<!--{$article_list_array[loop].pic}-->" alt="">
+              <div class="caption">
+			  
+                <h3><!--{$article_list_array[loop].title}--></h3>
+                <p><!--{$article_list_array[loop].bewrite}--></p>
+				<p>
+				<ul>
+<!--{section name=loop2 loop=$article_list_array[loop].dlist}-->
+<li><!--{if $article_list_array[loop].dlist[loop2].pic}--><img src="<!--{$article_list_array[loop].dlist[loop2].pic}-->"><!--{/if}--><!--{$article_list_array[loop].dlist[loop2].title}--></li>
+<!--{/section}-->
+				</ul>
+				</p>
+                <p><a href="weixin.php?model=send&act=review&id=<!--{$article_list_array[loop].id}-->&media_id=<!--{$article_list_array[loop].media_id}-->&url=<!--{$url}-->&groupid=<!--{$groupid}-->&istoall=<!--{$istoall}-->&openid=<!--{$openid}-->" class="btn btn-primary review" role="button">测试预览</a></p>
+              </div>
+            </div>
+          </div><!--/.item  -->
+<!--{/section}-->
+
+</div>
+<input name="button" type="button" class="btn btn-danger" value="返回"  onclick='javascript:history.go(-1);'>
+
+<script language="javascript">
+$(".statu").click(function(){
+$(this).siblings('span').children("img").removeClass('hide');
+varurl=$(this).attr('href');
+
+htmlobj=$.ajax({url:varurl,async:false});
+if(htmlobj.responseText){
+$(this).siblings('span').children("img").addClass('hide');
+$(this).siblings('span').html(htmlobj.responseText);
+}
+return false;
+});
+
+
+
+
+
+messageid=$("#messageid").children("span").html();
+
+$(".review").click(function(){
+
+varurl=$(this).attr('href');
+
+htmlobj=$.ajax({url:varurl,async:false});
+if(htmlobj.responseText){
+$("#messageid").children("span").html(htmlobj.responseText);
+}else{
+$("#messageid").children("span").html(messageid);
+}
+
+$('#messageid').removeClass('hide');
+
+return false;
+
+});
+
+
+</script>
+
+<!--{/if}-->
+<!--{if $type=="word"}-->
+<div class="alert alert-danger alert-dismissable">
+注意事项：<BR />
+1)：需要先在“短语设置”中建立条文，<a href="weixin.php?model=short">我要设置短语</a>；<br />
+2)：预览会先发送到测试帐号的手机微信上，效果肯定后，再进行群发<Br />
+</div>
+<div id="messageid" class="alert alert-success hide" style="position:fixed; top:0; z-index:1; width:98%;"><button type="button" class="close"  onclick="hidethis();">&times;</button><span></span></div>
+
+<div class="col-sm-8">
+<table width="100%" border="0" cellspacing="10" cellpadding="10">
+
+  <tr>
+    <td width="24">1.</td><td>
+<select class="form-control shorter" >
+<option value="">请选择</option>
+<!--{section name=loop loop=$article_list_array}-->
+<option value="<!--{$article_list_array[loop].short}-->"><!--{$article_list_array[loop].keyer}--></option>
+<!--{/section}-->
+</select>
+</td>
+  </tr>
+  
+<tR><td height="12" colspan="2"></td></tR>
+
+
+  <tr>
+    <td width="24"></td><td>
+<a href="weixin.php?model=send&act=reviewword&url=<!--{$url}-->&groupid=<!--{$groupid}-->&istoall=<!--{$istoall}-->&openid=<!--{$openid}-->" class="btn btn-primary review" role="button">测试预览</a>
+<input name="button" type="button" class="btn btn-danger" value="返回"  onclick='javascript:history.go(-1);'>
+</td>
+  </tr>
+</table>
+</div>
+<script language="javascript">
+
+
+$(".review").click(function(){
+$(this).addClass('disabled'); // Disables visually
+$(this).html('正在测试，请勿重复提交'); // Disables visually
+$(this).prop('disabled', true); // Disables visually + functionall
+var mythis = $(this);
+
+url=$(this).attr('href');
+$.post(url, { content: $("#content").html()},
+   function(data){
+$("#messageid").children("span").html(data);
+$('#messageid').removeClass('hide');
+mythis.removeClass('disabled'); // Disables visually
+mythis.html('重新测试'); // Disables visually
+mythis.prop('disabled', false); // Disables visually + functionall
+});
+
+
+
+return false;
+
+});
+
+
+
+
+</script>
+
+
+<div class="wx_phone_preview">
+<table width="94%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td height="60">&nbsp;</td>
+  </tr>
+  <tr>
+    <td align="center" height="30" style="color:#fff; font-size:12px;">公众号名称</td>
+  </tr>
+  <tr>
+    <td>
+<div class="previcebox">
+<ul>
+<li class="img"><img src="images/wechat.png" /></li>
+<li class="cartme"></li>
+<li id="content" class="content"></li>
+</ul>
+</div>
+	</td>
+  </tr>
+</table>
+</div>
+<script language="javascript">
+$(".shorter").change(function(){
+dfvalue='';
+$("#content").html('');
+value=$(this).children('option:selected').val();
+if(value){
+if(dfvalue) dfvalue=dfvalue;
+dfvalue=dfvalue+value;
+}else{
+}
+$("#content").html(dfvalue);
+}); 
+</script>
+
+
+
+
+<!--{/if}-->
+<!--{if $type=="voide"}-->c<!--{/if}-->
+<!--{if $type=="pic"}-->d<!--{/if}-->
+<!--{if $type=="video"}-->e<!--{/if}-->
+
+
+<!--{/if}-->
+<!--{if $act=="view"}-->
+<!--{/if}-->
+</div>
+<script language="javascript">
+function hidethis(){
+$('#messageid').addClass('hide');
+}
+
+</script>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

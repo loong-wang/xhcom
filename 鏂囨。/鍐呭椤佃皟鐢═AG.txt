@@ -1,0 +1,7 @@
+内容页:
+<!--{insert assign="artvalue" name="gettags" id=$view.id prodir=$prodir pid=529,532 num=12 title_num=20 text_num=200 tags=$tags}-->
+PID可取:  pid=529,532   pid=0   pid=529
+
+
+调用模板
+<!--{include file="moudel/system/tags.html" tags_data=$artvalue}-->

@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+</HEAD>
+<BODY >
+
+
+
+<div class="col-xs-12 col-lg-10">
+<ul class="nav nav-tabs">
+		<li class="active"><a href="javascript:;;"><i class="icon-user"></i> 登陆记录</a></li></ul>
+<div class="main">
+<!--{if $act=="list"}-->
+
+
+
+
+
+<form action="manager.php?act=groupconfirm&url=<!--{$url}-->" method="post">
+<div class="cleatfix">
+			<div class="panel panel-info">
+		<div class="panel-heading">登陆查询</div>
+		<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-hover">
+					<thead>
+						<tr>
+							<th class="row-hover">用户名<i></i></th>
+							<th >时间<i></i></th>
+							<th width="300px">IP<i></i></th>
+							<th width="300px;">结果</th>
+						</tr>
+</thead>
+<tbody>
+<!--{section name=loop loop=$record_list}-->
+<tr>
+<td><!--{$record_list[loop].username}--></td>
+<td><!--{$record_list[loop].time|date_format:"%Y-%m-%d %H:%M:%S"}--></td>
+<td><!--{$record_list[loop].ip}-->(<!--{$record_list[loop].local}-->)</td>
+<td>
+<!--{if $record_list[loop].status==1}-->
+Web登陆成功(<!--{$record_list[loop].qs}-->次)<bR />
+(第一次登陆时间：<!--{$record_list[loop].firstime|date_format:"%Y-%m-%d %H:%M:%S"}-->)
+<!--{else}-->
+Web登陆失败(<!--{$record_list[loop].qs}-->次)
+<!--{/if}-->
+</td>
+
+</tr>
+<!--{/section}-->
+				
+</tbody>
+				</table>
+			</div>
+</div>
+</div></div>
+
+<div class="pull-right"><!--{$page}--></div>
+</form>
+<!--{/if}-->
+
+<!--{if $act=="edituser"}-->
+<form id="defaultForm" enctype="multipart/form-data" method="post" action="online.php?act=editsave&url=<!--{$url}-->">
+<input name="id" type="hidden" id="id" value="<!--{$id}-->" />
+<div class="panel panel-default">
+<div class="panel-heading">编辑用户</div>
+<div class="panel-body">	
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">用户名：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="name" type="text" class="form-control" id="name" value="<!--{$edit.name}-->" data-rule-required="true" data-rule-minlength="3" data-msg-required="请输入用户名" data-msg-minlength="用户名大于等于6个字母" />
+<span class="help-block"></span>
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">密码：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="password" type="password" class="form-control" id="password" />
+<span class="help-block">留空为不修改密码</span>
+</div>
+</div>
+
+<div class="form-group clearfix" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">Email：</label>
+<div class="col-sm-4 col-xs-12">
+<input name="mail" type="text" class="form-control" id="mail" value="<!--{$edit.mail}-->"  data-rule-required="true" data-rule-email="6" data-msg-required="请输入电子邮箱" data-msg-email="电子邮箱格式不正确"  />
+</div>
+</div>
+</div>
+</div>
+<div class="form-group clearfix" id="account">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="hidden" name="token" value="56fde7ce" />
+</div>
+</form>
+<!--{/if}-->
+</div>
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

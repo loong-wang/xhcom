@@ -1,0 +1,6 @@
+<!--{insert assign="artvalue" name="getID" prodir=$prodir pid=529}-->
+
+
+<!--{$artvalue.title}-->
+<!--{$artvalue.route}-->
+<img src='<!--{insert name="tool_image" width=113 height=79 filename=$newview.pic}-->'>

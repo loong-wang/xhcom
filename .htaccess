@@ -1,0 +1,64 @@
+RewriteEngine on
+
+RewriteBase /
+
+
+#AuthUserFile /wwwroot/xuanhao.com/.htpasswd
+#AuthGroupFile /dev/null
+#AuthName "Please enter your ID and password"
+#AuthType Basic
+#require valid-user 
+#order deny,allow
+
+
+
+RewriteCond %{http_host} ^xuanhao.com [NC]
+RewriteRule ^(.*)$ http://www.xuanhao.com/$1 [L,R=301]
+
+
+RewriteCond %{HTTP_USER_AGENT} "(baidu.Transcoder|mini|android|blackberry|googlebot-mobile|iemobile|Mobile|ipad|iphone|ipod|opera mobile|palmos|webos|ucweb|Windows Phone|Symbian|hpwOS)" [NC]
+RewriteRule ^pcmobile.php$ http://www.xuanhao.com/ [L,R=302]
+
+
+
+RewriteCond %{HTTP_USER_AGENT} "(baidu.Transcoder|mini|android|blackberry|googlebot-mobile|iemobile|Mobile|ipad|iphone|ipod|opera mobile|palmos|webos|ucweb|Windows Phone|Symbian|hpwOS)" [NC]
+RewriteRule ^viewmobile/([0-9]+).html$ mob.php?id=$1 [L,QSA]
+
+ErrorDocument 403 /403.html
+ErrorDocument 404 /404.html
+
+
+RewriteRule cache/(.*).(php)$ – [F]  
+RewriteRule cgi-bin/(.*).(php)$ – [F]  
+RewriteRule css/(.*).(php)$ – [F]
+RewriteRule flash/(.*).(php)$ – [F]
+RewriteRule html_c/(.*).(php)$ – [F]
+RewriteRule images/(.*).(php)$ – [F]
+RewriteRule plugins/(.*).(php)$ – [F]
+RewriteRule upload/(.*).(php|php3|php4|htm|html|shtml)$ – [F]
+RewriteRule cache/(.*).(php)$ – [F] 
+RewriteRule ^(.*).scss - [F,L]
+
+
+RewriteRule ^sitemap.html$ sitemap.php [L]
+
+RewriteRule ^googlebase.xml$ index.php?route=feed/google_base [L]
+
+RewriteRule ^account.html$ index.php?route=account/account [L,QSA]
+
+RewriteRule ^viewmobile/([0-9]+).html$ viewmobile.php?id=$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteCond %{REQUEST_URI} !.*\.(ico|gif|jpg|jpeg|png|js|css)
+RewriteRule ^([^?]*)p-([^?]*) main.php?act=page&route=$2 [L,QSA]
+
+
+
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !.*\.(ico|gif|jpg|jpeg|png|js|css)
+RewriteRule ^([^?]*) main.php?route=$1 [L,QSA]

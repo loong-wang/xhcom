@@ -1,0 +1,19 @@
+<!--{setconf title="方块列表样式" pic="images/box.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.boxpic{ margin-top:2%; float:left;}
+.boxpic,.boxpic ul{ width:100%;}
+.boxpic ul li{ width:46%; margin-right:3%; margin-bottom:3%; float:left; }
+.boxpic ul li div{ float:right; width:48%; font-size:12px; color:#666; height:160px; line-height:160%; overflow:hidden;}
+.boxpic ul li div h1{ margin:0; padding:0; max-height:40px;line-height:150%; font-size:14px;  overflow:hidden; margin-bottom:20px;}
+.boxpic ul li div h1 a{ color:#333;}
+.boxpic ul li img{ float:left; width:47%; margin-right:4%; max-width:100%; border:1px solid #ccc;}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="boxpic">
+<ul>
+<!--{section name=loop loop=$prolist}-->
+<li><div><h1><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].title}--></a></h1><strong><!--{$lang.sys_proinfo}--></strong><!--{$prolist[loop].bewrite|default:$prolist[loop].descrition|mbtruncate:500}--></div><a href="<!--{$prolist[loop].myurl}-->"><img src="<!--{insert name="tool_image" width=300 height=300 filename=$prolist[loop].pic}-->"/></a></li>
+<!--{/section}-->
+</ul>
+</div>
+<!--{include file="moudel/system/fpage.html"}-->

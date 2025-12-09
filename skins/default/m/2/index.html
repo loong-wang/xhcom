@@ -1,0 +1,309 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title><!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$setup.key}-->" />
+<meta name="description" content="<!--{$setup.other}-->"/>
+<meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="stylesheet" href="<!--{$root}-->/m/2/css/idangerous.swiper.css">
+<link href="<!--{$root}-->/m/2/css/iscroll.css" rel="stylesheet" type="text/css"/>
+<link href="<!--{$root}-->/m/2/css/cate.css" rel="stylesheet" type="text/css"/>
+<script src="<!--{$root}-->/m/2/js/iscroll.js" type="text/javascript"></script>
+<script type="text/javascript">
+var myScroll;
+function loaded() {
+	myScroll = new iScroll('wrapper', {
+		snap: true,
+		momentum: false,
+		hScrollbar: false,
+		onScrollEnd: function() {
+			document.querySelector('#indicator > li.active').className = '';
+			document.querySelector('#indicator > li:nth-child(' + (this.currPageX + 1) + ')').className = 'active';
+		}
+	});
+
+}
+document.addEventListener('DOMContentLoaded', loaded, false);
+</script>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+<body id="cate75">
+<script src="http://cdnjs.gtimg.com/cdnjs/libs/wxmoment/0.0.2/wxmoment.min.js"></script>
+<!--{if $phone.isvar}--><script language="javascript">new WxMoment.OrientationTip();</script><!--{/if}-->
+<script type="text/javascript" src="<!--{$root}-->/m/2/js/jquery.min.js"></script>
+<script type="text/javascript">
+var playbox = (function(){
+	//author:eric_wu
+	var _playbox = function(){
+		var that = this;
+		that.box = null;
+		that.player = null;
+		that.src = null;
+		that.on = false;
+		//
+		that.autoPlayFix = {
+			on: true,
+			//evtName: ("ontouchstart" in window)?"touchend":"click"
+			evtName: ("ontouchstart" in window)?"touchstart":"mouseover"
+			
+		}
+
+	}
+	_playbox.prototype = {
+		init: function(box_ele){
+			this.box = "string" === typeof(box_ele)?document.getElementById(box_ele):box_ele;
+			this.player = this.box.querySelectorAll("audio")[0];
+			this.src = this.player.src;
+			this.init = function(){return this;}
+			this.autoPlayEvt(true);
+			return this;
+		},
+		play: function(){
+			if(this.autoPlayFix.on){
+				this.autoPlayFix.on = false;
+				this.autoPlayEvt(false);
+			}
+			this.on = !this.on;
+			if(true == this.on){
+				this.player.src = this.src;
+				this.player.play();
+			}else{
+				this.player.pause();
+				this.player.src = null;
+			}
+			if("function" == typeof(this.play_fn)){
+				this.play_fn.call(this);
+			}
+		},
+		handleEvent: function(evt){
+			this.play();
+		},
+		autoPlayEvt: function(important){
+			if(important || this.autoPlayFix.on){
+				document.body.addEventListener(this.autoPlayFix.evtName, this, false);
+			}else{
+				document.body.removeEventListener(this.autoPlayFix.evtName, this, false);
+			}
+		}
+	}
+	//
+	return new _playbox();
+})();
+
+playbox.play_fn = function(){
+	this.box.className = this.on?"btn_music on":"btn_music";
+}
+</script>
+
+
+<!--{if $phone.issound}-->
+<script type="text/javascript">
+$(document).ready(function(){
+	playbox.init("playbox");
+});
+</script>
+<style type="text/css">
+.btn_music{display:inline-block;width:35px;height:35px;background:url('<!--{$root}-->/m/2/images/play.png') no-repeat center center;background-size:100% auto;position:absolute;z-index:100;left:15px;top:20px;}
+.btn_music.on{background-image: url("<!--{$root}-->/m/2/images/stop.png");}
+</style>
+<span id="playbox" class="btn_music" onclick="playbox.init(this).play();"><audio id="audio" loop src="<!--{$root}-->/m/2/sound/phone.mp3"></audio></span>
+<!--{/if}-->
+<style>
+.langua{ position:absolute; z-index:200; right:15px; top:20px; font-size:12px;background-color:rgba(255,255,255,0.8); padding:3px;}
+.langua a{ margin:0 3px;}
+.langua:empty{ display:none;}
+</style>
+<div class="langua"><!--{if $setup.cn and $language!="cn"}--><a href="<!--{$root}-->/index.php"><!--{$lang.frist_lang}--></a><!--{/if}--><!--{if $setup.tk and $language!="tk"}--><A href="<!--{$root}-->/kr/index.php"><!--{$lang.send_lang}--></A><!--{/if}--><!--{if $setup.en and $language!="en"}--><A href="<!--{$root}-->/en/index.php"><!--{$lang.third_lang}--></A><!--{/if}--></div>
+
+<!--{if !$phone.icover_1 and !$phone.icover_2 and !$phone.icover_3 and !$phone.icover_4 and !$phone.icover_5}-->
+<!--{else}-->
+<div class="banner">
+	<div id="wrapper">
+		<div id="scroller">
+			<ul id="thelist">
+<!--{if $phone.icover_1}--><li style="background-image:url('<!--{$root}-->/upload/system/<!--{$phone.icover_1}-->');background-attachment: inherit;background-repeat:no-repeat;background-size:cover;-moz-background-size:cover;-webkit-background-size:cover; background-position: center center "></li><!--{/if}-->
+<!--{if $phone.icover_2}--><li style="background-image:url('<!--{$root}-->/upload/system/<!--{$phone.icover_2}-->');background-attachment: inherit;background-repeat:no-repeat;background-size:cover;-moz-background-size:cover;-webkit-background-size:cover; background-position: center center "></li><!--{/if}-->
+<!--{if $phone.icover_3}--><li style="background-image:url('<!--{$root}-->/upload/system/<!--{$phone.icover_3}-->');background-attachment: inherit;background-repeat:no-repeat;background-size:cover;-moz-background-size:cover;-webkit-background-size:cover; background-position: center center "></li><!--{/if}-->
+<!--{if $phone.icover_4}--><li style="background-image:url('<!--{$root}-->/upload/system/<!--{$phone.icover_4}-->');background-attachment: inherit;background-repeat:no-repeat;background-size:cover;-moz-background-size:cover;-webkit-background-size:cover; background-position: center center "></li><!--{/if}-->
+<!--{if $phone.icover_5}--><li style="background-image:url('<!--{$root}-->/upload/system/<!--{$phone.icover_5}-->');background-attachment: inherit;background-repeat:no-repeat;background-size:cover;-moz-background-size:cover;-webkit-background-size:cover; background-position: center center "></li><!--{/if}-->
+			</ul>
+		</div>
+	</div>
+	<div class="clr"></div>
+</div>
+<!--{/if}-->
+
+
+<div class="device">
+	<div class="swiper-container">
+		<div class="swiper-wrapper" >
+			<div class="swiper-slide-visible swiper-slide-active">
+				<div class="content-slide">
+<!--{section name=loop loop=$product_dir}-->
+					<a href="<!--{$product_dir[loop].route}-->">
+						<div class="mbg">
+							<p class="ico"><img src="<!--{$root}-->/m/2/images/<!--{$smarty.section.loop.index}-->.png" /></p>
+						</div>
+                   <p class="title"><!--{$product_dir[loop].title}--></p>
+					</a>
+<!--{/section}-->
+				</div>
+			</div>
+								
+		</div>
+</div>
+<script src="<!--{$root}-->/m/2/js/idangerous.swiper-2.1.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+var count = document.getElementById("thelist").getElementsByTagName("li").length;
+var count2 = document.getElementsByClassName("menuimg").length;
+for(i=0;i<count;i++){
+	document.getElementById("thelist").getElementsByTagName("li").item(i).style.width = document.documentElement.clientWidth+"px";
+	document.getElementById("thelist").getElementsByTagName("li").item(i).style.height = document.documentElement.clientHeight+"px";
+	//document.getElementById("thelist").getElementsByTagName("img").item(i).style.width = document.documentElement.clientWidth+"px";
+	//document.getElementById("thelist").getElementsByTagName("img").item(i).style.height = document.documentElement.clientHeight+"px";
+}
+document.getElementById("scroller").style.cssText = " width:"+document.documentElement.clientWidth*count+"px";
+setInterval(function(){
+	myScroll.scrollToPage('next', 0,400,count);
+},3500 );
+window.onresize = function(){ 
+	for(i=0;i<count;i++){
+		document.getElementById("thelist").getElementsByTagName("li").item(i).style.width = document.documentElement.clientWidth+"px";
+		document.getElementById("thelist").getElementsByTagName("li").item(i).style.height = document.documentElement.clientHeight+"px";
+		//document.getElementById("thelist").getElementsByTagName("img").item(i).style.width = document.documentElement.clientWidth+"px";
+		//document.getElementById("thelist").getElementsByTagName("img").item(i).style.height = document.documentElement.clientHeight+"px";
+	}
+	document.getElementById("scroller").style.cssText = " width:"+document.documentElement.clientWidth*count+"px";
+} 
+</script>
+</div>
+
+
+
+<style type="text/css">
+body{margin-bottom:60px !important;}
+ul, li{list-style:none;margin:0;padding:0 }
+
+.top_bar{position:fixed;bottom:0;left:0px;z-index:900;-webkit-tap-highlight-color:rgba(0, 0, 0, 0);font-family:Helvetica, Tahoma, Arial, Microsoft YaHei, sans-serif;}
+.plug-menu{-webkit-appearance:button;display:inline-block;width:36px;height:36px;border-radius:36px;position:absolute;bottom:17px;left:17px;z-index:999;box-shadow:0 0 0 4px #FFFFFF, 0 2px 5px 4px rgba(0, 0, 0, 0.25);background-color:#B70000;-webkit-transition:-webkit-transform 200ms;-webkit-transform:rotate(1deg);color:#fff;background-image:url('<!--{$root}-->/m/2/images/plug.png');background-repeat:no-repeat;-webkit-background-size:80% auto;background-size:80% auto;background-position:center center;}
+.plug-menu:before{font-size:20px;margin:9px 0 0 9px;}
+.plug-menu:checked{-webkit-transform:rotate(135deg);}
+.top_menu{margin-left:-45px;}
+.top_menu>li{min-width:86px;padding:0 10px;height:32px;border-radius:32px;box-shadow:0 0 0 3px #FFFFFF, 0 2px 5px 3px rgba(0, 0, 0, 0.25);background:#B70000;margin-bottom:23px;margin-left:23px;z-index:900;transition:all 200ms ease-out;-webkit-transition:all 200ms ease-out;}
+.top_menu>li:last-child{margin-bottom:80px;}
+.top_menu>li a{color:#fff;font-size:20px;display:block;height:100%;line-height:33px;text-indent:26px;text-decoration:none;position:relative;font-size:16px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;}
+.top_menu>li a img{display:block;width:24px;height:24px;text-indent:-999px;position:absolute;top:50%;left:10px;margin-top:-13px;margin-left:-12px;}
+.top_menu>li.on:nth-of-type(1){
+	-webkit-transform:translate(45px, 0) rotate(0deg);
+	transition:all 700ms ease-out;
+	-webkit-transition:all 700ms ease-out;
+}
+.top_menu>li.on:nth-of-type(2){
+	-webkit-transform:translate(45px, 0) rotate(0deg);
+	transition:all 600ms ease-out;
+	-webkit-transition:all 600ms ease-out;
+}
+.top_menu>li.on:nth-of-type(3){
+	-webkit-transform:translate(45px, 0) rotate(0deg);
+	transition:all 500ms ease-out;
+	-webkit-transition:all 500ms ease-out;
+}
+.top_menu>li.on:nth-of-type(4){
+	-webkit-transform:translate(45px, 0) rotate(0deg);
+	transition:all 400ms ease-out;
+	-webkit-transition:all 400ms ease-out;
+}
+.top_menu>li.on:nth-of-type(5){
+	-webkit-transform:translate(45px, 0) rotate(0deg);
+	transition:all 300ms ease-out;
+	-webkit-transition:all 300ms ease-out;
+}
+.top_menu>li.on:nth-of-type(6){
+	-webkit-transform:translate(45px, 0) rotate(0deg);
+	transition:all 200ms ease-out;
+	-webkit-transition:all 200ms ease-out;
+}
+.top_menu>li.out:nth-of-type(1){
+	-webkit-transform:translate(45px, 280px) rotate(0deg);
+	transition:all 600ms ease-out;
+	-webkit-transition:all 600ms ease-out;
+}
+.top_menu>li.out:nth-of-type(2){
+	-webkit-transform:translate(45px, 235px) rotate(0deg);
+	transition:all 500ms ease-out;
+	-webkit-transition:all 500ms ease-out;
+}
+.top_menu>li.out:nth-of-type(3){
+	-webkit-transform:translate(45px, 190px) rotate(0deg);
+	transition:all 400ms ease-out;
+	-webkit-transition:all 400ms ease-out;
+}
+.top_menu>li.out:nth-of-type(4){
+	-webkit-transform:translate(45px, 145px) rotate(0deg);
+	transition:all 300ms ease-out;
+	-webkit-transition:all 300ms ease-out;
+}
+.top_menu>li.out:nth-of-type(5){
+	-webkit-transform:translate(45px, 100px) rotate(0deg);
+	transition:all 200ms ease-out;
+	-webkit-transition:all 200ms ease-out;
+}
+.top_menu>li.out:nth-of-type(6){
+	-webkit-transform:translate(45px, 55px) rotate(0deg);
+	transition:all 100ms ease-out;
+	-webkit-transition:all 100ms ease-out;
+}
+.top_menu>li.out{width:20px;height:20px;min-width:20px;border-radius:20px;padding:0;opacity:0;}
+.top_menu>li.out a{display:none;}
+</style>
+
+<div class="top_bar" style="-webkit-transform:translate3d(0,0,0)">
+	<nav>
+		<ul id="top_menu" class="top_menu">
+			<input type="checkbox" id="plug-btn" class="plug-menu themeStyle" style="background-color:#FF0000;background-image:url('<!--{$root}-->/m/2/images/plug.png');border:0px;">
+			<li class="themeStyle out" style="background:#FF0000"> <a href="index.php"><img src="<!--{$root}-->/m/2/images/plugmenu6.png"><label><!--{$lang.bottom_home}--></label></a></li>
+			<li class="themeStyle out" style="background:#FF0000"> <a href="javascript:void(0);" id="share_btn"><img src="<!--{$root}-->/m/2/images/plugmenu5.png"><label><!--{$lang.bottom_share}--></label></a></li>
+			<li class="themeStyle out" style="background:#FF0000"> <a href="tel:<!--{$phone.number}-->"><img src="<!--{$root}-->/m/2/images/plugmenu1.png"><label><!--{$lang.bottom_tel}--></label></a></li>
+			<li class="themeStyle out" style="background:#FF0000"> <a href="sms:<!--{$phone.sms}-->"><img src="<!--{$root}-->/m/2/images/plugmenu8.png"><label><!--{$lang.bottom_sms}--></label></a></li>
+		</ul>
+	</nav>
+</div>
+
+
+<script type="text/javascript">
+$(function(){
+	$(".plug-menu").click(function(){
+		var li = $(this).parents('ul').find('li');
+		if(li.attr("class") == "themeStyle on"){
+			li.removeClass("themeStyle on");
+			li.addClass("themeStyle out");
+		}else{
+			li.removeClass("themeStyle out");
+			li.addClass("themeStyle on");
+		}
+	});
+});
+</script> 
+
+<div id="shareit">
+  <a href="#" id="follow">
+    <img id="share-text" src="<!--{$root}-->/m/2/images/guide.png">
+  </a>
+</div>
+<script language="javascript">
+  $("#share_btn").on("click", function() {
+      $("#shareit").show();
+  });
+  $("#shareit").on("click", function(){
+    $("#shareit").hide(); 
+  })
+</script>
+</body>
+</html>

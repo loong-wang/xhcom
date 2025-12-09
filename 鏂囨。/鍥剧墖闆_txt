@@ -1,0 +1,7 @@
+<!--{include file="moudel/system/pics.html" midpic="280" bigpic="480" smallpic="38" small_pic_size="4"}-->
+
+
+midpic：中图片大小
+bigpic：大图片大小
+smallpic：小图片大小
+small_pic_size：小图片一行个数

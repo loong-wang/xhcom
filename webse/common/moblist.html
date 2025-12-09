@@ -1,0 +1,28 @@
+<!--{foreach from=$parm item=newview name=foo}-->
+<!--{if !$fixborder}--><!--{assign var="fixborder" value=4}--><!--{/if}-->
+<li <!--{$style}--> <!--{if $smarty.foreach.foo.iteration % $fixborder == 0 or $smarty.foreach.foo.last}-->class="fixborder"<!--{/if}-->>
+<a href="<!--{$newview.myurl}-->" target="_blank"><!--{$newview.mobile}--></a>
+<div class="top_d">
+<span class="top_brand"><!--{$newview.city}--><!--{$newview.company}--></span>
+<span class="top_price"><!--{$newview.price1}--><i>(<!--{$weblang.huafei}--><!--{$newview.price3}--><!--{$weblang.yuan}-->)</i></span>
+</div>
+
+
+
+<div class="homeProul_02" onclick="window.open('<!--{$newview.myurl}-->')"><div class="homeProul_mobile2"><!--{$newview.mobile}--></div>
+<div class="homeProul_tk"><a  href="<!--{$newview.myurl}-->" class="homeProul_gm"><img src="<!--{$root}-->/images/407.png">
+<!--{if $newview.issale}-->
+<!--{$weblang.hasyuyue}-->
+<!--{else}-->
+<!--{$weblang.yuyue}-->
+<!--{/if}-->
+
+</a></div>
+</div>
+
+</li>
+
+
+
+<!--{foreachelse}--><!--{if $showerror}--><div class="errornone"><!--{$weblang.errornone}--></div><!--{/if}-->
+<!--{/foreach}-->

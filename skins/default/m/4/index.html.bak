@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+
+
+
+<html>
+
+
+
+<head>
+
+
+
+<meta charset="utf-8">
+
+
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1">
+
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+
+
+    <title><!--{$setup.name}--></title>
+
+
+
+    <meta name="keywords" content="<!--{$setup.key}-->" />
+
+
+
+    <meta name="description" content="<!--{$setup.other}-->"/>
+	<style type="text/css">
+		* {
+			margin: 0;
+			padding: 0;
+			-webkit-appearance: none;
+			-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+			-webkit-touch-callout: none;
+			box-sizing: border-box;
+		}
+		
+		html,
+		body {
+			margin: 0 auto;
+			width: 100%;
+			min-height: 100%;
+			overflow-x: hidden;
+			-webkit-user-select: none;
+		}
+		
+		body {
+			font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+			-webkit-text-size-adjust: 100%; 
+			-webkit-overflow-scrolling: touch;
+			overflow-scrolling: touch;
+		}
+		
+		input {
+			width: 90%;
+			height: 40px;
+			font-size: 18px;
+			border: 1px solid #eee;
+			border-radius: 5px;
+			margin: 20px 5% 0 5%;
+			padding: 5px;
+			font-size: 14px;
+			color: #555;
+		}
+		
+		h1 {
+			background-color: #b72f20;
+			color: #fff;
+			font-size: 25px;
+			text-align: center;
+			padding: 10px;
+		}
+		</style>
+
+
+<!--{include file="m/4/common/script.html"}-->
+
+<!--[if IE]>
+			
+			<style type="text/css">			
+				li.purchase a {
+					padding-top: 5px;
+					background-position: 0px -4px;
+				}
+				
+				li.remove_frame a {
+					padding-top: 5px;
+					background-position: 0px -3px;
+				}						
+			</style>
+			
+		<![endif]-->
+
+</head>
+
+
+
+<body id="g_body" style="height: 100% !important;">
+
+
+
+<!--{insert assign="artvaluetop" name="getID" prodir=$prodir pid=582}-->
+
+
+
+<div class="Header" id="header">
+
+<!--{if $smarty.get.hide}--><div class="nav-btn" style="width:10%; float:left;"><div class="ub-img1 ico_left"></div></div><!--{/if}-->
+
+ <!--{$subroot.truename|default:$setup.name}-->
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div id="banner" style="padding-top: 56px;">
+
+
+
+	<a class="arrow-left" href="#"></a>
+
+
+
+	<a class="arrow-right" href="#"></a>
+
+
+
+	<div class="swiper-container">
+
+
+
+		<div class="swiper-wrapper" >
+
+
+
+<!--{section name=loop loop=$contact_list}-->
+
+
+
+			<!-- <div class="swiper-slide"> -->
+
+
+
+				<a href="<!--{$contact_list[loop].link}-->"><img src="<!--{$root}-->/upload/system/<!--{$contact_list[loop].pic}-->" style='width: 100%'></a>
+
+
+
+			<!-- </div> -->
+
+
+
+<!--{/section}-->
+
+
+
+		</div>
+
+
+
+		<div class="swiper-pagination pagination bannerpagination"></div>
+
+
+
+	</div>
+
+
+
+</div>
+
+
+
+<!--{if !$smarty.get.hide}-->
+
+<div data-v-2a84ec57="" class="slider-wrapper">
+
+	<div data-v-d41fdb46="" data-v-2a84ec57="" class="slider slider-nav">
+
+		<div data-v-d41fdb46="" class="slider-group" style=" transition-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); transition-duration: 0ms; transform: translate(0px, 0px) scale(1) translateZ(0px);">
+
+			<div data-v-2a84ec57="" data-v-d41fdb46="" class=" slider-item" style="pointer-events: auto;">
+
+				<ul data-v-2a84ec57="" data-v-d41fdb46="" class="nav">
+
+					<li data-v-2a84ec57="" data-v-d41fdb46="" class="nav-li">
+
+						<a data-v-2a84ec57="" href="<!--{$root}-->/index.php?hide=1" class="nav-a" data-v-d41fdb46="">
+
+							<div data-v-2a84ec57="" class="img-wrapper">
+
+								<img data-v-2a84ec57="" src="<!--{$root}-->/images/inco1.png" alt="" class="nav-img">
+
+						</div> <span data-v-2a84ec57="" class="nav-text">手机靓号</span></a> <!---->
+
+					</li>
+
+					
+
+<!--{section name=loop loop=$product_dir max=8}-->
+
+					<li data-v-2a84ec57="" data-v-d41fdb46="" class="nav-li">
+
+						<a data-v-2a84ec57="" href="<!--{$product_dir[loop].route}-->" class="nav-a" data-v-d41fdb46="">
+
+							<div data-v-2a84ec57="" class="img-wrapper">
+
+								<img data-v-2a84ec57="" src="<!--{$product_dir[loop].pic}-->" alt="" class="nav-img">
+
+							</div> 
+
+							<span data-v-2a84ec57="" class="nav-text"><!--{$product_dir[loop].title}--></span></a> <!---->
+
+						</li>
+
+<!--{/section}-->
+
+						
+
+						
+
+						
+
+						
+
+							
+
+							
+
+									
+
+												
+
+												
+
+															
+
+															
+
+<li data-v-2a84ec57="" data-v-d41fdb46="" class="nav-li">
+
+								<a data-v-2a84ec57="" href="<!--{$root}-->/index.php?hide=1"" class="nav-a" data-v-d41fdb46=""><div data-v-2a84ec57="" class="img-wrapper">
+
+									<img data-v-2a84ec57="" src="<!--{$root}-->/images/inco4.jpeg" alt="" class="nav-img">                                    
+
+								</div> 
+
+								<span data-v-2a84ec57="" class="nav-text">风水能量号</span></a> <!---->
+
+							</li>
+
+							
+
+							
+
+							
+
+														</ul></div>
+
+														</div>
+
+														
+
+														</div>
+
+														
+
+</div>
+
+<!--{/if}-->
+
+
+
+<div class="container">
+
+	<!-- 选项卡菜单-->
+
+<ul id="myTab" class="nav nav-tabs" role="tablist">
+
+		<li class="active"><a href="#bulletin" role="tab" data-toggle="tab">精准搜号</a></li>
+
+		<li><a href="#rule" role="tab" data-toggle="tab">任意搜号</a></li>
+
+		<li><a href="#forum" role="tab" data-toggle="tab">末位搜号</a></li>
+
+	</ul>
+
+
+	<!-- 选项卡面板 -->
+
+	<div id="myTabContent" class="tab-content">
+
+		<div class="tab-pane active" id="bulletin">
+
+				<div class="content">
+
+					<p>*请在指定位置上填写数字，无要求的位置可留空</p>
+
+					 <div class="mobile-input">
+
+						 <div class="accurate" id="accurate">
+
+						 <input type="tel" disabled="disabled" maxlength="1" value="1" autocomplete="off" name="d1"> 
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d2">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d3">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d4">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d5">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d6">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d7">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d8">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d9">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d10">
+
+						 <input type="tel" maxlength="1" autocomplete="false" autocorrect="off" autocapitalize="off" spellcheck="false" name="d11">
+
+						 </div></div> <!---->
+						 <!--{if $smarty.get.hide}-->
+						<!--{include file="m/4/common/gongneng.html"}-->
+						
+						<!--{/if}-->
+						  <footer>
+								<input type="button" value="搜索" class="submit btn ajaxbtn" reltab="1">
+
+							  <input type="button" value="重置" class="reset btn" onClick="resets()">
+
+						
+
+						
+					
+
+						</footer></div>
+
+		</div>
+
+		<div class="tab-pane " id="rule">
+
+				<div class="content">
+
+					<p>*11位手机号码任意位置匹配数字搜索</p> 
+
+					<div class="mobile-input">
+
+						<div class="blurry">
+
+							<label style="width: 100%;">
+
+								<div class="input-group">
+
+									<span class="input-group-addon" id="basic-addon1"><img style="width: 20px;" src="<!--{$root}-->/images/timg.jpg" alt=""></span>
+
+									<input name="keyword_1" type="tel" class="form-control from-num"  aria-describedby="basic-addon1" placeholder="请输入喜欢的数字" maxlength="11">
+
+								  </div>
+								  
+								  <!----></label>
+								 <!--{if $smarty.get.hide}-->
+						<!--{include file="m/4/common/gongneng.html"}-->
+						
+						<!--{/if}-->
+								</div></div> <!---->
+								  <footer>
+										<input type="button" value="搜索" class="submit btn ajaxbtn" reltab="2">  
+									<input type="button" value="重置" class="reset1 btn" onClick="resetnum1()">
+
+
+
+							      
+
+								  </footer></div>
+
+		</div>
+
+		<div class="tab-pane " id="forum">
+
+				<div class="content">
+
+						<p>*11位手机号码任意位置匹配数字搜索</p> 
+
+						<div class="mobile-input">
+
+							<div class="blurry">
+
+								<label style="width: 100%;">
+
+									<div class="input-group">
+
+										<span class="input-group-addon" id="basic-addon1"><img style="width: 20px;" src="<!--{$root}-->/images/timg.jpg" alt=""></span>
+
+										<input name="keyword_2" type="tel" class="form-control form-nums"  aria-describedby="basic-addon1" placeholder="请输入喜欢的数字" maxlength="11">
+
+									  </div>
+									  
+									  <!----></label>
+									 <!--{if $smarty.get.hide}-->
+						<!--{include file="m/4/common/gongneng.html"}-->
+						
+						<!--{/if}-->
+									</div></div> <!---->
+									  
+									  <footer>
+
+							
+
+									  <input type="button" value="搜索" class="submit btn ajaxbtn" reltab="3">
+									  <input type="button" value="重置" class="reset2 btn" onClick="resetnum2()" >
+									  
+
+									  </footer></div>
+
+		</div>
+
+	</div>
+
+			
+
+</div>										
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="<!--{$root}-->/m/4/js/jquery.carouFredSel-5.2.3.js" type="text/javascript"></script>
+
+
+<script type="text/javascript">
+
+
+
+    $(function () {
+
+
+
+        $('#inner').carouFredSel({
+
+
+
+            direction: 'up',
+
+
+
+            circular: true,
+
+
+
+            infinite: true,
+
+
+
+            items: 1,
+
+
+
+            align: false,
+
+
+
+            height: 50,
+
+
+
+            auto: true,
+
+
+
+            prev: '.prevs',
+
+
+
+            next: '.nexts',
+
+
+
+            number: 1000,
+
+
+
+            scroll: { 'pauseOnHover': true, 'duration': 1000 }
+
+
+
+        });
+
+
+
+    });  
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+<!--{if !$smarty.get.hide}-->
+<div class="proClass" id="proClass1">
+
+
+
+    <div class="proClassTab" id="proClassTabList0" style="display:block;">
+
+
+
+        <ul id="navs-header">
+
+
+
+		 <li class="li1" style="border-left:#ccc solid 0px;"><span id="title_company">运营商</span><img style="width: 2.5vw" src="<!--{$root}-->/m/4/img/down.png" /></li>
+
+
+
+		 <li class="li2" style="border-left:#ccc solid 0px;"><span id="title_province">归属地</span><img style="width: 2.5vw" src="<!--{$root}-->/m/4/img/down.png" /></li>
+
+
+
+		 <li class="li3" style="border-left:#ccc solid 0px;"><span id="title_patten">规律</span><img style="width: 2.5vw" src="<!--{$root}-->/m/4/img/down.png" /></li>
+
+
+
+		 <li class="li4" style="border-left:#ccc solid 0px;"><span>更多</span><img style="width: 2.5vw" src="<!--{$root}-->/m/4/img/down.png" /></li>
+
+
+
+		 <li class="li5" style="border-left:#ccc solid 0px;"><span>排序</span><img style="width: 2.5vw"  src="<!--{$root}-->/m/4/img/sort.png" /></li>
+
+
+
+<!--{section name=loop loop=$extend_list_none max=2}-->
+
+
+
+
+
+
+
+		<li>
+
+
+
+<!--{if $extend_list_none[loop].thisvalue}-->
+
+
+
+<font color='#ff2a06'><!--{$extend_list_none[loop].thisvalue}--></font>
+
+
+
+<!--{else}-->
+
+
+
+<!--{$extend_list_none[loop].value}-->
+
+
+
+<!--{/if}-->
+
+
+
+<img src="<!--{$root}-->/m/4/img/jiantou2.png" /></li>
+
+
+
+<!--{/section}-->
+
+
+
+		<div class="clearfix"></div></ul>
+
+
+
+        <div class="clearfix"></div>
+
+
+
+    </div>
+
+
+
+    <div class="proClassTabListConment" style="display:none; height: 100% !important;">
+
+
+
+	
+
+
+
+<div class="proClassTabListCount" id="proClassTabList1">
+
+
+
+<div class="proClassTabConment" id="proClassTabConment0"  style="display:none;">
+
+
+
+<a href="javascript:;;" rel="company" relvalue="" class="seachTj ajaxbtn" tofix="title_company" totitle="运营商"><!--{$lang.all}--></a>
+
+
+
+<a href="javascript:;;" rel="company" relvalue="移动" class="seachTj ajaxbtn" tofix="title_company">移动</a>
+
+
+
+<a href="javascript:;;" rel="company" relvalue="联通" class="seachTj ajaxbtn" tofix="title_company">联通</a>
+
+
+
+<a href="javascript:;;" rel="company" relvalue="电信" class="seachTj ajaxbtn" tofix="title_company">电信</a>
+
+
+
+<a href="javascript:;;" rel="company" relvalue="虚商" class="seachTj ajaxbtn" tofix="title_company">虚商</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="proClassTabConment" id="proClassTabConment1"  style="display:none;">
+
+
+
+<div class="row">
+
+
+
+ <div class="col-xs-10 lrconment" id="province">
+
+
+
+<a href="javascript:;;" rel="province" relvalue="" class="seachTj"><!--{$lang.all}--></a>
+
+
+
+ </div>
+
+
+
+ <div class="col-xs-10 lrconment" id="City">
+
+
+
+ </div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="proClassTabConment" id="proClassTabConment2"  style="display:none;">
+
+
+
+<div class="row">
+
+
+
+ <div class="col-xs-10 lrconment">
+
+
+
+    <a href="javascript:;;" rel="partten_fix" relvalue="0" class="seachTj ajaxbtnonly">任意位置</a>
+
+
+
+	<a href="javascript:;;" rel="partten_fix" relvalue="1" class="seachTj ajaxbtnonly">中间规律</a>
+
+
+
+	<a href="javascript:;;" rel="partten_fix" relvalue="2" class="seachTj ajaxbtnonly">尾数规律</a>
+
+
+
+ </div>
+
+
+
+ <div class="col-xs-10 lrconment">
+
+
+
+ <a href="javascript:;;" rel="partten" relvalue="" class="seachTj ajaxbtn" tofix="title_patten" totitle="规律"><!--{$lang.all}--></a>
+
+
+
+ <a class="seachTj ajaxbtn" rel="partten" relvalue="AAA" tofix="title_patten">AAA</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAA" tofix="title_patten">AAAA</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAAA" tofix="title_patten">AAAAA</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABCD" tofix="title_patten">ABCD</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABCDE" tofix="title_patten">ABCDE</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABCDEF" tofix="title_patten">ABCDEF</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AABB" tofix="title_patten">AABB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AABBCC" tofix="title_patten">AABBCC</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAABBB" tofix="title_patten">AAABBB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAABBBB" tofix="title_patten">AAAABBBB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABAB" tofix="title_patten">ABAB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABABAB" tofix="title_patten">ABABAB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABCABC" tofix="title_patten">ABCABC</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABCDABCD" tofix="title_patten">ABCDABCD</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAAB" tofix="title_patten">AAAAB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AA" tofix="title_patten">AA</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABC" tofix="title_patten">ABC</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AABBB" tofix="title_patten">AABBB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AABBBB" tofix="title_patten">AABBBB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAABBBB" tofix="title_patten">AAABBBB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AABBBBB" tofix="title_patten">AABBBBB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AABBCCCC" tofix="title_patten">AABBCCCC</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABABCCCC" tofix="title_patten">ABABCCCC</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAABBBCCC" tofix="title_patten">AAABBBCCC</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABABCCC" tofix="title_patten">ABABCCC</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AABBCCC" tofix="title_patten">AABBCCC</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABCDDD" tofix="title_patten">ABCDDD</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABBBCDDD" tofix="title_patten">ABBBCDDD</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AABBCCDD" tofix="title_patten">AABBCCDD</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAAABB" tofix="title_patten">AAAAABB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAABB" tofix="title_patten">AAAABB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAABAAAB" tofix="title_patten">AAABAAAB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAAAAB" tofix="title_patten">AAAAAAB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAAAB" tofix="title_patten">AAAAAB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="AAAB" tofix="title_patten">AAAB</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABACADAE" tofix="title_patten">ABACADAE</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="BACADAEA" tofix="title_patten">BACADAEA</a>
+
+
+
+	<a class="seachTj ajaxbtn" rel="partten" relvalue="ABABABAB" tofix="title_patten">ABABABAB</a>
+
+
+
+ </div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="proClassTabConment" id="proClassTabConment3"  style="display:none;">
+
+	<div class="container mores">
+
+			<h4>价格</h4>
+
+			<div class="more" style="border-bottom: 1px solid #eee;">
+
+					<div class="more-content1">
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="1" relstop=1>100以下</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="2" relstop=1>100-200</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="3" relstop=1>200-300</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="4" relstop=1>300-500</a></p></div>
+
+					</div>
+
+					<div class="more-content1">
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="5" relstop=1>500-1000</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="6" relstop=1>1000-2000</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="7" relstop=1>2000-5000</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="8" relstop=1>5000-1万</a></p></div>
+
+					</div>
+
+					<div class="more-content1">
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="9" relstop=1>1万-2万</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="10" relstop=1>2万-3万</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="11" relstop=1>3万-5万</a></p></div>
+
+						<div class="item-list"><p><a class="ajaxbtn" rel="price" relvalue="12" relstop=1>5万以上</a></p></div>
+
+					</div>
+
+				</div>
+
+				<h4>偏好</h4>
+
+				<div class="more" style="border-bottom: 1px solid #eee;">
+
+						<div class="more-content2">
+
+							<div class="item-list"><p><a class="ajaxbtn" rel="nolike[3]" relvalue="1" relstop=1>不含3</a></p></div>
+
+							<div class="item-list"><p><a class="ajaxbtn" rel="nolike[4]" relvalue="1" relstop=1>不含4</a></p></div>
+
+							<div class="item-list" style="flex: 2"><p><input name="unlikenum" size="1" maxlength="1" style="height: 7.733vw;line-height: 7.733vw;" type="text" class="form-control" placeholder="输入不想要的数字" ></p></div>
+
+						</div>
+
+						<div class="more-content2">
+
+							<div class="item-list"><p><a class="ajaxbtn" rel="nolike[7]" relvalue="1" relstop=1>不含7</a></p></div>
+
+							<div class="item-list"><p><a class="ajaxbtn" rel="nolike[best]" relvalue="1" relstop=1>风水号</a></p></div>
+
+							<div class="item-list" style="flex: 2"></div>
+
+						</div>
+
+					</div>
+
+				<div class="btns" style="text-align: center; margin: 0 auto; margin-bottom: 20px;">
+
+					
+
+					<a class="btn confirm ajaxbtn ignore" rel="1" relvalue="1" relstop="0" />确定</a>
+					<a id="resetmore" class="btn reset ignore" />重置</a>
+				</div>	
+
+
+
+	</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="proClassTabConment" id="proClassTabConment4"  style="display:none; height: auto !important;">
+
+
+
+
+
+<a class="seachTj ajaxbtn" rel="orderby" relvalue="">默认排序</a>
+
+<a class="seachTj ajaxbtn" rel="orderby" relvalue="1">价格从高到低</a>
+
+<a class="seachTj ajaxbtn" rel="orderby" relvalue="2">价格从低到高</a>
+
+<a class="seachTj ajaxbtn" rel="orderby" relvalue="3">按更新时间</a>
+
+			
+
+			
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+
+
+
+		
+
+
+
+		
+
+
+
+		
+
+
+
+		
+
+
+
+    </div>
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+
+    <div class="proClassTabListConment1" style="display:none;">
+
+
+
+        <div id="layout_pop">
+
+
+
+        <div class="proClassTabListCount1">
+
+
+
+            <div class="slide-head"><div class="lt"><img src="<!--{$root}-->/m/4/img/yyhy-01.png" /></div><div class="ctr"><!--{$lang.select}--></div><div class="rt"><!--{$lang.yes}--></div></div>
+
+
+
+            <div class="item-cont">
+
+
+
+			  
+
+
+
+			    <ul class="item-li" id="attr-item-li" style="top: 0px;">
+
+
+
+<li id="item_lanmu" data-key="lanmu0" data-val=""><span><!--{$lang.servicer}--></span>
+
+
+
+<label><img src="<!--{$root}-->/m/4/img/yyhy-02.png" /></label><small>
+
+
+
+<!--{if $plist[loop].id==$thisid or $plist[loop].id==$minfo.did}--><!--{assign var="selectname" value="<font color='#ff2a06'>"|cat:$plist[loop].title|cat:"</font>"}--><!--{/if}-->
+
+
+
+<!--{$selectname|default:$lang.noneset}--></small></li>
+
+
+
+<!--{foreach from=$extend_list_array item=newview name=foo}-->
+
+
+
+<!--{if $newview.automa==1}-->
+
+
+
+					<li id="item_lanmu" data-key="lanmu<!--{$newview.id}-->" data-val=""><span><!--{$newview.value}--></span>
+
+
+
+<!--{assign var="source" value="exid["|cat:$newview.id|cat:"]="|cat:$newview.thisvalue}-->
+
+
+
+<!--{assign var="target" value="exid["|cat:$newview.id|cat:"]="}-->
+
+
+
+<label ><img src="<!--{$root}-->/m/4/img/yyhy-02.png" /></label><small><!--{$newview.thisvalue|default:$lang.noneset}--></small></li>
+
+
+
+<!--{/if}-->
+
+
+
+<!--{/foreach}-->  
+
+
+
+				</ul>
+
+
+
+
+
+
+
+			    <div class="btnBox">
+
+
+
+				    <div class="clear-val"><!--{$lang.clearsec}--></div>
+
+
+
+				    <div class="rt"><a href="<!--{$artvaluetop.route}-->"><!--{$lang.yes}--></a></div>
+
+
+
+			    </div>
+
+
+
+		    </div>
+
+
+
+        </div>
+
+
+
+        <div class="proClassTabListCount2" style="display: none;">
+
+
+
+		    <div class="slide-head">
+
+
+
+			    <div class="lt2"><img src="<!--{$root}-->/m/4/img/yyhy-01.png" /></div>
+
+
+
+			    <div class="ctr2"><!--{$lang.selecter}--></div>
+
+
+
+			    <div class="rt2"></div>
+
+
+
+		    </div>
+
+
+
+		    <div class="item-cont">
+
+
+
+			    <ul class="item-li item-li2" id="attr_lanmu0" style="display: none;">
+
+
+
+			        <li data-key="-1"><span><a href="<!--{$top.route}-->?<!--{$iturl}-->"><!--{$lang.all}--></a></span></li>
+
+
+
+<!--{section name=loop loop=$plist}--><li data-key="2" class=""><span><a href="<!--{$plist[loop].route}-->?<!--{$iturl}-->"><!--{$plist[loop].title}--></a></span></li><!--{/section}-->
+
+
+
+                    
+
+
+
+			    </ul>
+
+
+
+<!--{foreach from=$extend_list_array item=newview name=foo}-->
+
+
+
+<!--{if $newview.automa==1}-->
+
+
+
+			   <ul class="item-li item-li2" id="attr_lanmu<!--{$newview.id}-->" style="display: none;">
+
+
+
+<!--{assign var="source" value="exid["|cat:$newview.id|cat:"]="|cat:$newview.thisvalue}-->
+
+
+
+<!--{assign var="target" value="exid["|cat:$newview.id|cat:"]="}-->
+
+
+
+			        <li data-key="-1"><span><a href="?<!--{$iturl|replace:$source:$target}-->"><!--{$lang.all}--></a></span></li>
+
+
+
+
+
+
+
+<!--{insert assign="artvalued" name="getlist" type="extend" pid=$newview.id}-->
+
+
+
+<!--{foreach from=$artvalued item=newviewd name=foo}-->
+
+
+
+<!--{assign var="source" value="exid["|cat:$newview.id|cat:"]="|cat:$newview.thisvalue}-->
+
+
+
+<!--{assign var="target" value="exid["|cat:$newview.id|cat:"]="|cat:$newviewd.value}-->
+
+
+
+<li data-key="<!--{$newviewd.value}-->" class=""><span><a href="?<!--{$iturl|replace:$source:$target}-->"><!--{$newviewd.value}--></a></span></li>
+
+
+
+<!--{/foreach}-->
+
+
+
+</ul>
+
+
+
+<!--{/if}-->
+
+
+
+<!--{/foreach}-->  
+
+
+
+				
+
+
+
+		    </div>
+
+
+
+	    </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+</div>
+<!--{/if}-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="layui-table" lay-even="" lay-skin="nob">
+
+
+
+            <colgroup>
+
+
+
+              <col width="35%">
+
+
+
+              <col width="25%">
+
+
+
+              <col width="17%">
+
+
+
+              <col>
+
+
+
+            </colgroup>
+
+
+
+            <thead>
+
+
+
+            </thead>
+
+
+
+            <tbody id="addtable" align="center"></tbody>
+
+
+
+          </table> 
+
+
+
+<div id="LAY-page"></div>
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+
+
+
+
+
+<!--{include file="m/4/common/bottom.html"}-->
+
+
+
+</body>
+
+
+
+</html>
+
+
+
+<style>
+
+	.proClass {
+
+    position: relative;
+
+}
+
+.proClassTabConment
+
+{
+
+	margin-top: 0;
+
+}
+
+.Center
+
+{
+
+	padding-bottom: 0em;
+
+}
+
+ .slider-wrapper[data-v-2a84ec57] {
+
+    -webkit-box-shadow: 0 0 2.133vw 1.067vw hsla(330,2%,76%,.08);
+
+    -webkit-box-sizing: border-box;
+
+    background: #fff;
+
+    border-radius: .667vw;
+
+    box-shadow: 0 0 2.133vw 1.067vw hsla(330,2%,76%,.08);
+
+    box-sizing: border-box;
+
+    margin-bottom: 3.2vw;
+
+    margin-left: 1.867vw;
+
+    padding-top: 2.8vw;
+
+    width: 96.133vw;
+
+}
+
+ .slider-wrapper .slider-nav[data-v-2a84ec57] {
+
+    max-height: 46.8vw;
+
+}
+
+.slider .slider-group[data-v-d41fdb46], .slider[data-v-d41fdb46] {
+
+    overflow: hidden;
+
+    position: relative;
+
+}
+
+.slider-wrapper .slider-nav .nav[data-v-2a84ec57] {
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+ .slider-wrapper .slider-nav .nav-li[data-v-2a84ec57] {
+
+    float: left;
+
+    height: 21.467vw;
+
+    list-style: none;
+
+    text-align: center;
+
+    width: 20%;
+
+}
+
+ .slider-wrapper .slider-nav .nav-li .nav-a[data-v-2a84ec57] {
+
+    text-decoration: none;
+
+}
+
+.slider-wrapper .slider-nav .nav-li .nav-a .img-wrapper[data-v-2a84ec57] {
+
+    border-radius: 50%;
+
+    height: 11.333vw;
+
+    margin: auto auto 2vw;
+
+    width: 11.333vw;
+
+}
+
+ .slider-wrapper .slider-nav .nav-li .nav-a .img-wrapper .nav-img[data-v-2a84ec57] {
+
+    height: 100%;
+
+    width: 100%;
+
+}
+
+ .slider-wrapper .slider-nav .nav-li .nav-a .nav-text[data-v-2a84ec57] {
+
+    color: #403f3f;
+
+    font-size: 3.733vw !important;
+
+}
+
+.nav-tabs > li
+
+{
+
+	width: 33%;
+
+	text-align: center;
+
+	background: #eee;
+
+	
+
+}
+
+.nav-tabs > li > a
+
+{
+
+	font-size: 3.733vw !important;
+
+    height: 100% !important;
+
+    letter-spacing: .04em !important;
+
+	line-height: 10.667vw !important;
+
+	border: none !important;
+
+}
+
+.nav-tabs
+
+{
+
+	border: none !important;
+
+}
+
+.nav-tabs > li > a
+
+{
+
+	margin-right: 0;
+
+}
+
+.content
+
+{
+
+	min-height: auto;
+
+}
+
+.content p {
+
+    color: #767676;
+
+    font-size: 3.467vw;
+
+    padding: 0 4.533vw;
+
+}
+
+.mobile-input {
+
+	margin-top: 4.267vw;
+
+	margin-bottom: 4.267vw;
+
+}
+
+.mobile-input .accurate {
+
+    -ms-flex-pack: distribute;
+
+    display: -ms-flexbox;
+
+    display: flex;
+
+    justify-content: space-around;
+
+}
+
+.mobile-input .accurate input {
+
+    border: 1px solid rgba(229,76,63,.26);
+
+    border-radius: .533vw;
+
+    color: #403f3f;
+
+    font-size: 5.333vw;
+
+    height: 7.733vw;
+
+    text-align: center;
+
+    width: 7%;
+
+}
+
+.content footer
+
+{
+
+	text-align: center;
+
+}
+
+.content footer .reset {
+
+    background: #eee;
+
+	color: #403f3f;
+
+}
+
+.content footer input {
+
+    border-radius: .667vw;
+
+	height: 8.533vw;
+	
+	color: #403f3f;
+
+    letter-spacing: .04em;
+
+    line-height: 16px;
+
+    text-align: center;
+
+	width: 38.8vw;
+
+	font-size: 3.733vw !important;
+
+	background-color: #DDDDDD !important;
+
+}
+
+.content footer .submit {
+
+    background: #FF4200;
+
+    color: #fff;
+
+	background-image: linear-gradient(to right,#ff9000 0,#ff5000 100%);
+
+	background-repeat: repeat-x;
+
+	border: none;
+}
+
+.more .more-content1,.more .more-content2
+
+{
+
+	display: flex;
+
+}
+
+.mores h4
+
+{
+
+	color: #767676;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+	line-height: 9.333vw;
+
+}
+
+.more .more-content1 .item-list
+
+{
+
+	flex: 1;
+
+}
+
+.more .more-content1 .item-list p
+
+{
+
+	width: 80%;
+
+	background-color: #eee;
+
+	text-align: center;
+
+	color: #767676;
+
+    font-size: 3.733vw !important;
+
+    font-weight: 500;
+
+    height: 7.733vw;
+
+    line-height: 7.733vw;
+
+    margin-bottom: 2.8vw;
+
+}
+
+
+
+.more .more-content2 .item-list
+
+{
+
+	flex: 1;
+
+}
+
+.more .more-content2 .item-list p
+
+{
+
+	width: 80%;
+
+	background-color: #eee;
+
+	text-align: center;
+
+	color: #767676;
+
+    font-size: 3.2vw;
+
+    font-weight: 500;
+
+	height: 7.733vw;
+
+    line-height: 7.733vw;
+
+	margin-bottom: 2.8vw;
+
+}
+
+.btns .reset,.btns .confirm
+
+{
+
+	background: #eee;
+
+    color: #403f3f;
+
+	border-radius: .667vw;
+
+    font-size: 4vw;
+
+    height: 8.533vw;
+
+    line-height: 6.533vw;
+
+    margin: 5.6vw 2.933vw 0;
+
+    text-align: center;
+
+    width: 38.8vw;
+
+}
+
+.btns .confirm
+
+{
+
+	background: #FF4200;
+
+	color: #fff;
+
+	background-image: linear-gradient(to right,#ff9000 0,#ff5000 100%);
+
+	background-repeat: repeat-x;
+
+    border: none;
+
+}
+
+.proClassTab ul li
+
+{
+
+	width: 20%;
+
+}
+
+#proClassTabConment4 ul li
+
+{
+
+	display: block !important;
+
+	border-bottom: 1px solid #eee;
+
+    color: #767676;
+
+	text-align: left;
+
+	padding-left: 3vw;
+
+	font-size: 3.467vw;
+
+    font-weight: 500;
+
+    height: 9.333vw;
+
+    line-height: 9.333vw;
+
+}
+
+.proClassTab ul li
+
+{
+
+	height: 9.333vw;
+
+	line-height: 9.333vw;
+
+	color: #767676;
+
+}
+
+.proClassTabConment
+
+{
+
+	padding-bottom: 0;
+
+}
+
+#addtable *
+
+{
+
+	font-size: 3.733vw !important;
+
+}
+
+.proClassTab ul li
+
+{
+
+	font-size: 3.733vw !important;
+
+}
+
+.seachTj
+
+{
+
+	height: 9.333vw;
+
+	line-height: 9.333vw;
+
+	color: #767676;
+
+	padding-left: 0vw;
+
+}
+.city1 .seachTj
+{
+	padding-left: 4vw;
+}
+.form-control
+
+{
+
+	padding: 6px 8px !important; 
+
+}
+
+.active
+{
+  color: #FF4200;
+}
+.active-bg
+{
+	background-color: #FF4200;
+}
+.active-col
+{
+	color: #ffffff;
+}
+.active-border
+{
+	border-top: 1px solid #eeeeee;
+	border-bottom: 1px solid #eeeeee;
+}
+.none
+{
+	display: none;
+}
+.block
+{
+	display: block;
+}
+.filter {
+    font-size: 0;
+    margin-top: 5.333vw;
+    padding: 0 2vw;
+}
+.filter>div {
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    font-size: 2.933vw;
+    min-height: 7.333vw;
+    padding: 2.133vw 0;
+    width: 50%;
+}
+.filter .long {
+    width: 100%;
+}
+label {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 0px;
+    font-weight: normal;
+}
+input[type="radio" i], input[type="checkbox" i] {
+    background-color: initial;
+    cursor: default;
+    margin: 3px 0.5ex;
+    padding: initial;
+    border: initial;
+}
+.filterRadio>div:not(:first-of-type) {
+    border-left: 1px solid #e5e5e5;
+}
+.filter>div>span {
+    height: 7.333vw;
+    line-height: 7.333vw;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 13.333vw;
+}
+.filter>div>div {
+    -ms-flex: 1;
+    flex: 1;
+    width: 0;
+}
+.filterRadio {
+    -webkit-box-sizing: border-box;
+    border: 1px solid #e5e5e5;
+    box-sizing: border-box;
+    display: -ms-flexbox;
+    display: flex;
+    height: 7.333vw;
+    line-height: 7.333vw;
+}
+.filterRadio>div {
+    -ms-flex: 1;
+    flex: 1;
+    text-align: center;
+}
+.layui-form-select .layui-edge
+{
+	margin-top: -1vw;
+}
+.layui-form-checkbox[lay-skin=primary] span
+{
+	padding-right: 0;
+	margin-left: -2vw;
+	line-height: 4vw;
+}
+.layui-form-checkbox[lay-skin=primary] i
+{
+	width: 4vw;
+	height: 4vw;
+	line-height: 4vw;
+}
+
+.layui-form-checkbox[lay-skin=primary]
+{
+	margin-right: 1vw;
+}
+.layui-form-checked[lay-skin=primary] i {
+    border-color: #FF4200!important;
+    background-color: #FF4200;
+    color: #fff;
+}
+.layui-form-checkbox[lay-skin=primary]:hover i
+{
+	border-color: #FF4200;
+}
+.lr-list1 .seachTj,.lr-list2 .seachTj
+{
+	border: transparent;
+}
+.diqu .seachTj
+{
+	border: transparent;
+}
+#proClass1 .seachTj
+{
+	padding-left: 3vw;
+}
+@media (min-width: 320px) and (max-width: 415px)
+{
+	.pianhao
+	{
+		width: 13.333vw !important;
+	}
+}
+@media (min-width: 768px) and (max-width: 1024px)
+{
+	.layui-form-checkbox[lay-skin=primary] span
+	{
+		margin-left: 4vw !important;
+	}
+}
+</style>
+
+
+
+<script>
+$(document).on('touchmove',function(e){
+ 					e.preventDefault();
+ 				});
+var oUl = document.getElementById('proClassTabList0');
+
+// var oLi = oUl.getElementsByTagName('li');
+
+
+
+var oAccurate = document.getElementById('accurate');
+
+var oInput = oAccurate.getElementsByTagName('input');
+
+	function resets() {
+
+		for (var i=0;i<oInput.length;i++)
+
+		{
+
+			oInput[i].value = '';
+
+			oInput[0].value = 1;
+			
+		}
+		
+	}
+	$(function(){
+		$('.reset,.reset1,.reset2').click(function(){
+			$('.filterRadio div .label-list').removeClass('active-col active-bg');
+			$('.diqu1').val('不限地区');
+			$('.prices1').val('不限');
+			$('.guilv1').val('不限');
+			$('.sorts1').val('排序方式');
+			$('.layui-form-checkbox').removeClass('layui-form-checked');
+		})
+	})
+
+
+var fromnum = document.getElementsByClassName('from-num');
+
+var fromnums = document.getElementsByClassName('form-nums');
+
+	function resetnum1 (){
+
+		fromnum[0].value = '';
+
+	}
+
+
+
+	function resetnum2 (){
+
+		fromnums[0].value = '';
+
+	}
+
+
+
+		$('.li5').click(function(){
+
+			$('#proClassTabConment4').css('display','block');
+
+		})
+
+		$('.more .more-content1 .item-list p a').click(function(){
+
+			// $('.more .more-content1 .item-list p a').css('color','');
+      // $(this).css('color','#FF4200');
+      if($(this).hasClass('active'))
+      {
+          $(this).removeClass('active');
+      }
+      else
+      {
+        $(this).addClass('active');
+      }
+      
+
+		})
+
+		$('.more .more-content2 .item-list p a').click(function(){
+
+			// $('.more .more-content2 .item-list p a').css('color','');
+
+      // $(this).css('color','#FF4200');	
+      if($(this).hasClass('active'))
+      {
+          $(this).removeClass('active');
+      }
+      else
+      {
+        $(this).addClass('active');
+      }
+      
+
+		})
+
+		$('#proClassTabConment4 ul li').click(function(){
+
+			$('#proClassTabConment4 ul li').css('color','');
+
+			$(this).css('color','#FF4200');	
+
+		})
+
+		$('#proClassTabConment4 ul li').click(function(){
+
+			$('#proClassTabConment4').css('display','none');
+
+			$('.proClassTabListConment').css('display','none');
+
+		})
+
+    $('#resetmore').click(function(){
+      $('.more .more-content1 .item-list p a').removeClass('active');
+      $('.more .more-content2 .item-list p a').removeClass('active');
+    });
+
+	//选项卡号码 
+
+           $('.accurate input').on('keyup', function(event) {
+
+				if ($(this).val() != ''){    
+
+					// 如果不为空
+
+					$(this).next('input').focus();                    
+
+				}            
+
+			});
+
+
+
+			$('.accurate input').on('keydown', function(event) {
+
+				var evt =  event || window.event;
+
+
+
+				if ($(this).val() == '' && evt.keyCode == 8){
+
+					// 如果为空且按下退回键
+
+					$(this).prev('input').focus();                    
+
+				}                
+
+			});
+
+    
+
+</script>
+<script>
+
+
+		$(function(){
+			// 选择运营商
+			$('.filterRadio div label').click(function(){		
+				if($(this).hasClass('active-bg active-col'))
+				{
+					
+					$(this).removeClass('active-bg active-col');
+				}
+				else
+				{
+					$('.filterRadio div label').removeClass('active-bg active-col');
+					$(this).addClass('active-bg active-col');
+				}
+			});
+		})
+		$(function(){
+			// 规律
+			$('.guilv .lr-list1 a').click(function(){
+			
+				if($(this).hasClass('active'))
+				{
+					
+					$(this).removeClass('active');
+				}
+				
+				else
+				{
+					$('.guilv .lr-list1 a').removeClass('active');
+					$(this).addClass('active');
+				}
+			});
+			$('.guilv .lr-list2 a').click(function(){
+				
+				if($(this).hasClass('active'))
+				{
+					
+					$(this).removeClass('active');
+				}
+				
+				else
+				{
+					$('.guilv .lr-list2 a').removeClass('active');
+					$(this).addClass('active');
+				}
+			});
+			$('.marks .cancel').click(function(){
+				$('body').css('position','static');
+				$('.gl-op,.marks').css('display','');
+				if($('.gl-op, .marks').hasClass('none') || $('.gl-op,.marks').hasClass('block') )
+				{
+					$('.gl-op,.marks').removeClass('none block');
+					$('.gl-op,.marks').addClass('none')
+				}
+				else
+				{
+					return;	
+				}
+			})
+
+			$('.guilv1').click(function(){
+				$('body').css('position','fixed');
+				$('.gl-op,.marks').css('display','block');
+				if($('.gl-op,.marks').hasClass('block'))
+				{
+					$('.gl-op,.marks').removeClass('block');
+				}
+				else
+				{	
+					$('.gl-op,.marks').addClass('block');
+				}	
+			});
+			$('.guilv .lr-list2 a').click(function(){
+				var liItem = $(this).text();
+				$('.more-btn .btn-right .confirm').click(function(){
+					$('.guilv1').val('');
+					 $('.guilv1').val(liItem);
+					
+				});
+			});
+			$('.marks .confirm').click(function(){
+				$('body').css('position','static');
+				$('.gl-op,.marks').css('display','');
+				if($('.gl-op,.marks').hasClass('none') || $('.gl-op,.marks').hasClass('block') )
+				{
+					$('.gl-op,.marks').removeClass('none block');
+					$('.gl-op,.marks').addClass('none')
+				}
+				else
+				{
+					return;	
+				}
+			})
+
+		})
+		
+		$(function(){
+			$('#demo1').click(function(){
+				 $('.gl-op,.marks').css('display','none');
+			})
+		})
+
+
+		// 价格
+		$(function(){
+			$('.prices1').click(function(){
+				$('body').css('position','fixed');
+				$('.gl-op1,.marks1').css('display','');
+				if($('.gl-op1,.marks1').hasClass('block'))
+				{
+					$('.gl-op1,.marks1').removeClass('block');
+				}
+				else
+				{	
+					$('.gl-op1,.marks1').addClass('block');
+				}	
+			});
+			$('.prices ul li').click(function(){
+				var liItem = $(this).text();
+				$('.marks1 .more-btn .btn-right .confirm').click(function(){
+					$('.prices1').val('');
+					 $('.prices1').val(liItem);
+					
+				});
+			});
+		})
+		$(function(){
+		
+			$('.prices ul li').click(function(){
+				if($(this).hasClass('active active-border'))
+				{
+					
+					$(this).removeClass('active active-border');
+				}
+				else
+				{
+					$('.prices ul li').removeClass('active active-border');
+					$(this).addClass('active active-border');
+				}
+			});
+			// 取消
+			$('.marks1 .cancel').click(function(){
+				$('body').css('position','static');
+				$('.gl-op1,.marks1').css('display','');
+				if($('.gl-op1, .marks1').hasClass('none') || $('.gl-op,.marks').hasClass('block') )
+				{
+					$('.gl-op1,.marks1').removeClass('none block');
+					$('.gl-op1,.marks1').addClass('none')
+				}
+				else
+				{
+					return;	
+				}
+			});
+			// 确认
+			$('.marks1 .confirm').click(function(){
+				$('body').css('position','static');
+				$('.gl-op1,.marks1').css('display','');
+				if($('.gl-op1,.marks1').hasClass('none') || $('.gl-op,.marks').hasClass('block') )
+				{
+					$('.gl-op1,.marks1').removeClass('none block');
+					$('.gl-op1,.marks1').addClass('none')
+				}
+				else
+				{
+					return;	
+				}
+			})
+		})
+
+
+		// 排序
+		$(function(){
+			$('.sorts1').click(function(){
+				$('body').css('position','fixed');
+				$('.gl-op2,.marks2').css('display','');
+				if($('.gl-op2,.marks2').hasClass('block'))
+				{
+					$('.gl-op2,.marks2').removeClass('block');
+				}
+				else
+				{	
+					$('.gl-op2,.marks2').addClass('block');
+				}	
+			});
+			$('.sorts ul li').click(function(){
+				var liItem = $(this).text();
+				$('.marks2 .more-btn .btn-right .confirm').click(function(){
+					$('.sorts1').val('');
+					 $('.sorts1').val(liItem);
+					
+				});
+			});
+		})
+		$(function(){
+		
+			$('.sorts ul li').click(function(){
+				if($(this).hasClass('active active-border'))
+				{
+					
+					$(this).removeClass('active active-border');
+				}
+				else
+				{
+					$('.sorts ul li').removeClass('active active-border');
+					$(this).addClass('active active-border');
+				}
+			});
+			// 取消
+			$('.marks2 .cancel').click(function(){
+				$('body').css('position','static');
+				$('.gl-op2,.marks2').css('display','');
+				if($('.gl-op2, .marks2').hasClass('none') || $('.gl-op,.marks').hasClass('block') )
+				{
+					$('.gl-op2,.marks2').removeClass('none block');
+					$('.gl-op2,.marks2').addClass('none')
+				}
+				else
+				{
+					return;	
+				}
+			});
+			// 确认
+			$('.marks2 .confirm').click(function(){
+				$('body').css('position','static');
+				$('.gl-op2,.marks2').css('display','');
+				if($('.gl-op2,.marks2').hasClass('none') || $('.gl-op,.marks').hasClass('block') )
+				{
+					$('.gl-op2,.marks2').removeClass('none block');
+					$('.gl-op2,.marks2').addClass('none')
+				}
+				else
+				{
+					return;	
+				}
+			})
+		})
+
+		// 归属地
+		$(function(){
+			$('.diqu1').click(function(){
+				$('body').css('position','fixed');
+				$('.gl-op5,.marks5').css('display','');
+				if($('.gl-op5,.marks5').hasClass('block'))
+				{
+					$('.gl-op5,.marks5').removeClass('block');
+				}
+				else
+				{	
+					$('.gl-op5,.marks5').addClass('block');
+				}	
+			});
+			$('.diqu .city1 a').click(function(){
+				var liItem = $(this).text();
+				$('.marks5 .more-btn .btn-right .confirm').click(function(){
+					$('.diqu1').val('');
+					 $('.diqu1').val(liItem);
+				});
+			});
+			$('.diqu .city1 a').click(function(){
+				if($(this).hasClass('active active-border'))
+				{
+					
+					$(this).removeClass('active active-border');
+				}
+				else
+				{
+					$('.diqu .city1 a').removeClass('active active-border');
+					$(this).addClass('active active-border');
+				}
+			});
+			// 取消
+			$('.marks5 .cancel').click(function(){
+				$('body').css('position','static');
+				$('.gl-op5,.marks5').css('display','');
+				if($('.gl-op5, .marks5').hasClass('none') || $('.gl-op,.marks').hasClass('block') )
+				{
+					$('.gl-op5,.marks5').removeClass('none block');
+					$('.gl-op5,.marks5').addClass('none')
+				}
+				else
+				{
+					return;	
+				}
+			});
+			// 确认
+			$('.marks5 .confirm').click(function(){
+				$('body').css('position','static');
+				$('.gl-op5,.marks5').css('display','');
+				if($('.gl-op5,.marks5').hasClass('none') || $('.gl-op,.marks').hasClass('block') )
+				{
+					$('.gl-op5,.marks5').removeClass('none block');
+					$('.gl-op5,.marks5').addClass('none')
+				}
+				else
+				{
+					return;	
+				}
+			})
+		})
+
+
+		$(document).on('touchmove',function(e){
+ 			e.preventDefault();
+ 		})
+	</script>
+
+	

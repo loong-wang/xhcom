@@ -1,0 +1,165 @@
+<!-- xuanhao.com Baidu tongji analytics -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?65f0ddf74ad97fc382ce18d55752079e";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+
+
+<div class="topBar">
+
+<div class="topBar_Main">
+
+<span><!--{$subroot.truename|default:$setup.name}--><!--{$weblang.top_welcome}--></span>
+
+<!--{$weblang.top_welcome_more}-->
+
+</div>
+
+</div>
+
+<div id="header">
+
+<div id="logo"><a href="<!--{$root}-->/index.php"><img src="<!--{$root}-->/webse/uploads/images/log.png" alt="<!--{$subroot.truename|default:$setup.name}-->" /></a></div>
+
+<div class="header-city" style="display:block;"><span id="curCity">
+
+<!--{if $shucity}--><!--{$shucity}--><!--{else}-->
+
+<!--{$weblang.top_global}--><!--{/if}--></span><a href="javascript:void(0);" id="changeCity-top" class="changeCity">[<!--{$weblang.top_switch_city}-->]</a></div>
+
+<div class="top-so">
+	<i class="fa fa-search fa-lg"></i>
+<input id="txtKey" class="v-search-box-input" value="" type="text" placeholder="<!--{$weblang.top_put_keywords}-->" autocomplete="off" />
+
+<button type="button" class="v-search-box-button" onclick="search();" ><i class="v-icon"></i><!--{$weblang.top_find_mob}--></button>
+<ul>
+	<li>热门搜索:</li>
+<!--{foreach from=$topsearch name=foo item=newview}-->	
+	<li><a href="<!--{$root}-->/pcmobile.php?<!--{$newview.1}-->"><!--{$newview.0}--></a></li>
+<!--{/foreach}-->
+</ul>
+
+
+</div>
+
+<div class="top-3">
+
+<div class="top-tel"><!--{$weblang.top_global_mobile}--><span><!--{$subroot.mobile|default:$setup.notice_tel}--></span></div>
+
+
+<div class="top-time">
+	<span>工作时间:</span>
+	<span>9:00-23:00</span>
+</div>
+</div>
+
+
+
+</div>
+
+
+
+<div class="nav-container">
+
+<div class="nav">
+
+<div class="nav-cats"  onmouseover="$('#nav-cats-pop').show();" onmouseout="$('#nav-cats-pop').hide();"><!--{$weblang.top_mob_select}-->
+
+<!--{if !$smarty.CONST.HIDETOP}-->
+<div class="searchItem nav-cats-pop"  id="nav-cats-pop">
+
+<table>
+
+
+
+<!--{foreach from=$webpc item=newview name=foo key=keytop}-->
+
+<!--{if $newview.hiden==0}-->
+
+<tr><th><!--{$newview.name}--><!--{if $newview.name}-->：<!--{/if}--></th><td>
+
+<!--{if !$newview.hideall}--><a class='<!--{if $smarty.get.$keytop==''}-->selected<!--{/if}-->'  href='<!--{$newview.url}-->'><!--{$weblang.top_all_select}--></a><!--{/if}-->
+
+ <!--{foreach from=$newview.keyvalue item=newviewed name=fooed key=key}-->
+
+<a class='<!--{if $smarty.get.$keytop!=null and $smarty.get.$keytop==$key}-->selected<!--{/if}-->' href='<!--{$newviewed.topurl}-->'><!--{$newviewed.0}--></a> <!--{/foreach}--></td></tr>
+
+<!--{/if}-->
+
+<!--{/foreach}-->
+
+
+
+
+
+</table>
+
+
+
+</div>
+<!--{/if}-->
+
+</div>
+
+<ul>
+
+<li><a href="<!--{$root}-->/index.php"><!--{$lang.top_home}--></a></li><li class="line"></li>
+
+<li><a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_yd}-->"><!--{$weblang.guide_yd}--><!--{$weblang.guide_lianghao}--></a></li><li class="line"></li>
+
+<li><a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_lt}-->"><!--{$weblang.guide_lt}--><!--{$weblang.guide_lianghao}--></a></li><li class="line"></li>
+
+<li><a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_dx}-->"><!--{$weblang.guide_dx}--><!--{$weblang.guide_lianghao}--></a></li><li class="line"></li>
+
+<li><a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_xs}-->"><!--{$weblang.guide_xs}--><!--{$weblang.guide_lianghao}--></a></li><li class="line"></li>
+
+<li><a href="<!--{$root}-->/pcmobile.php?morefilter=free|">免费号码</a></li><li class="line"></li>
+
+<!--{section name=loop loop=$product_dir}-->
+
+<li><a href="<!--{$product_dir[loop].route}-->"><!--{$product_dir[loop].title}--></a></li><li class="line"></li>
+
+<!--{/section}-->
+
+<li><a href="<!--{$root}-->/porder.php?act=hs"><!--{$weblang.guide_sale}--></a></li><li class="line"></li>
+
+</ul>
+
+</div>
+
+<div class="clear"></div>
+
+</div>
+
+<!--nav end-->
+
+
+
+<script type="text/javascript">
+
+function search()
+
+						{
+
+						    var key=document.getElementById("txtKey").value;
+
+						    if(key=='' || key=='请输入任意数字搜索') 
+
+						    {alert('请输入任意数字搜索');return;}
+
+						    window.location.href = "<!--{$root}-->/pcmobile.php?keyword=" + key;
+
+						}
+
+</script>
+
+
+
+<!--top end--><!--top end-->

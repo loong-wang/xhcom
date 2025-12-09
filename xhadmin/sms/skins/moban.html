@@ -1,0 +1,223 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>巨腾信息科技有限公司管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+</HEAD>
+<BODY >
+
+<div class="col-xs-12 col-lg-10">
+
+<ul class="nav nav-tabs">
+<li <!--{if $act=="list" or $id}-->class="active"<!--{/if}-->><a href="sms.php?model=moban">管理</a></li>
+<!--{if $size<$maxsize}--><li <!--{if $act=="ctrl" and !$id}-->class="active"<!--{/if}-->><a href="sms.php?model=moban&act=ctrl">添加</a></li><!--{/if}-->
+</ul>
+
+
+<div class="alert alert-danger">
+注意事项：<BR />
+1)：长度不要超过450字（汉字，字符，数字等可见符号，都按1个字计算）。单条短信长度为70字，超过70字后，按67字/条分隔成多条，以长短信的方式发送给用户，即用户收到的是一条长短信，但是按多条计费；<br />
+2)：模板类型分为《普通短信》及《营销短信》，请认真进行区别，以免审核被拒绝；<bR />
+3)：营销类短信，会在短信内容后面增加“回T退订”；<br />
+4)：短信模板内容不能含有【】符号；<br />
+5)：不能发送房产、移民、贷款、政治、色情、暴力等违法类短信；<BR />
+6)：模版示例如下，其中{数字}为可自定义的内容，须从1开始连续编号(最多3项)，如{1}、{2}、{3}等；<br />
+7)：如：亲爱的{1}，我司本季度的新品会将于{2}，在{3}举行，欢迎光临参观。<br />
+8)：模板一旦添加成功，即不可修改，建议进行删除并重新添加操作。 
+</div>
+<!--{if $act=="list"}-->
+<div class="input-group clearfix form-group">
+<a id="addbut" class="btn btn-primary" href="sms.php?model=moban&act=ctrl"><i class="fa fa-plus"></i> 添加模板 (<!--{$size}-->/<!--{$maxsize}-->)</a>
+<!--{if $size>=$maxsize}-->
+<script type="text/javascript">
+$('#addbut').addClass('disabled');
+$('#addbut').prop('disabled', true);
+</script>
+<!--{/if}-->
+</div>
+
+
+<div class="cleatfix">
+<div class="panel panel-info">
+<div class="panel-heading">模板列表</div>
+<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-condensed" style="word-break:break-all; word-wrap:break-all;">
+<thead>
+<tr>
+<th class="row-hover">报备ID<i></i></th>
+<th style="width:450px;">模板内容<i></i></th>
+<th>模板类型<i></i></th>
+<th class="text-center">状态<i></i></th>
+<th style="width:160px;">提交或审核时间<i></i></th>
+<th>操作</th>
+</tr>		
+</thead>
+<tbody>
+
+
+
+<!--{section name=loop loop=$listmoban}-->
+<tr>
+<td><!--{$listmoban[loop].id}--></td>
+<td><pre><!--{$listmoban[loop].text}--></pre><!--{if $listmoban[loop].mreply}--><pre style="background:#D9534F; color:#fff;">审核结果：<!--{$listmoban[loop].mreply}--></pre><!--{/if}--></td>
+<td class="text-center"><!--{if $listmoban[loop].type==0}-->普通类<!--{/if}--><!--{if $listmoban[loop].type==1}-->营销类<!--{/if}--></td>
+<td>
+<!--{if $listmoban[loop].mpassed==0}--><button type="button" class="btn btn-success">通过</button><!--{/if}-->
+<!--{if $listmoban[loop].mpassed==1}--><button type="button" class="btn btn-warning">待审核</button><!--{/if}-->
+<!--{if $listmoban[loop].mpassed==2}--><button type="button" class="btn btn-danger">已拒绝</button><!--{/if}-->
+</td>
+<td><!--{$listmoban[loop].time|date_format:'%Y-%m-%d %H:%M:%S'}--></td>
+<td class="manage-menu"><a href="javascript:;;"  onclick="delthis('sms.php?model=moban&act=del&id=<!--{$listmoban[loop].id}-->');">删除</a></td>
+</tr>
+<!--{/section}-->
+</tbody>
+</table>
+</div>
+</div>
+</div></div>
+<script language="javascript">
+function delthis(url){
+var result = confirm('确认要删除此模板吗？');  
+if(result){}else{return;}
+location.href=url;
+}
+</script>
+<!--{/if}-->
+<!--{if $act=="ctrl"}-->
+<form id="defaultForm" name="create" enctype="multipart/form-data" method="post" action="sms.php?model=moban&act=ctrlsave">
+<div class="panel panel-default">
+<div class="panel-heading">添加模板</div>
+<div class="panel-body">
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">模版名称： </label>
+<div class="col-sm-9 col-xs-12">
+
+<div class="input-group">
+<input name="title" type="text" class="form-control" id="title" value=""  onfocus="fed_inputMaxLength(this,8,'catchask_con_counter_num')" />
+<span class="input-group-addon catchask_con_counter_num counter_num">还能输入<strong>8</strong>字</span>
+</div>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">短信类型： </label>
+<div class="col-sm-9 col-xs-12">
+
+<select name="type" id="type" class="form-control">
+<option value="0" selected="selected">普通短信</option>
+<option value="1" >营销短信</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">短信内容： </label>
+<div class="col-sm-9 col-xs-12">
+<textarea name="text" id="text" style="height:150px;" class="form-control" cols="60" onfocus="fed_inputMaxLength(this,450,'catchask_con_counter_num')" ></textarea>
+<span class="input-group-addon catchask_con_counter_num bewrier_num">还能输入<strong>450</strong>字</span>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">申请说明： </label>
+<div class="col-sm-9 col-xs-12">
+<div class="input-group">
+<input name="bewrite" type="text" class="form-control" id="bewrite" value=""  onfocus="fed_inputMaxLength(this,50,'catchask_con_counter_num')" />
+<span class="input-group-addon catchask_con_counter_num counter_num">还能输入<strong>50</strong>字</span>
+</div>
+
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+</div>
+</form>
+
+<script language="javascript">
+//输入框输入长度限制改进2，此方法绑定在input,textarea的onfocus事件上，参数分别人：this, maxlength,显示剩余字数的span的id.  
+function fed_inputMaxLength(target,maxlength,counterId){  
+    if($(target).attr('fed_max_length')==null){  
+        $(target).attr('fed_max_length',maxlength);  
+        var counter = $(target).siblings('.'+counterId).children('strong'); 
+        if ($.support.msie) { //IE浏览器  
+            $(target).unbind("propertychange").bind("propertychange", function(e) {  
+                e.preventDefault();  
+                textareaMaxProc1(target, maxlength);  
+                counter.html(maxlength-$(target).val().length);  
+            });  
+            target.attachEvent("onpropertychange", function(e) {  
+                //e.preventDefault();  
+                textareaMaxProc1(target, maxlength);  
+                counter.html(maxlength-$(target).val().length);  
+            });  
+            
+        }else { //ff浏览器  
+            target.addEventListener("input",function(e) {  
+                e.preventDefault();  
+                textareaMaxProc1(target, maxlength);  
+                counter.html(maxlength-$(target).val().length);  
+            },false);   
+        }  
+        $('target').unbind("keypress").bind("keypress", function(event) {  
+            var code;  
+            if(typeof event.charCode =="number" ){ //charCode只在keypress事件后才包含值，此时keyCode可能有值也可能没有，Ie没有charCode属性。  
+                code = event.charCode;  
+            }else{  
+                code = event.keyCode;  
+            }  
+            if(code > 9 && !event.ctrlKey && $(target).val().length>=maxlength){  
+                event.preventDefault();  
+            }else if(event.ctrlKey && $(target).val().length>=maxlength && code==118){  
+                event.preventDefault();  
+            }  
+        });  
+    }  
+}
+function textareaMaxProc1(textArea, total){  
+    var max;  
+    max=total;  
+    if($(textArea).val().length > max){  
+        $(textArea).val($(textArea).val().substring(0,max));  
+    }  
+}  
+</script>
+
+<script type="text/javascript">
+$(function(){
+$("#defaultForm").validate({
+submitHandler:function(form){
+$('input[type=submit]').addClass('disabled'); // Disables visually
+$('input[type=submit]').val('正在上传'); // Disables visually
+$('input[type=submit]').prop('disabled', true); // Disables visually + functionall 
+form.submit();
+}    
+});
+});
+</script>
+
+
+<!--{/if}-->
+
+
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

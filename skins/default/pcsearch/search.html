@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$lang.search}-->-<!--{$setup.name}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{$setup.name}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no">
+
+<link href="<!--{$root}-->/css/system.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/css/search.css" rel="stylesheet" type="text/css" />
+<script language="javascript" src="<!--{$root}-->/js/global.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/js/jquery-1.83.js"></script>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+<body>
+<div class="all-cut-box">
+
+    <div class="all-cut-wrap">
+    
+                
+		<div id="wrap" >
+		
+
+
+
+
+          <div id="results" class="content-main">
+		  
+<span class="support-text-top"><!--{if $total==0}--><!--{$lang.search_result_empty}--><!--{else}--><!--{$lang.search_result|replace:"%d%":$total}--><!--{/if}--> , <!--{$lang.search_keyword}-->:<em><strong><!--{$keyword}--></strong></em></span>
+                        
+                                                                                                
+                                                                        
+                                                                                                
+                                                
+                                                                                                                        
+<div id="footer" class="clearfix" style="margin-top:0;">
+<div id="BottomBox" style="margin-top:0;"><form name="f2" action="search.php" class="fm" ><input name="language" type="hidden" value="<!--{$language}-->"><input name="condition" type="hidden" value="<!--{$condition}-->"><input name="select" type="hidden" value="<!--{$select}-->"><span class="s_ipt_wr_pre floatLeft">  <input name="keyword" id="kw2" class="s_ipt" value="<!--{$keyword}-->" maxlength="100" autocomplete="off" style=""></span><span class="s_btn_wr_pre floatLeft" style="width:67px;"><input type="submit" id="su" value="<!--{$lang.search}-->" style="width:67px;" class="s_btn_pre" onmousedown="this.className='s_btn_pre s_btn_h'"
+ onmouseout="this.className='s_btn_pre'"></span><span class="s_btn_wr_after floatLeft" style="width:67px;"><input type="button" id="baidusu" value="<!--{$lang.search_home}-->" style="width:67px;" class="s_btn_after" onclick="baidusearch();"></span></form></div></div>
+
+
+
+
+
+
+<!--{section name=loop loop=$listarray}-->
+
+<div class="result f s0" >
+    <h3 class="c-title">
+        <a rpos="" cpos="title" href="<!--{$listarray[loop].myurl}-->"  target="_blank"><!--{$listarray[loop].title}--></a>
+    </h3>
+    <div>
+<!--{if $listarray[loop].pic}-->
+                <div class="c-image page-pic" >
+            <a rpos="" cpos="img" href="<!--{$listarray[loop].myurl}-->" target="_blank">
+                <table cellspacing=0 cellpadding=0><tr><td>
+				<img src='<!--{insert name="tool_image" width=104 height=63 filename=$listarray[loop].pic}-->'></td></tr></table>
+            </a>
+        </div>
+<!--{/if}-->
+                        <div class="<!--{if $listarray[loop].pic}-->c-abstract-image<!--{else}-->c-content<!--{/if}-->"> 
+                                            <div class="c-abstract" >
+                <!--{$listarray[loop].descrition}--></div>
+                                                <div>
+                 <span class="c-showurl" >
+				 <!--{$listarray[loop].myurl|truncate:60}--> <!--{$listarray[loop].time}--></span>
+            </div>
+                    </div>
+        <br clear="both">            </div>
+</div>
+<!--{/section}-->
+                                                                    
+
+
+
+        
+
+
+
+
+
+
+
+                                                                                                            
+                                                                                                
+					</div>  
+       
+		</div>
+        <i clear="all"></i>
+<!--{if $listarray}-->
+<div id="footer" class="clearfix" style="margin-top:0;">
+<div class="pager clearfix" id="pageFooter"><!--{include file="moudel/system/fpage.html"}--></div>
+<div id="BottomBox" style="margin-top:0;"><form name="f2" action="search.php" class="fm" ><input name="language" type="hidden" value="<!--{$language}-->"><input name="condition" type="hidden" value="<!--{$condition}-->"><input name="select" type="hidden" value="<!--{$select}-->"><span class="s_ipt_wr_pre floatLeft">  <input name="keyword" id="kw2" class="s_ipt" value="<!--{$keyword}-->" maxlength="100" autocomplete="off" style=""></span><span class="s_btn_wr_pre floatLeft" style="width:67px;"><input type="submit" id="su" value="<!--{$lang.search}-->" style="width:67px;" class="s_btn_pre" onmousedown="this.className='s_btn_pre s_btn_h'"
+ onmouseout="this.className='s_btn_pre'"></span><span class="s_btn_wr_after floatLeft" style="width:67px;"><input type="button" id="baidusu" value="<!--{$lang.search_home}-->" style="width:67px;" class="s_btn_after" onclick="baidusearch();"></span></form></div></div>
+<!--{/if}-->
+        
+                        </div>
+    </div>
+
+                	</body>
+    
+<script>
+function baidusearch(){
+location.href='./index.php';
+}
+</script>
+</html>
+                        

@@ -1,0 +1,164 @@
+<script language="javascript">
+var strpassword=[
+'<div class="user_div_on"><div class="user_div_on_1"></div><div class="user_div_on_txt"><P id=passStrong class="pswState"><!--{$lang.system_member_password_val}--><EM class=st1><!--{$lang.system_member_password_val_week}--></EM><B class="progressImage prog0"></B><EM class=st2><!--{$lang.system_member_password_val_strong}--></EM></P><!--{$lang.system_member_password_val_info}--></div></div>',
+'<div class="user_div_on"><div class="user_div_on_1"></div><div class="user_div_on_txt"><P id=passStrong class="pswState"><!--{$lang.system_member_password_val}--><EM class=st1><!--{$lang.system_member_password_val_week}--></EM><B class="progressImage prog1"></B><EM class=st2><!--{$lang.system_member_password_val_strong}--></EM></P><!--{$lang.system_member_password_val_info}--></div></div>',
+'<div class="user_div_on"><div class="user_div_on_1"></div><div class="user_div_on_txt"><P id=passStrong class="pswState"><!--{$lang.system_member_password_val}--><EM class=st1><!--{$lang.system_member_password_val_week}--></EM><B class="progressImage prog2"></B><EM class=st2><!--{$lang.system_member_password_val_strong}--></EM></P><!--{$lang.system_member_password_val_info}--></div></div>',
+'<div class="user_div_on"><div class="user_div_on_1"></div><div class="user_div_on_txt"><P id=passStrong class="pswState"><!--{$lang.system_member_password_val}--><EM class=st1><!--{$lang.system_member_password_val_week}--></EM><B class="progressImage prog3"></B><EM class=st2><!--{$lang.system_member_password_val_strong}--></EM></P><!--{$lang.system_member_password_val_info}--></div></div>'];
+</script>
+<script src="<!--{$root}-->/js/formValidator-4.1.1.js" type="text/javascript"></script>
+<script src="<!--{$root}-->/js/formValidatorRegex.js" type="text/javascript"></script>
+<script type="text/javascript">
+$(document).ready(function(){
+	$.formValidator.initConfig({theme:"baidu",mode:"AutoTip",submitOnce:true,formID:"user_form_0",
+		submitAfterAjaxPrompt : 'Please wait...'
+	});
+	
+	$("#username").formValidator({onEmpty:"<!--{$lang.system_member_notice_username}-->",onFocus:"<!--{$lang.system_member_notice_username_type}-->",onCorrect:"<!--{$lang.system_member_notice_username_ok}-->",tipCss:{height:36,width:460}}).inputValidator({min:6,max:12,onError:"<!--{$lang.system_member_notice_username_errorlen}-->"}).regexValidator({regExp:"username",dataType:"enum",onError:"<!--{$lang.system_member_notice_username_error}-->"})
+	    .ajaxValidator({
+		dataType : "html",
+		async : true,
+		url : "member.php?act=clkuser",
+		success : function(data){
+		    if( data=='ok' ) return true;
+            if( data=='exist' ) return false;
+			return false;
+		},
+		buttons: $("#user_submit"),
+		error: function(jqXHR, textStatus, errorThrown){alert("<!--{$lang.system_member_notice_sever_error}-->"+errorThrown);},
+		onError : "<!--{$lang.system_member_notice_username_usedby}-->",
+		onWait : "<!--{$lang.system_member_notice_plase_wait}-->"
+	});
+	$("#mail").formValidator({onEmpty:"<!--{$lang.system_member_notice_email}-->",onFocus:"<!--{$lang.system_member_notice_email_info}-->",defaultValue:"@",tipCss:{height:36,width:320}}).inputValidator({min:6,max:60,onError:"<!--{$lang.system_member_notice_email}-->"}).regexValidator({regExp:"email",dataType:"enum",onError:"<!--{$lang.system_member_notice_email_type}-->"});
+	$("#pwd").formValidator({onEmpty:"<!--{$lang.system_member_notice_password}-->",onFocus:"<!--{$lang.system_member_notice_password_type}-->",tipCss:{height:68,width:420}}).inputValidator({min:6,max:16,empty:{leftEmpty:false,rightEmpty:false,emptyError:"<!--{$lang.system_member_notice_password_empty}-->"},onError:"<!--{$lang.system_member_notice_password_errorlen}-->"}).passwordValidator({compareID:"username"});
+	$("#pwd2").formValidator({onEmpty:"<!--{$lang.system_member_notice_password_re}-->",onFocus:"<!--{$lang.system_member_notice_password_re}-->",tipCss:{height:36,width:320}}).inputValidator({min:1,empty:{leftEmpty:false,rightEmpty:false,emptyError:"<!--{$lang.system_member_notice_password_re_type}-->"},onError:"<!--{$lang.system_member_notice_password_re_empty}-->"}).compareValidator({desID:"pwd",operateor:"=",onError:"<!--{$lang.system_member_notice_password_re_match}-->"});
+
+    $("#verifycode").formValidator({onShowText:"<!--{$lang.system_member_notice_validate}-->",onFocus:"<!--{$lang.system_member_notice_validate_info}-->",onEmpty:"<!--{$lang.system_member_notice_validate}-->",tipCss:{left:194,height:36,width:320}}).inputValidator({min:1,onError:"<!--{$lang.system_member_notice_validate}-->"})
+	    .ajaxValidator({
+		dataType : "html",
+		async : true,
+		url : "member.php?act=vfycode",
+		success : function(datavr){
+		    if( datavr=='ok' ) return true;
+            if( datavr=='error' ) return false;
+			return false;
+		},
+		buttons: $("#user_submit"),
+		error: function(jqXHR, textStatus, errorThrown){alert("<!--{$lang.system_member_notice_sever_error}-->"+errorThrown);},
+		onError : "<!--{$lang.system_member_error_code}-->",
+		onWait : "<!--{$lang.system_member_notice_plase_wait}-->"
+	});
+	
+	$.formValidator.reloadAutoTip();
+});
+</script>
+
+
+<form id="user_form_0" class="user_form" method="post" action="member.php?act=regsave">
+<div class="mod-bread clearfix">
+	<div class="div">
+		<div class="bread-left"> <!--{$lang.system_member_reg_info}--> </div>
+    	<div class="bread-right"> <!--{$lang.system_member_reg_hasacouunt}--><a id="login" href="member.php?act=login"><!--{$lang.system_member_reg_loginnow}--></a></div>
+	</div>
+</div>
+
+<div class="div" style="padding:20px 0;">
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_username}--></label>
+<input id="username" class="user_input" type="text" name="username" tabindex="1">
+</p>
+
+<p>
+<label id="label_password_0" for="password_0"><!--{$lang.system_member_reg_password}--></label>
+<input id="pwd" class="user_input" type="password" name="password" tabindex="2">
+</p>
+
+<p>
+<label id="label_password_1" for="password_1"><!--{$lang.system_member_reg_repassword}--></label>
+<input id="pwd2" class="user_input" type="password" name="pwd2" tabindex="3">
+</p>
+
+<p>
+<label id="label_mail" for="mail"><!--{$lang.system_member_reg_email}--></label>
+<input id="mail" class="user_input" type="text" name="email" tabindex="4">
+</p>
+
+<p class="user_p_verifycode">
+<label id="label_verifycode" for="verifycode"><!--{$lang.system_member_reg_validate}--></label>
+<input id="verifycode" class="user_input" style="width:80px;" type="text" name="validate" tabindex="5">
+</p>
+
+<p class="user_p_img_verifycode"><img src="<!--{$root}-->/include/auth/getimage.php?height=30" onclick="regetImageN(this)" /></p>
+
+</div>
+
+
+<div class="clearfix"></div>
+
+<div class="mod-bread clearfix">
+	<div class="div">
+		<div class="bread-left"> <!--{$lang.system_member_reg_option}--> </div>
+	</div>
+</div>
+
+<div class="div" style="padding:20px 0;">
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_truename}--></label>
+<input id="truename" class="user_input" type="text" name="truename">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_gender}--></label>
+<select name="gender"  class="user_input" id="gender">
+<option value="0" selected><!--{$lang.system_member_reg_option_gender_op1}--></option>
+<option value="1" ><!--{$lang.system_member_reg_option_gender_op2}--></option>
+</select>
+
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_city}--></label>
+<input id="city" class="user_input" type="text" name="city">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_tel}--></label>
+<input id="telephone" class="user_input" type="text" name="telephone">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_mob}--></label>
+<input id="mobile" class="user_input" type="text" name="mobile">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_address}--></label>
+<input id="address" class="user_input" type="text" name="address">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_postid}--></label>
+<input id="postid" class="user_input" type="text" name="postid">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_homepage}--></label>
+<input id="homepage" class="user_input" type="text" name="homepage">
+</p>
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_reg_option_qq}--></label>
+<input id="qq" class="user_input" type="text" name="qq">
+</p>
+
+
+<p>
+<label id="label_username" for="username"></label>
+<input name="submit" type="submit" class="user_submit" id="user_submit"  tabindex="6" value="<!--{$lang.system_member_reg_regbut}-->">
+</p>
+</div>
+
+
+</form>
+<iframe id="pass_reg_iframe_0" style="display:none;" src="javascript:''" name="pass_reg_iframe_0"></iframe>

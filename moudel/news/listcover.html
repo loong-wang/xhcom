@@ -1,0 +1,97 @@
+<!--{setconf title="(封面)带文章列表" pic="images/listcover.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.ico3 li{
+	padding-left:16px;
+	background:url(<!--{$root}-->/images/system/ico-3.gif) 7px 11px no-repeat;
+}
+
+.d1{/* 前置时间日期的小列表 */
+	padding:4px 0px;
+	width:100%;
+}
+.d1 li{
+	height:27px;
+	line-height:27px;
+	overflow:hidden;
+}
+.d1 li span{
+	color:#ABA9A2;
+	margin-right:6px;
+	margin-left:6px;
+	float:right;
+	font-size:12px;
+}
+.listbox{
+	width:100%;
+	float:left;
+	clear:both;
+	overflow:hidden;
+}
+.listbox dl{
+	width:48%;
+	margin:0 1%;
+	margin-top:2%;
+	float:left;
+}
+
+.tbox{
+	margin:0 0 8px 0;
+	border-bottom:1px solid #DADADA;
+	overflow:hidden;
+	background:url(../images/green_skin.png) 0 -294px repeat-x;
+}
+.tbox dt{
+	height:32px;
+	border:1px solid #DADADA;
+	overflow:hidden;
+	clear:both;
+}
+.tbox dd{
+	border-left:1px solid #DADADA;
+	border-right:1px solid #DADADA;
+	/*padding:4px 4px 0px;*/
+	overflow:hidden;
+}
+
+.tbox dt strong{
+	height:32px;
+	line-height:32px; !important;line-height:33px;
+	padding-left:8px;
+	padding-right:4px;
+	display:block;
+	float:left;
+	color:#316301;
+	letter-spacing:1px;
+}
+
+.tbox dt span.more{
+	float:right;
+	position:relative;
+	line-height:33px;
+	padding-right:8px;
+	color:#596F37;
+	font-size:12px;
+}
+</style>
+
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="listbox">
+<!--{section name=loop loop=$nextcat}-->
+<dl class="tbox">
+<dt><strong><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].title}--></a></strong><span class="more"><a href="<!--{$nextcat[loop].route}-->"><!--{$lang.sys_more_link}--></a></span></dt>
+<dd>
+<ul class="d1 ico3">
+<!--{insert assign="artvalue" name="getlist" type="article" pid=$nextcat[loop].id num=6 title_num=100 text_num=200}-->
+<!--{foreach from=$artvalue item=newview name=foo}-->
+<li><span class="date"><!--{$newview.time}--></span><a href="<!--{$newview.myurl}-->"><!--{$newview.title}--></a></li>
+<li><span class="date"><!--{$newview.time}--></span><a href="<!--{$newview.myurl}-->"><!--{$newview.title}--></a></li>
+<li><span class="date"><!--{$newview.time}--></span><a href="<!--{$newview.myurl}-->"><!--{$newview.title}--></a></li>
+<li><span class="date"><!--{$newview.time}--></span><a href="<!--{$newview.myurl}-->"><!--{$newview.title}--></a></li>
+<li><span class="date"><!--{$newview.time}--></span><a href="<!--{$newview.myurl}-->"><!--{$newview.title}--></a></li>
+<li><span class="date"><!--{$newview.time}--></span><a href="<!--{$newview.myurl}-->"><!--{$newview.title}--></a></li>
+<!--{/foreach}-->
+</ul>
+</dd>
+</dl>
+<!--{/section}-->
+</div>

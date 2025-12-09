@@ -1,0 +1,121 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<!--根据用户选择是否调用可视化代码库-->
+<!--{if $html==1 or $html==2}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<!--{/if}-->
+<SCRIPT language=JavaScript>
+<!--
+function check() {
+	if (document.create.cn_title.value=="" && document.create.tk_title.value=="" && document.create.en_title.value=="") {
+		alert("请输入关于我们标题！");
+		//document.create.title.focus();
+		return false;
+	}
+}
+
+function echeck() {
+	if (document.create.cn_title.value=="" && document.create.tk_title.value=="" && document.create.en_title.value=="") {
+		alert("请输入关于我们标题！");
+		//document.edit.title.focus();
+		return false;
+	}
+}
+
+function CheckAll(form){
+	for (var i=0;i<form.elements.length-5;i++){
+		var e = form.elements[i];
+		e.checked == true ? e.checked = false : e.checked = true;
+	}
+}
+-->
+</SCRIPT>
+</HEAD>
+<BODY>
+<div class="col-xs-12 col-lg-10">
+
+<FORM name="choose" action="" method="post" id="defaultForm">
+<input name="act" type="hidden" id="act" value="list">
+<input name="ser" type="hidden" id="ser" value="1">
+<div class="panel panel-info">
+<div class="panel-heading">选择语言字目</div>
+<div class="panel-body">
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">语言类型</label>
+<div class="col-sm-3">
+<select class="form-control" name="lang_file" id="lang_file" >
+<!--{if $cn==1}--><option value="cn" <!--{if $lang_file=='cn'}-->selected="selected"<!--{/if}-->><!--{$setup.cn_lang}-->文版</option><!--{/if}-->
+<!--{if $tk==1}--><option value="tk" <!--{if $lang_file=='tk'}-->selected="selected"<!--{/if}-->><!--{$setup.tk_lang}-->文版</option><!--{/if}-->
+<!--{if $en==1}--><option value="en" <!--{if $lang_file=='en'}-->selected="selected"<!--{/if}-->><!--{$setup.en_lang}-->文版</option><!--{/if}-->
+
+<!--{if $setup.phone}-->
+<!--{if $cn==1}--><option value="m/cn" <!--{if $lang_file=='m/cn'}-->selected="selected"<!--{/if}-->><!--{$setup.cn_lang}-->文版(手机)</option><!--{/if}-->
+<!--{if $tk==1}--><option value="m/tk" <!--{if $lang_file=='m/tk'}-->selected="selected"<!--{/if}-->><!--{$setup.tk_lang}-->文版(手机)</option><!--{/if}-->
+<!--{if $en==1}--><option value="m/en" <!--{if $lang_file=='m/en'}-->selected="selected"<!--{/if}-->><!--{$setup.en_lang}-->文版(手机)</option><!--{/if}-->
+<!--{/if}-->
+</select>	
+</div>
+</div>
+
+
+
+
+
+
+
+
+<div class="form-group clearfix">
+
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">搜索关键词</label>
+<div class="col-sm-6 col-lg-8 col-xs-12">
+<input name="keyword" type="text" class="form-control" value="<!--{$keyword}-->" placeholder="请输入搜索关键词"  data-rule-required="true" data-msg-required="请输入搜索关键词" >
+</div>
+<div class="pull-right col-xs-12 col-sm-3 col-lg-2"><button class="btn btn-default"><i class="fa fa-search"></i> 搜索</button></div>
+</div>
+</div>
+</div>
+</FORM>
+
+
+
+<form action="" method="post">
+<input type="hidden" name="act" value="edit" />
+<input type="hidden" name="file_path" value="<!--{$file_path}-->" />
+<input type="hidden" name="keyword" value="<!--{$keyword}-->" />
+<input type="hidden" name="lang_file" value="<!--{$lang_file}-->" />
+<div class="cleatfix">
+			<div class="panel panel-info">
+		<div class="panel-heading">语言项名称</div>
+		<div class="panel-body">
+<div class="table-responsive panel-body">
+<table class="table table-hover">
+					<thead>
+						<tr>
+							<th class="row-hover">标识<i></i></th>
+							<th style="width:410px;">语言项值<i></i></th>
+						</tr>
+			</thead>
+					<tbody>
+<!--{foreach from=$language_arr item=list}-->
+ <tr>
+<td><!--{$list.item_id}--><input type="hidden" name="item_id[]" value="<!--{$list.item_id}-->" /></td>
+<td><input class="form-control" type="text" name="item_content[]" value="<!--{$list.item_content|escape:html}-->" size="60" /><input type="hidden" name="item[]" value="<!--{$list.item|escape:html}-->" size="60"/></td>
+</tr>
+<!--{/foreach}-->			
+</tbody>
+				</table>
+			</div>
+</div>
+</div></div>
+<input type="submit" class="btn btn-primary col-lg-1" value="确认修改" /> 
+<input type="reset" class="btn btn-danger" value="重置" /> 
+</form>
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+
+</BODY></HTML>

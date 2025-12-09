@@ -1,0 +1,217 @@
+<!--{config_load file="cn_global.conf"}--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><!--{$view.cn_title|default:$product_list_d_cn_title}-->-<!--{#title#}--></title>
+<META NAME="AUTHOR" CONTENT="http://www.020jt.com"/>
+<META NAME="COPYRIGHT" CONTENT="<!--{#title#}-->"/>
+<meta name="robots" contect="all"/>
+<meta name="keywords" content="<!--{#keywords#}-->" />
+<meta name="description" content="<!--{#description#}-->"/>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<link href="<!--{$root}-->/css/style.css" rel="stylesheet" type="text/css" />
+<script language="javascript" src="<!--{$root}-->/js/global.js"></script>
+<script language="javascript" src="<!--{$root}-->/js/MSClass.js"></script>
+
+
+</head>
+<body>
+
+<!--{include file="common/cn_top.html"}-->
+<div id="navigation">首页 <!--{$value}--></div>
+
+
+
+
+<div id="content-right">
+<div class="mainpage">
+<!--{if $act=="list"}-->
+
+
+<table width="760" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+<SCRIPT src="js/jquery-1.4.2.min.js" type=text/javascript></SCRIPT>
+<LINK href="p/lanrentuku.css" type=text/css rel=stylesheet>
+<SCRIPT src="p/lanrentuku.js" type=text/javascript></SCRIPT>   
+    <DIV id=imgPlay>
+<UL class=imgs id=actor>
+  <LI><IMG src="p/1.jpg" border="0"></LI>
+  <LI><IMG src="p/2.jpg" border="0"></LI>
+  <LI><IMG src="p/3.jpg" border="0"></LI>
+  <LI><IMG src="p/4.jpg" border="0"></LI>
+</UL>
+<DIV class=num>
+<P class=lc></P>
+<P class=mc></P>
+<P class=rc></P></DIV>
+<DIV class=num id=numInner></DIV>
+<DIV class=prev>上一张</DIV>
+<DIV class=next>下一张</DIV></DIV>
+	</td>
+  </tr>
+</table>
+
+
+
+
+
+<!--{section name=loop loop=$subimg}-->
+<table width="370" border="0" cellspacing="0" cellpadding="0" class="subimg">
+
+  <tr>
+    <td rowspan="4" align="center" width="261"><!--{if $subimg[loop].spic}--><img src="upload/system/<!--{$subimg[loop].spic}-->"><!--{/if}--></td>
+    <td width="109" class="font14"><!--{$subimg[loop].cn_title}--></td>
+  </tr>
+  <tr>
+    <td style="padding-right:20px;"><strong>简介：</strong><!--{$subimg[loop].cn_bewrite}--></td>
+  </tr>
+  <tr>
+    <td class="textdesc"><a href="product.php?act=showp&pid=<!--{$subimg[loop].id}-->&bid=<!--{$smarty.get.bid}-->&sid=<!--{$subimg[loop].did}-->">系列简介>></a></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+ 
+</table>
+<!--{/section}-->
+<!--{/if}-->
+
+
+
+
+<!--{if $act=="showp"}-->
+
+
+
+<table width="760" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+<SCRIPT src="js/jquery-1.4.2.min.js" type=text/javascript></SCRIPT>
+<LINK href="p/lanrentuku.css" type=text/css rel=stylesheet>
+<SCRIPT src="p/lanrentuku.js" type=text/javascript></SCRIPT>   
+    <DIV id=imgPlay>
+<UL class=imgs id=actor>
+  <LI><IMG src="p/1.jpg" border="0"></LI>
+  <LI><IMG src="p/2.jpg" border="0"></LI>
+  <LI><IMG src="p/3.jpg" border="0"></LI>
+  <LI><IMG src="p/4.jpg" border="0"></LI>
+</UL>
+<DIV class=num>
+<P class=lc></P>
+<P class=mc></P>
+<P class=rc></P></DIV>
+<DIV class=num id=numInner></DIV>
+<DIV class=prev>上一张</DIV>
+<DIV class=next>下一张</DIV></DIV>
+	</td>
+  </tr>
+</table>
+
+
+
+<!--{section name=loop loop=$product_list}-->
+<table width="370" border="0" cellspacing="0" cellpadding="0" class="subimg">
+ 
+  <tr>
+    <td rowspan="4" align="center" width="265"><!--{if $product_list[loop].pic}--><img width="230" height="230" onload="DrawImage(this,230,230)" src="upload/system/<!--{$product_list[loop].pic}-->"><!--{/if}--></td>
+   
+  </tr>
+  <tr>
+    <td width="113" style="padding-right:5px;">
+<div class="font14"><!--{$product_list[loop].cn_title}--></div>
+	</td>
+  </tr>
+    
+  <tr>
+    <td valign="top" class="textdesc"><a href="product.php?id=<!--{$product_list[loop].id}-->&act=page&pid=<!--{$product_list[loop].did}-->&bid=<!--{$smarty.get.bid}-->&sid=<!--{$smarty.get.sid}-->">产品简介>></a></td>
+  </tr>
+
+  <tr>
+    <td colspan="2" height="28">&nbsp;</td>
+    </tr>
+</table>
+<!--{/section}-->
+<div class="fpage"><!--{$product_list_page}--></div>
+<!--{/if}-->
+
+
+<!--{if $act=="page"}-->
+<script type="text/javascript" src="js/prototype.js"></script>
+<script type="text/javascript" src="js/scriptaculous.js?load=effects"></script>
+<script type="text/javascript" src="js/lightbox.js"></script>
+<link rel="stylesheet" href="css/lightbox.css" type="text/css" media="screen" />
+<table width="96%" border="0" cellspacing="3" cellpadding="0" align="center">
+  <tr>
+    <td align="center" width="50%" valign="top"><img src="upload/system/<!--{$view.pic}-->" width="300" height="300" onload="DrawImage(this,300,300)">
+	</td>
+    <td valign="top"><h3><!--{$view.cn_title}--></h3>
+<!--{$view.en_title}-->
+<div class="blank"></div>
+<ul id="u8_3" class="indexonhover">
+<li class="current"><a href="javascript:;;" onClick="cswitch('u8_3','p',0,'')">产品介绍</a></li>
+</ul>
+<div id="p0" class="sw"><!--{$view.cn_bewrite}--></div>
+<div class="blank"></div>
+<table width="220" border="0" cellspacing="0" cellpadding="0" align="left">
+  <tr>
+    <td>
+    <div id="bdshare" class="bdshare_t bds_tools get-codes-bdshare">
+        <span class="bds_more">分享：</span>
+        <a class="bds_qzone"></a>
+        <a class="bds_tqq"></a>
+
+        <a class="bds_tsina"></a>
+        <a class="bds_kaixin001"></a>
+		<a class="shareCount"></a>
+    </div>
+	</td>
+  </tr>
+</table>
+
+	</td>
+  </tr>
+</table>
+
+
+
+
+<table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+
+
+
+<tr>
+<td height="34"><span class="STYLE10 font14">其它套餐内产品</span></td>
+</tr>
+
+
+
+
+<tr>
+<td>
+
+<!--{section name=loop loop=$cn_post_new}--><!--{if $cn_post_new[loop].picurl}-->
+<table width="148" border="0" cellspacing="0" cellpadding="3" class="leftmey">
+  <tr>
+    <td align="center" valign="middle" style="border:1px solid #99CC00"><a rel='lightbox[roadtrip38]' title="<!--{$cn_post_new[loop].text}-->" href="upload/system/<!--{$cn_post_new[loop].picurl}-->"><img src="upload/system/<!--{$cn_post_new[loop].picurl}-->" onload="DrawImage(this,123,123)" width="123" height="123"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><!--{$cn_post_new[loop].text}--></td>
+  </tr>
+</table>
+<!--{/if}--><!--{/section}-->
+
+
+</td></tr></table>
+	
+	
+<!--{/if}-->
+</div>
+</div>
+<!--{include file="common/cn_left.html" parm="product"}--> 
+
+	 
+<!--{include file="common/cn_bottom.html"}-->
+</body>
+</html>

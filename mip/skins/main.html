@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html mip>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+	<meta http-equiv="Cache-Control" content="no-transform" />
+	<meta http-equiv="Cache-Control" content="no-siteapp" />
+	<title><!--{$setup.name}--></title>
+	<meta name="keywords" content="<!--{$setup.key}-->" />
+	<meta name="description" content="<!--{$setup.other}-->" />
+	<meta name="applicable-device" content="mobile">
+	<link rel="canonical" href="<!--{assign var="url" value='http://'|cat:$smarty.server.SERVER_NAME|cat:$smarty.server.REQUEST_URI}--><!--{$url|replace:'mip/':''}-->">
+	<link rel="stylesheet" type="text/css" href="https://mipcache.bdstatic.com/static/v1/mip.css">
+	<script src="https://mipcache.bdstatic.com/static/v1/mip.js" async></script>
+	<script src="https://mipcache.bdstatic.com/static/v1/mip-link/mip-link.js" async></script>
+	<script src="https://mipcache.bdstatic.com/static/v1/mip-ad/mip-ad.js" async></script>
+	<script src="https://mipcache.bdstatic.com/static/v1/mip-sidebar/mip-sidebar.js" async></script>
+	<script src="https://mipcache.bdstatic.com/static/v1/mip-nav-slidedown/mip-nav-slidedown.js" async></script>
+	<script src="https://c.mipcdn.com/static/v1/mip-showmore/mip-showmore.js" async></script>
+	<script src="https://c.mipcdn.com/static/v1/mip-share/mip-share.js" async></script>
+<!--{include file="skins/css.html"}-->
+	<script src="https://c.mipcdn.com/static/v1/mip-gototop/mip-gototop.js" async></script>
+<!--{if $setup.mip_stats_token}-->
+	<script src="https://c.mipcdn.com/static/v1/mip-stats-baidu/mip-stats-baidu.js" async></script>
+<mip-stats-baidu>
+    <script type="application/json">
+        {
+            "token": "<!--{$setup.mip_stats_token}-->",
+            "_setCustomVar": [1, "login", "1", 2],
+            "_setAutoPageview": [true]
+        }
+    </script>
+</mip-stats-baidu>
+<!--{/if}-->
+</head>
+<body>
+<!--{include file="skins/top.html"}-->
+<!--{if $act=="list"}-->
+<div id="tabBox2" class="tabBox">
+<div class="hd"><h4><!--{$lang.current}--><a href="<!--{$root}-->/"><!--{$lang.top_home}--></a><!--{$value}--></h4></div>
+<!--{if $minfo.type=="info"}-->
+<!--{if $nextcat}-->
+<div class="tabimg">
+<!--{section name=loop loop=$nextcat}-->
+<!--{if $nextcat[loop].type!='down'}-->
+
+<!--{if $nextcat[loop].content!=''}-->
+<a href="<!--{$nextcat[loop].route}-->" title="<!--{$nextcat[loop].title}-->">
+<mip-img src="<!--{$nextcat[loop].pic}-->" alt="<!--{$nextcat[loop].title}-->" /></mip-img><p><!--{$nextcat[loop].title}--></p>
+</a>
+<!--{else}-->
+<a href="<!--{$minfo.route}-->" title="<!--{$nextcat[loop].title}-->">
+<mip-img src="<!--{$nextcat[loop].pic}-->" alt="<!--{$nextcat[loop].title}-->" /></mip-img><p><!--{$nextcat[loop].title}--></p>
+</a>
+<!--{/if}-->
+
+
+<!--{/if}-->
+<!--{/section}-->
+</div>
+<!--{else}-->
+<!--{$minfo.mob_content|default:$minfo.content|mipinfo}-->
+<!--{/if}-->
+<!--{/if}-->
+<!--{if $minfo.type=="pic"}-->
+<!--{if $nextcat}-->
+<!--{section name=loop loop=$nextcat}-->
+<!--{if $nextcat[loop].type!='down'}-->
+<div class="tabBox">
+<div class="hd">
+<h2><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].title}--></a><span></span></h2>
+<ul><li><a href="<!--{$nextcat[loop].route}-->"><!--{$lang.more}--></a></li></ul>
+<ul>
+<!--{insert assign="artvalueed" name="getlist" type="list" pid=$nextcat[loop].id}-->
+<!--{foreach from=$artvalueed item=newview name=foo}-->
+<li><a href="<!--{$newview.route}-->"><!--{$newview.title}--></a></li>
+<!--{/foreach}-->
+</ul>
+</div>
+<div class="bd">
+<ul>
+<!--{insert assign="artvalueed" name="getlist" type="article" pid=$nextcat[loop].id num=5 title_num=12 text_num=200}-->
+<!--{foreach from=$artvalueed item=newview name=foo}-->
+<li><a href="<!--{$newview.myurl}-->" title="<!--{$newview.title}-->"><span><!--{$newview.time}--></span><!--{$newview.title}--></a></li>
+<!--{/foreach}-->
+</ul>
+</div>
+</div>
+<!--{/if}-->
+<!--{/section}-->
+<!--{else}-->
+<div class="tabimg">
+<!--{section name=loop loop=$prolist}-->
+<a href="<!--{$prolist[loop].myurl}-->" title="<!--{$prolist[loop].title}-->">
+<mip-img src="<!--{$prolist[loop].pic}-->" alt="<!--{$prolist[loop].title}-->" /></mip-img><p><!--{$prolist[loop].title}--></p></a>
+<!--{/section}-->
+</div>
+<div class="fpage"><!--{$page}--></div>
+<!--{/if}-->
+<!--{/if}-->
+
+<!--{if $minfo.type=="news"}-->
+<!--{if $nextcat}-->
+<!--{section name=loop loop=$nextcat}-->
+<!--{if $nextcat[loop].type!='down'}-->
+<div class="tabBox">
+<div class="hd">
+<h2><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].title}--></a><span></span></h2>
+<ul><li><a href="<!--{$nextcat[loop].route}-->"><!--{$lang.more}--></a></li></ul>
+<ul>
+<!--{insert assign="artvalueed" name="getlist" type="list" pid=$nextcat[loop].id}-->
+<!--{foreach from=$artvalueed item=newview name=foo}-->
+<li><a href="<!--{$newview.route}-->"><!--{$newview.title}--></a></li>
+<!--{/foreach}-->
+</ul>
+</div>
+<div class="bd">
+<ul>
+<!--{insert assign="artvalueed" name="getlist" type="article" pid=$nextcat[loop].id num=5 title_num=12 text_num=200}-->
+<!--{foreach from=$artvalueed item=newview name=foo}-->
+<li><a href="<!--{$newview.myurl}-->" title="<!--{$newview.title}-->"><span><!--{$newview.time}--></span><!--{$newview.title}--></a></li>
+<!--{/foreach}-->
+</ul>
+</div>
+</div>
+<!--{/if}-->
+<!--{/section}-->
+<!--{else}-->
+<div class="newlist2">
+			<ul>
+<!--{section name=loop loop=$prolist}-->
+<li>
+					<div class="list_img2">
+						<a href="<!--{$prolist[loop].myurl}-->">
+							<mip-img data-carousel="carousel" class="mip-element mip-img" src="<!--{$prolist[loop].pic}-->"></mip-img>
+						</a>
+					</div>
+					<div class="list_cont">
+						<div class="list_title2"><b><!--{$lang.hot}--></b><a href="<!--{$prolist[loop].myurl}-->"><!--{$prolist[loop].title}--></a></div>
+						<div class="list_time2">
+							<p><!--{$prolist[loop].time}--></p>
+							<span class="list_fx2"></span></div>
+					</div>
+					<div class="clearfloat"></div>
+				</li>
+<!--{/section}-->	
+</ul>
+</div>
+<div class="fpage"><!--{$page}--></div>
+<!--{/if}-->
+<!--{/if}-->
+</div>
+<!--{/if}-->
+
+<!--{if $act=="page"}-->
+<main>
+		<section>
+			<h3 class="headNew"><!--{$view.title}--></h3>
+			<article>
+				<div class="info"><!--{$lang.public}-->
+					<time><!--{$view.time}--></time>
+					<!--{$lang.hits}--><!--{$view.hits}-->℃ </div>
+				<div class="content">
+				
+
+
+<!--{if $pic_array}-->
+
+<mip-carousel
+    defer="1000"  
+    layout="responsive" 
+    width="600" 
+    height="300"
+    indicator
+    buttonController
+    >
+<!--{section name=loop loop=$pic_array}-->
+<mip-img src="<!--{$pic_array[loop].picurl}-->"></mip-img>
+<!--{/section}-->
+</mip-carousel>
+<BR>
+<!--{/if}-->
+<!--{foreach from=$extend item=newview name=foo}-->
+<!--{insert assign="value" name="get_parms" did=$view.id langs=$language exid=$newview.id}-->
+<!--{if $value}--><strong><!--{insert name="get_parms" did=$view.id langs=$language exid=$newview.id istitle=true}-->: </strong><!--{$value}--><Br><!--{/if}-->
+<!--{/foreach}-->
+<!--{insert name="get_parms" did=$view.id langs=$language exid=1 assign="video"}-->
+<!--{if $video}-->
+<mip-video poster="<!--{$view.pic}-->" controls
+  layout="responsive" width="640" height="360" 
+  src="<!--{$video}-->">
+</mip-video>
+<Br>
+<!--{/if}-->
+
+
+<mip-showmore maxheight='screen:0.5' animatetime='.3' id="showmore01">
+    <div><!--{$view.tel_content|default:$view.content|mipinfo}--></div>
+</mip-showmore>
+<div on="tap:showmore01.toggle" data-closetext="<!--{$lang.page_up}-->" class="mip-showmore-btn"><!--{$lang.page_down}--></div>
+
+</div>
+			</article>
+		</section>
+	</main>
+	
+<div class="clear"></div>
+<div class="tabBox">
+		<div class="hd">
+			<h2><!--{$lang.recomm}--><span>Related</span></h2>
+		</div>
+		<div class="tabimg">
+<!--{section name=loopms loop=$detailmore max=8}-->
+<a href="<!--{$detailmore[loopms].myurl}-->" title="<!--{$detailmore[loopms].title}-->"><mip-img src="<!--{$detailmore[loopms].pic}-->" alt="<!--{$detailmore[loopms].title}-->" /></mip-img><p><!--{$detailmore[loopms].title}--></p></a>		
+<!--{/section}-->
+</div>
+</div>
+<a class="readMore" href="<!--{$minfo.route}-->"><!--{$lang.more_news}--></a>	<div class="clear"></div>
+<!--{/if}-->
+<!--{include file="skins/bottom.html"}-->
+</body>
+</html>

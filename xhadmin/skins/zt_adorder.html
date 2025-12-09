@@ -1,0 +1,140 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,height=device-height" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1" />
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<!--根据用户选择是否调用可视化代码库-->
+<script src="js/date-time/bootstrap-datepicker.min.js"></script>
+<script src="js/date-time/bootstrap-timepicker.min.js"></script>
+<link rel="stylesheet" href="skins/default/images/datepicker.css" />
+<link rel="stylesheet" href="skins/default/images/bootstrap-timepicker.css" />
+</HEAD>
+<BODY>
+<div class="col-xs-12 col-lg-10">
+<!--{if $act!="person" and  $act!="notice" and $act!="history"}-->
+<ul class="nav nav-tabs">
+<li <!--{if $act!="create"}-->class="active"<!--{/if}-->><a href="order.php?act=list">管理</a></li>
+<li <!--{if $act=="create"}-->class="active"<!--{/if}-->><a href="order.php?act=create">添加</a></li>
+</ul>
+<!--{/if}-->
+
+
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+<FORM name="templetser" action="" method="get">
+<input name="act" type="hidden" id="act" value="list">
+<input name="ser" type="hidden" id="ser" value="1">
+<div class="panel panel-info">
+<div class="panel-heading">订单搜索</div>
+<div class="panel-body">
+
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">筛选时间段</label>
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 col-sm-3 pull-left">
+                    <input name="stime" class="form-control" size="16" type="text" value="<!--{$stime}-->"  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择初始日期">
+                </div><label for="dtp_input2" class="pull-left control-label">-</label>
+                <div class="form_date col-lg-8 col-xs-12 col-md-2 pull-left col-sm-3">
+                    <input name="etime" class="form-control" size="16" type="text" value="<!--{$etime}-->"  data-date-format="yyyy-mm-dd"  data-rule-required="true" data-msg-required="请选择结束日期">
+                </div>
+</div>
+
+
+
+<div class="form-group clearfix">
+
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">筛选项</label>
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="payway" id="payway">
+<option value="">收款渠道</option> 
+<option <!--{if $payway==1}-->selected="selected"<!--{/if}--> value="1" >淘宝店</option>
+<option <!--{if $payway==2}-->selected="selected"<!--{/if}--> value="2" >支付宝</option>
+<option <!--{if $payway==3}-->selected="selected"<!--{/if}--> value="3" >工作微信</option>
+<option <!--{if $payway==4}-->selected="selected"<!--{/if}--> value="4" >银行卡</option>
+<option <!--{if $payway==5}-->selected="selected"<!--{/if}--> value="5">企业收款码</option>
+</select>	
+
+</div>
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="ordertype" id="ordertype">
+<option value="">收款类型</option> 
+<option <!--{if $ordertype==1}-->selected="selected"<!--{/if}--> value="1" >普通订单</option>
+<option <!--{if $ordertype==2}-->selected="selected"<!--{/if}--> value="2" >代收订单</option>
+</select>	
+</div>
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="uid" id="uid">
+<option value="">管理员</option> 
+<!--{foreach from=$adminlist item=newview name=foo}-->
+<option <!--{if $uid==$newview.uid}-->selected="selected"<!--{/if}--> value="<!--{$newview.uid}-->" ><!--{$newview.username}--></option>
+<!--{/foreach}-->
+</select>	
+</div>
+
+<div class="col-sm-2 col-lg-3 col-xs-12">
+<select class="form-control" name="verify" id="verify">
+<option value="">审核情况</option> 
+<option <!--{if $verify==1}-->selected="selected"<!--{/if}--> value="1" >通过审核的</option>
+<option <!--{if $verify==2}-->selected="selected"<!--{/if}--> value="2" >未经审核的</option>
+
+</select>	
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="form-group clearfix">
+
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">搜索关键词</label>
+<div class="col-sm-3 col-lg-4 col-xs-12">
+<input name="keyword" type="text" class="form-control" value="<!--{$keyword}-->" placeholder=" 商品名称/订单编号/售价/进价" >
+</div>
+<div class="col-sm-3 col-lg-4 col-xs-12">
+<select class="form-control" name="order_status" id="order_status">
+<option value="">订单状态</option> 
+<option <!--{if $order_status==1}-->selected="selected"<!--{/if}--> value="1" >待发货</option>
+<option <!--{if $order_status==2}-->selected="selected"<!--{/if}--> value="2" >已发货</option>
+<option <!--{if $order_status==3}-->selected="selected"<!--{/if}--> value="3" >交易成功</option>
+<option <!--{if $order_status==4}-->selected="selected"<!--{/if}--> value="4" >交易失败</option>
+<option <!--{if $order_status==5}-->selected="selected"<!--{/if}--> value="5">代收尾款</option>
+<option <!--{if $order_status==6}-->selected="selected"<!--{/if}--> value="6">未收尾款</option>
+</select>	
+</div>
+<div class="col-sm-3 col-lg-4 col-xs-12">
+<input name="speuid" type="text" class="form-control" value="<!--{$speuid}-->" placeholder=" 指定管理员 " >
+</div>
+
+</div>
+
+
+
+<div class="form-group clearfix">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label"></label>
+<div class=" col-xs-12 col-sm-3 col-lg-2"><button class="btn btn-default"><i class="fa fa-search"></i> 搜索</button></div>
+</div>
+
+
+
+
+</div>
+</div>
+</FORM>
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

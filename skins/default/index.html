@@ -1,0 +1,241 @@
+<!--{if $smarty.get.page>0}--><!--{insert assign="artvalue" name="mobRes" num=16 company=$smarty.get.company}--><!--{include file=$disk|cat:"/webse/common/moblist.html" parm=$artvalue.data}--><!--{else}-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="renderer" content="webkit" />
+<title><!--{if $shucity}--><!--{$shucity}--><!--{/if}--><!--{$subroot.truename|default:$setup.name}--></title>
+<meta name="Keywords" content="<!--{$subroot.truename|default:$setup.key}-->" />
+<meta name="Description" content="<!--{$subroot.truename|default:$setup.other}-->" />
+<link href="<!--{$root}-->/webse/fontawesome/css/fontawesome.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/fontawesome/css/all.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/statics/style/global.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/scssapi/?tar=webse/scss/commons.scss" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/jquery.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/public.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/changestyle.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/product.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/plus/gg.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/plus/scrill.js"></script>
+</head>
+<body>
+<!--{include file="webse/common/top.html"}-->
+<div style="width:100%;height:360px;overflow:hidden;position:relative; left:0px;">
+  <div id="focus">
+    <ul>
+<!--{section name=loop loop=$contact_list}-->
+        <li><a href="<!--{$contact_list[loop].link}-->" target="_blank"><img src="<!--{$root}-->/upload/system/<!--{$contact_list[loop].pic}-->" /></a></li>
+<!--{/section}-->
+        </ul>
+    </div>
+</div>
+<div class="container-main">
+<div class="margintop5"></div>
+<div style="float:left; width:280px;">
+ <div class="tit-1" style="width:100%;padding-left:0;"><!--{$weblang.index_wechat}-->
+</div>
+<div class="commonBox_content" style=" width:290px;padding:0; margin:0;">
+ <br /><img src="<!--{assign var="qrcode" value=$root|cat:"/upload/system/qrcode/maincode.png"}--><!--{$subroot.avatar|default:$qrcode}-->" /><h3>［扫描二维码，加微信直接聊］
+</h3>
+</div>
+</div>
+<div class="topNum" style="width:856px; float:right;">
+<div class="tit-1" style="width:846px; padding-left:0;"><!--{$weblang.index_tiejia}-->
+<div class="tit-1-sub" style="background:none;"><a href="<!--{$root}-->/pcmobile.php?morefilter=isrecom|">[更多]</a>
+</div>
+</div>
+<!--{insert assign="artvalue" name="mobRes" num=12 isrecom=1}-->
+<ul class="TBmobileData topNum-right" style="width:856px; border:0;">
+<!--{include file=$disk|cat:"/webse/common/moblist.html" parm=$artvalue.data style='style="width:212.6px;"'}-->
+</ul>
+</div>
+<div class="margintop5"></div>
+<div style="width:1170px; overflow:hidden;">
+<div class='adposition'><p><img src="<!--{$root}-->/webse/uploads/images/de.jpg" height="180" width="1200" alt="" /></p></div>
+</div>
+<div class="margintop5"></div>
+<div class="topNum">
+<div class="tit-1 dy">
+<!--{if $shucity}-->
+<!--{$shucity}--><!--{$weblang.guide_yd}-->
+<!--{else}-->
+<!--{$weblang.guide_yd}--><!--{$weblang.guide_phone}-->
+<!--{/if}-->
+<!--{$weblang.guide_lianghao}--> <a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_yd}-->">[更多]</a>
+<div class="tit-1-sub"><span class="watiload"></span><a class="morehyp" href="javascript:;;" rel="1"><!--{$weblang.index_hyp}--></a></div>
+</div>
+<a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_yd}-->"><div class="topNum-left f1"></div></a>
+<!--{insert assign="artvalue" name="mobRes" num=16 company=$weblang.guide_yd isrecom=0}-->
+<ul class="TBmobileData topNum-right" style="width:936px;">
+<!--{include file=$disk|cat:"/webse/common/moblist.html" parm=$artvalue.data}-->
+</ul>
+</div>
+<div class="margintop5"></div>
+<div class="topNum">
+<!--{assign var="num" value="16" }-->
+<div class="tit-1 lt">
+<!--{if $shucity}-->
+<!--{$shucity}--><!--{$weblang.guide_lt}-->
+<!--{else}-->
+<!--{$weblang.guide_lt}--><!--{$weblang.guide_phone}-->
+<!--{/if}-->
+<!--{$weblang.guide_lianghao}--> <a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_lt}-->">[更多]</a>
+<div class="tit-1-sub"><span class="watiload"></span><a class="morehyp" href="javascript:;;" rel="1"><!--{$weblang.index_hyp}--></a>
+</div>
+</div>
+<a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_lt}-->"><div class="topNum-left f2"></div></a>
+<!--{insert assign="artvalue" name="mobRes" num=$num company=$weblang.guide_lt isrecom=0}-->
+<ul class="TBmobileData topNum-right" style="width:936px;">
+<!--{include file=$disk|cat:"/webse/common/moblist.html" parm=$artvalue.data}-->
+</ul>
+</div>
+<div class="margintop5"></div>
+<div class="topNum">
+<div class="tit-1 dx">
+<!--{if $shucity}-->
+<!--{$shucity}--><!--{$weblang.guide_dx}-->
+<!--{else}-->
+<!--{$weblang.guide_dx}--><!--{$weblang.guide_phone}-->
+<!--{/if}-->
+<!--{$weblang.guide_lianghao}--> <a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_dx}-->">[更多]</a>
+<div class="tit-1-sub"><span class="watiload"></span><a class="morehyp" href="javascript:;;" rel="1"><!--{$weblang.index_hyp}--></a>
+</div>
+</div>
+<a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_dx}-->"><div class="topNum-left f3"></div></a>
+<!--{insert assign="artvalue" name="mobRes" num=16 company=$weblang.guide_dx isrecom=0}-->
+<ul class="TBmobileData topNum-right" style="width:936px;">
+<!--{include file=$disk|cat:"/webse/common/moblist.html" parm=$artvalue.data}-->
+</ul>
+</div>
+<div class="margintop5"></div>
+<div class="topNum">
+<div class="tit-1 xs">
+<!--{if $shucity}-->
+<!--{$shucity}--><!--{$weblang.guide_xs}-->
+<!--{else}-->
+<!--{$weblang.guide_xs}--><!--{$weblang.guide_phone}-->
+<!--{/if}-->
+<!--{$weblang.guide_lianghao}--> <a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_xs}-->">[更多]</a>
+<div class="tit-1-sub"><span class="watiload"></span><a class="morehyp" href="javascript:;;" rel="1"><!--{$weblang.index_hyp}--></a>
+</div>
+</div>
+<a href="<!--{$root}-->/pcmobile.php?company=<!--{$weblang.guide_xs}-->"><div class="topNum-left f4"></div></a>
+<!--{insert assign="artvalue" name="mobRes" num=16 company=$weblang.guide_xs isrecom=0}-->
+<ul class="TBmobileData topNum-right" style="width:936px;">
+<!--{include file=$disk|cat:"/webse/common/moblist.html" parm=$artvalue.data}-->
+</ul>
+</div>
+<div class="margintop5"></div>
+
+
+</div>
+<div class="margintop5"></div>
+<!-- 行业动态开始 -->
+<div class="dynamic">
+	<section class="dynamic-content">
+		<ul>
+<!--{insert assign="artvalue" name="getlist" type="list" pid=28 num=3}-->
+<!--{foreach from=$artvalue item=newview name=foo}-->
+			<li>
+				<div class="dynamic-all clearfix">
+					<span><!--{$newview.title}--></span>
+						<a href="<!--{$newview.route}-->">更多</a>
+				</div>
+				<div class="dynamic-text">
+<!--{insert assign="artvalue" name="getlist" type="article" pid=$newview.id num=5 title_num=40 text_num=200}-->
+<!--{foreach from=$artvalue item=newview name=foo}-->
+<p><a href="<!--{$newview.myurl}-->"><i class="fa fa-caret-right" aria-hidden="true"></i> <!--{$newview.title}--></a></p>
+<!--{/foreach}-->
+				</div>
+			</li>
+<!--{/foreach}-->
+		</ul>
+	</section>
+</div>
+<!-- 行业动态结束 -->
+
+<div class="margintop5"></div>
+
+<!-- 链接 -->
+<!--{section name=loop loop=$link_1}-->
+ <!--{if $link_1[loop].type==1}--><!--{assign var="citylink" value=$citylink|cat:"<a target='_blank' href='"|cat:$link_1[loop].link|cat:"'>"|cat:$link_1[loop].title|cat:"</a>"}--><!--{/if}-->
+ <!--{if $link_1[loop].type==2}--><!--{assign var="innerlink" value=$innerlink|cat:"<a target='_blank' href='"|cat:$link_1[loop].link|cat:"'>"|cat:$link_1[loop].title|cat:"</a>"}--><!--{/if}-->
+ <!--{if $link_1[loop].type==3}--><!--{assign var="comlink" value=$comlink|cat:"<a target='_blank' href='"|cat:$link_1[loop].link|cat:"'>"|cat:$link_1[loop].title|cat:"</a>"}--><!--{/if}-->
+<!--{/section}-->
+	<div class="nav-link">
+		<div class="lianghao clearfix">
+			<div class="lianghao-l">
+				<h3>城市靓号</h3>
+			</div>
+			<div class="lianghao-r"><!--{$citylink}-->
+			</div>
+		</div>
+		<div class="lianghao clearfix">
+			<div class="lianghao-l">
+				<h3>站内导航</h3>
+			</div>
+			<div class="lianghao-r"><!--{$innerlink}-->
+			</div>
+		</div>
+		<div class="lianghao clearfix">
+			<div class="lianghao-l">
+				<h3>友情链接</h3>
+			</div>
+			<div class="lianghao-r"><!--{$comlink}-->
+			</div>
+		</div>
+	</div>
+<!-- 链接 -->
+
+<section class="newss" style="background: #000;">
+</section>
+<div class="margintop5"></div>
+<section class="container07">
+  <div class="w1200">
+      <ul>
+          <li>
+          	<div class="boxed">
+<div><img src="<!--{$root}-->/upload/system/pcindex/img01.png" alt=""><!--{$weblang.index_img01}--></div></div>
+            </li>
+            <li>
+            	<div class="boxed">
+<div><img src="<!--{$root}-->/upload/system/pcindex/img02.png" alt=""><!--{$weblang.index_img02}--></div></div>
+            </li>
+            <li>
+            	<div class="boxed">
+<div><img src="<!--{$root}-->/upload/system/pcindex/img03.png" alt=""><!--{$weblang.index_img03}--></div></div>
+            </li>
+            <li>
+            <div class="boxed">
+<div><img src="<!--{$root}-->/upload/system/pcindex/img04.png" alt=""><!--{$weblang.index_img04}--></div></div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<script language="javascript">
+$("a.morehyp").click(function(e){
+   e.preventDefault();
+   page=Number($(this).attr("rel"))+1;
+   if(page>=5){
+    page=1;
+   }
+//   $(this).parents(".topNum").find(".TBmobileData").html("acbd");
+   $(this).parents(".topNum").find(".tit-1").find("span").addClass('loadinger');
+   href=$(this).parents(".topNum").find(".tit-1").find("a").attr('href');
+   var href = href.replace(/pcmobile.php/i,"index.php");
+   htmlobj=$.ajax({url:href+"&page="+page,async:false});
+   if((htmlobj.responseText).trim()==""){
+     alert("没有更多了");   
+   }else{
+   $(this).parents(".topNum").find(".TBmobileData").html(htmlobj.responseText);
+   $(this).attr("rel",page);
+   }
+   $(this).parents(".topNum").find(".tit-1").find("span").removeClass('loadinger');
+});
+</script>
+<!--{include file="webse/common/bottom.html"}-->
+</body>
+</html>
+<!--{/if}-->

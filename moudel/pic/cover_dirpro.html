@@ -1,0 +1,41 @@
+<!--{setconf title="(封面)分类与产品" pic="images/cover_dirpro.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.dirpro{ width:100%;
+position:relative;
+float:left;
+margin:2% 0;
+}
+.dirpro h1{ margin:0; padding:0; font-size:1.8em; padding:1% 0; display:block; clear:both;}
+.dirpro .procentermod{
+float:left;
+padding:2%; padding-bottom:4%;width:96%;
+background:url(<!--{$root}-->/images/system/bgdirpro.png);
+background-size:100% 100%;
+-moz-background-size:100% 100%;
+background-repeat:no-repeat;
+}
+
+.dirpro .mocpic{ width:25%; margin-right:1%; float:left;}
+.dirpro .mocpic img{ border:2px solid #ccc; width:100%;}
+.dirpro .mocpic a.more{border-radius:8px; background:#1790E1; color:#fff; padding:1% 2%; position:absolute; bottom:-12px; font-size:1.2em; left:5%;}
+
+.dirpro .mocscro{ width:74%; float:left;}
+
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<!--{section name=loop loop=$nextcat}-->
+<div class="dirpro">
+<h1><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].title}--></a></h1>
+<div class="procentermod">
+<div class="mocpic"><a href="<!--{$nextcat[loop].route}-->"><img src="<!--{insert name="tool_image" width=400 height=218 filename=$nextcat[loop].pic}-->"/></a>
+<a class="more" href="<!--{$nextcat[loop].route}-->"><!--{$lang.sys_more_en}--></a>
+</div>
+<div class="mocscro">
+<!--{insert assign="artvalue" name="getlist" type="article" pid=$nextcat[loop].id num=12}-->
+<!--{include file="moudel/system/msclass.html" offset=$nextcat[loop].id width=160 height=108 onelink=3 margin=10 max=12 data=$artvalue}-->
+</div>
+</div>
+
+
+</div>
+<!--{/section}-->

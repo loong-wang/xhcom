@@ -1,0 +1,25 @@
+<!--{setconf title="(封面)一行两列介绍页" pic="images/cover_left_right.jpg" filename=$smarty.template}--><!--{/setconf}-->
+<style>
+.coverleftright{ width:100%;}
+.coverleftright a{ color:#C28745;}
+.singeler{ float:left;width:44%; margin:1%; padding:1% 2%; font-size:12px; line-height:180%; text-align:center;
+background:url(<!--{$root}-->/images/system/coverbg.png);
+background-size:100% 100%;
+-moz-background-size:100% 100%;
+background-repeat:no-repeat;
+}
+.singeler h1{ width:100%; height:36px; line-height:36px; font-size:14px; text-align:center;}
+.singeler img{ max-width:100%; margin:0 auto 1%;; border:1px solid #C28745;}
+.singeler .bewrite{ width:100%; text-align:left; height:65px; overflow:hidden;}
+</style>
+<div class="divdescin"><!--{$minfo.content}--></div>
+<div class="coverleftright">
+<!--{section name=loop loop=$nextcat}-->
+ <div class="singeler">
+<h1><a href="<!--{$nextcat[loop].route}-->"><!--{$nextcat[loop].title}--></a></h1>
+<a href="<!--{$nextcat[loop].route}-->"><img src="<!--{insert name="tool_image" width=410 height=150 filename=$nextcat[loop].pic}-->"/></a>
+<div class="bewrite"><!--{$nextcat[loop].bewrite|nl2br}--></div>
+<a href="<!--{$nextcat[loop].route}-->"><!--{$lang.sys_clickmore}--></a>
+</div>
+<!--{/section}-->
+</div>

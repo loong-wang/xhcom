@@ -1,0 +1,6 @@
+<!--{foreach from=$tags_data item=newview name=foo}-->
+<a href="<!--{$newview.myurl}-->"><!--{$newview.title}--></a>
+<img src='<!--{insert name="tool_image" width=113 height=79 filename=$newview.pic}-->'>
+<!--{$newview.descrition}-->
+<!--{$newview.time}-->
+<!--{/foreach}-->

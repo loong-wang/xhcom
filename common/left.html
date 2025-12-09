@@ -1,0 +1,9 @@
+<div class="gywm_lba">
+        	<h1><!--{$top.addon_title|default:$top.title}--></h1>
+            <h2><!--{$top.en_addon_title|default:$top.en_title}--></h2>
+            <ul>
+<!--{section name=loop loop=$plist}-->
+            	<li <!--{if $plist[loop].id==$thisid or $plist[loop].id==$minfo.did}-->class="laa"<!--{/if}-->><a href="<!--{$plist[loop].route}-->"><!--{$plist[loop].title}--></a></li>
+<!--{/section}-->
+            </ul>	
+</div>

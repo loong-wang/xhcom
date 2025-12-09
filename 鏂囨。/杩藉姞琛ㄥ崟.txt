@@ -1,0 +1,6 @@
+ภธฤฟาณฃบ
+<!--{if $minfo.addform}--><!--{include file=$minfo.addform}--><!--{/if}-->
+
+
+ฤฺศÝาณฃบ
+<!--{if $minfo.addform and $view.isform}--><!--{include file=$minfo.addform}--><!--{/if}-->

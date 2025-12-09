@@ -1,0 +1,79 @@
+<script src="<!--{$root}-->/js/formValidator-4.1.1.js" type="text/javascript"></script>
+<script src="<!--{$root}-->/js/formValidatorRegex.js" type="text/javascript"></script>
+<script type="text/javascript">
+$(document).ready(function(){
+	$.formValidator.initConfig({theme:"baidu",mode:"AutoTip",submitOnce:true,formID:"user_form_0",
+		submitAfterAjaxPrompt : 'Please wait...'
+	});
+		$("#mail").formValidator({onEmpty:"<!--{$lang.system_member_notice_email}-->",onFocus:"<!--{$lang.system_member_cp_edit_mail_mail_notice}-->",tipCss:{height:36,width:320}}).inputValidator({min:6,max:60,onError:"<!--{$lang.system_member_notice_email}-->"}).regexValidator({regExp:"email",dataType:"enum",onError:"<!--{$lang.system_member_notice_email_type}-->"});
+
+
+$("#title").formValidator({ onFocus: "<!--{$lang.system_member_cp_edit_mail_notice_title}-->"}).regexValidator({ regExp: "notempty", dataType: "enum", onError: "<!--{$lang.system_member_cp_edit_mail_notice_title}-->" }); 
+	
+	
+$("#content").formValidator({ onFocus: "<!--{$lang.system_member_cp_edit_mail_content_notice}-->"}).regexValidator({ regExp: "notempty", dataType: "enum", onError: "<!--{$lang.system_member_cp_edit_mail_content_notice}-->" }); 
+
+
+
+    $("#verifycode").formValidator({onShowText:"<!--{$lang.system_member_notice_validate}-->",onFocus:"<!--{$lang.system_member_notice_validate_info}-->",onEmpty:"<!--{$lang.system_member_notice_validate}-->",tipCss:{left:194,height:36,width:320}}).inputValidator({min:1,onError:"<!--{$lang.system_member_notice_validate}-->"})
+	    .ajaxValidator({
+		dataType : "html",
+		async : true,
+		url : "member.php?act=vfycode",
+		success : function(datavr){
+		    if( datavr=='ok' ) return true;
+            if( datavr=='error' ) return false;
+			return false;
+		},
+		buttons: $("#user_submit"),
+		error: function(jqXHR, textStatus, errorThrown){alert("<!--{$lang.system_member_notice_sever_error}-->"+errorThrown);},
+		onError : "<!--{$lang.system_member_error_code}-->",
+		onWait : "<!--{$lang.system_member_notice_plase_wait}-->"
+	});
+	$.formValidator.reloadAutoTip();
+});
+</script>
+
+
+
+
+
+<form id="user_form_0" class="user_form" method="post" action="member.php?act=sendsave">
+<div class="div">
+
+<p>
+<label id="label_username" for="username"><!--{$lang.system_member_cp_edit_mail_mail}--></label>
+<input id="mail" class="user_input" type="text" name="mail" tabindex="1" value="<!--{$edit.email}-->">
+</p>
+
+<p>
+<label id="label_password_0" for="password_0"><!--{$lang.system_member_cp_edit_mail_title}--></label>
+<input id="title" class="user_input" type="text" name="title" tabindex="2">
+</p>
+
+<p>
+<label id="label_password_1" for="password_1"><!--{$lang.system_member_cp_edit_mail_content}--></label>
+<textarea id="content" name="content" cols="50" rows="10"></textarea>
+</p>
+
+
+
+
+<p class="user_p_verifycode">
+<label id="label_verifycode" for="verifycode"><!--{$lang.system_member_reg_validate}--></label>
+<input id="verifycode" class="user_input" style="width:80px;" type="text" name="validate" tabindex="5">
+</p>
+
+<p class="user_p_img_verifycode"><img src="<!--{$root}-->/include/auth/getimage.php?height=30" onclick="regetImageN(this)" /></p>
+<p>
+<label id="label_username" for="username"></label>
+<input name="submit" type="submit" class="user_submit" id="user_submit"  tabindex="6" value="<!--{$lang.system_member_cp_edit_mail_sendbut}-->">
+<!--{$lang.system_member_cp_edit_mail_notice}-->
+</p>
+
+</div>
+
+
+
+</form>
+<iframe id="pass_reg_iframe_0" style="display:none;" src="javascript:''" name="pass_reg_iframe_0"></iframe>

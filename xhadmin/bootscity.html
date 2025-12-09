@@ -1,0 +1,27 @@
+function getmodcity(provice){
+str="";
+$.ajax({
+	     type: "POST",
+	     url: "/ajax.php?act=city",
+	     dataType: "JSON",
+         data: { "parentid": provice},
+	     async: false,
+	     success: function (data) {
+             $.each(data, function (i, item) {
+               str += "<option rel="+item.id+" value=" + item.text + ">" + item.text + "</option>";
+            })
+			if(provice==0){
+			 $("#newpro").empty().html('<option value="">请选择</option>').append(str);
+			}else{
+			 $("#newcity").empty().html('<option value="">请选择</option>').append(str);
+			}
+	     },
+	     error: function () {layer.msg('操作失败，请重试');}
+});
+}
+
+getmodcity(0);
+
+$('#newpro').on('change', function(e) {
+  getmodcity($(this).find("option:selected").attr("rel"));
+});

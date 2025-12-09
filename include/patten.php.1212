@@ -1,0 +1,161 @@
+<?php
+
+$search_filter=array('city','province','company','price1_min','price1_max','supplysum','supply','date','issale','isrecom','batch','price2_min','price2_max','islease','keyword','unfor','nolike');
+
+
+
+foreach ($search_filter as $key => $value){
+
+if($value=='price1_min' and $_REQUEST['price1_min']>0){$addsql.=" and m.price1>=".$_REQUEST['price1_min'];continue;}
+if($value=='price1_max' and $_REQUEST['price1_max']>0){$addsql.=" and m.price1<=".$_REQUEST['price1_max'];continue;}
+
+if($value=='supply' and $_REQUEST['supply']){$addsql.=" and m.supply like '%".$_REQUEST['supply']."%'";continue;}
+if($value=='supplysum' and $_REQUEST['supplysum']){$addsql.=" and m.supply ='".$_REQUEST['supplysum']."'";continue;}
+
+
+if($value=='city' and $_REQUEST['city']){
+$_REQUEST['province']='';
+}
+
+//规律开始
+
+//规律结束
+
+if($value=='date' and $_REQUEST['date']){
+$date=$_REQUEST['date'];
+$date=explode(" - ",$date);
+$addsql.=" and m.addtime>=".strtotime($date[0])." and m.addtime<=".(strtotime($date[1])-1);continue;}
+if($value=='issale' and is_numeric($_REQUEST['issale'])){$addsql.=" and m.".$value."='".$_REQUEST['issale']."'";continue;}
+if($value=='isrecom' and is_numeric($_REQUEST['isrecom'])){$addsql.=" and m.".$value."='".$_REQUEST['isrecom']."'";continue;}
+if($value=='price2_min' and $_REQUEST['price2_min']>0){$addsql.=" and m.price2>=".$_REQUEST['price2_min'];continue;}
+if($value=='price2_max' and $_REQUEST['price2_max']>0){$addsql.=" and m.price2<=".$_REQUEST['price2_max'];continue;}
+if($value=='islease' and is_numeric($_REQUEST['islease'])){$addsql.=" and m.".$value."='".$_REQUEST['islease']."'";continue;}
+if($value=='unfor' and is_numeric($_REQUEST['unfor'])){$addsql.=" and m.mobile not like '%4%'";continue;}
+
+
+
+if($value=='nolike' and $_REQUEST[$value]){
+ $nolike=$_REQUEST[$value];
+ $nolike= array_filter($nolike);
+ foreach ($nolike as $key_unlike => $info_unlike) {
+   if(is_numeric($key_unlike) and $key_unlike>=0){
+     $addsql.=" and m.mobile not like '%".$key_unlike."%'";
+   }elseif($key_unlike=='best'){
+   //  $addsql.=" and m.mobile not like '%0%' and m.mobile not like '%2%' and m.mobile not like '%5%' and m.mobile not like '%6%' and m.mobile not like '%7%' and m.mobile not like '%8%'";
+   }
+ }
+continue;
+}
+
+
+if($value=='keyword' and is_numeric($_REQUEST[$value])){
+  $len=mb_strlen($_REQUEST[$value]);
+  
+  
+ if(is_numeric($_REQUEST['lastkey']) or $len!=11){
+
+  //$addsql.=" and right(m.mobile,$len)='".$_REQUEST[$value]."'";
+  
+
+  $t=0;
+  $_REQUEST['d1']=1;
+  for($p=$len;$p>0;$p--){
+   $va=12-$p;
+   $_REQUEST['d'.$va]=substr($_REQUEST[$value],$t,1);
+   $t++;   
+  }
+  $_REQUEST['keyword']='';
+
+  
+  
+  
+  
+ }else{
+ 
+//  $addsql.=" and MATCH(m.fullarea) AGAINST('".$_REQUEST[$value]."')"; 
+  
+
+  $addsql.=" and m.mobile ='".$_REQUEST[$value]."'"; 
+  
+  
+ }
+continue;
+}
+
+
+ if($_REQUEST[$value]){
+  $addsql.=" and m.".$value."='".$_REQUEST[$value]."'";
+ }
+
+
+}
+
+
+
+if($_REQUEST['nolike']['best']){
+$addsql.=" and m.fengshui=1 ";
+//$parttensql="t.fengshui=1";
+}
+
+
+if($_REQUEST['partten']){
+$partten=$_REQUEST['partten'];
+$first=strtolower(substr($partten, 0,1));
+$num=substr($partten, 1,1);
+$preg=$first."preg_".$num;
+$addsql.=" and m.".$preg."='".substr($partten,2)."'";
+$forceindex=" FORCE INDEX (".$preg.") ";
+//$psql="t.".$preg."='".substr($partten,2)."'";
+//$parttensql=empty($parttensql)?$psql:$parttensql." and ".$psql;
+}
+
+
+
+//,'partten_fix','partten'
+
+
+
+
+
+
+$mob=$_REQUEST['d2'].$_REQUEST['d3'].$_REQUEST['d4'].$_REQUEST['d5'].$_REQUEST['d6'].$_REQUEST['d7'].$_REQUEST['d8'].$_REQUEST['d9'].$_REQUEST['d10'].$_REQUEST['d11'];
+if(is_numeric($mob)){
+$mob="t.d1=".$_REQUEST['d1'];
+$mob.=empty(is_numeric($_REQUEST['d2']))?"":" and t.d2=".$_REQUEST['d2'];
+$mob.=empty(is_numeric($_REQUEST['d3']))?"":" and t.d3=".$_REQUEST['d3'];
+$mob.=empty(is_numeric($_REQUEST['d4']))?"":" and t.d4=".$_REQUEST['d4'];
+$mob.=empty(is_numeric($_REQUEST['d5']))?"":" and t.d5=".$_REQUEST['d5'];
+$mob.=empty(is_numeric($_REQUEST['d6']))?"":" and t.d6=".$_REQUEST['d6'];
+$mob.=empty(is_numeric($_REQUEST['d7']))?"":" and t.d7=".$_REQUEST['d7'];
+$mob.=empty(is_numeric($_REQUEST['d8']))?"":" and t.d8=".$_REQUEST['d8'];
+$mob.=empty(is_numeric($_REQUEST['d9']))?"":" and t.d9=".$_REQUEST['d9'];
+$mob.=empty(is_numeric($_REQUEST['d10']))?"":" and t.d10=".$_REQUEST['d10'];
+$mob.=empty(is_numeric($_REQUEST['d11']))?"":" and t.d11=".$_REQUEST['d11'];
+
+
+if(is_numeric($_REQUEST['d11'])) $moborder=" order by t.d11 asc ";
+if(is_numeric($_REQUEST['d10'])) $moborder=" order by t.d10 asc ";
+if(is_numeric($_REQUEST['d9'])) $moborder=" order by t.d9 asc ";
+if(is_numeric($_REQUEST['d8'])) $moborder=" order by t.d8 asc ";
+if(is_numeric($_REQUEST['d7'])) $moborder=" order by t.d7 asc ";
+if(is_numeric($_REQUEST['d6'])) $moborder=" order by t.d6 asc ";
+if(is_numeric($_REQUEST['d5'])) $moborder=" order by t.d5 asc ";
+if(is_numeric($_REQUEST['d4'])) $moborder=" order by t.d4 asc ";
+if(is_numeric($_REQUEST['d3'])) $moborder=" order by t.d3 asc ";
+if(is_numeric($_REQUEST['d2'])) $moborder=" order by t.d2 asc ";
+
+
+
+$parttensql=empty($parttensql)?$mob:"$parttensql ) and ($mob";
+
+}
+
+if($addsql){
+ $addsql=empty($parttensql)?("where 1=1".$addsql):$addsql;
+}
+
+
+return $addsql;
+
+
+?>

@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="renderer" content="webkit" />
+<title><!--{if $shucity}--><!--{$shucity}--><!--{/if}--><!--{$subroot.truename|default:$setup.name}-->-选号中心</title>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<link href="<!--{$root}-->/webse/fontawesome/css/fontawesome.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/fontawesome/css/all.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="<!--{$root}-->/3party/css/layui.css"  media="all">
+<link href="<!--{$root}-->/webse/statics/style/global.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/scssapi/?tar=webse/scss/commons.scss" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/jquery.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/public.js"></script>
+
+<meta name="robots" contect="all"/>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+
+<body>
+<!--{include file="webse/common/top.html"}-->
+
+
+
+
+<div class="container-main">
+
+<div class="searchItem">
+<table>
+<tr><th>模糊搜索：</th><td>
+<form class="numsub" method="post" action="<!--{$keywordurl}-->">
+<input name="keyword" type="text" id="keyword" placeholder="输入要包含的数字" value="<!--{$smarty.get.keyword}-->" class="keyword" /> 
+
+<input <!--{if $smarty.get.lastkey!=1}-->checked="checked"<!--{/if}--> name="lastkey" type="radio" value="" /> 任意 <input <!--{if $smarty.get.lastkey==2}-->checked="checked"<!--{/if}--> name="lastkey" type="radio" value="2" /> 开头 <input <!--{if $smarty.get.lastkey==1}-->checked="checked"<!--{/if}--> name="lastkey" type="radio" value="1" /> 尾数 
+
+
+<input type="submit" value="确定" /> <input type="button" value="清空" class="btnCancel" id="firstcan" />
+</form>
+
+<!--{if $smarty.get.keyword}-->
+ <!--{if $smarty.get.lastkey!=1}-->
+  <!--{assign var="selected" value=$selected|cat:'<a href="'|cat:$keywordurl|cat:'">任意：'|cat:$smarty.get.keyword|cat:'<i></i></a>'}-->
+ <!--{/if}-->
+ <!--{if $smarty.get.lastkey==1}-->
+  <!--{assign var="selected" value=$selected|cat:'<a href="'|cat:$keywordurl|cat:'">尾数：'|cat:$smarty.get.keyword|cat:'<i></i></a>'}-->
+ <!--{/if}-->
+<!--{/if}-->
+ 
+
+
+</td></tr>
+
+<tr><th>按位搜索：</th><td>
+<form class="numsub" method="post" action="<!--{$numburl}-->">
+<div class="searchNum" id="searchNum">
+<ul>		
+<li><input name="d1" type="text" maxlength="1" value="1" readonly="readonly" class="layui-disabled" /></li>
+<li><input name="d2" type="text" maxlength="1" value="<!--{$smarty.get.d2}-->"   /></li>
+<li><input name="d3" type="text" maxlength="1" value="<!--{$smarty.get.d3}-->"  /></li>
+<li><input name="d4" type="text" maxlength="1" value="<!--{$smarty.get.d4}-->"  /></li>
+<li><input name="d5" type="text" maxlength="1" value="<!--{$smarty.get.d5}-->"  /></li>
+<li><input name="d6" type="text" maxlength="1" value="<!--{$smarty.get.d6}-->"  /></li>
+<li><input name="d7" type="text" maxlength="1" value="<!--{$smarty.get.d7}-->"  /></li>
+<li><input name="d8" type="text" maxlength="1" value="<!--{$smarty.get.d8}-->"  /></li>
+<li><input name="d9" type="text" maxlength="1" value="<!--{$smarty.get.d9}-->"  /></li>
+<li><input name="d10" type="text" maxlength="1" value="<!--{$smarty.get.d10}-->"  /></li>
+<li><input name="d11" type="text" maxlength="1" value="<!--{$smarty.get.d11}-->"  /></li>
+<li><input type="submit" value="确定" /> <input type="button" value="清空" class="btnCancel" /></li>
+<li class="bigfont">←不确定则留空</li>
+</ul>
+</div>
+</form>
+</td></tr>
+<!--{if $smarty.get.d2 or  $smarty.get.d3 or  $smarty.get.d4 or  $smarty.get.d5 or  $smarty.get.d6 or  $smarty.get.d7 or  $smarty.get.d8 or  $smarty.get.d9 or  $smarty.get.d10 or  $smarty.get.d11}-->
+<!--{assign var="d1" value=1}-->
+<!--{assign var="d2" value=$smarty.get.d2|default:"?"}-->
+<!--{assign var="d3" value=$smarty.get.d3|default:"?"}-->
+<!--{assign var="d4" value=$smarty.get.d4|default:"?"}-->
+<!--{assign var="d5" value=$smarty.get.d5|default:"?"}-->
+<!--{assign var="d6" value=$smarty.get.d6|default:"?"}-->
+<!--{assign var="d7" value=$smarty.get.d7|default:"?"}-->
+<!--{assign var="d8" value=$smarty.get.d8|default:"?"}-->
+<!--{assign var="d9" value=$smarty.get.d9|default:"?"}-->
+<!--{assign var="d10" value=$smarty.get.d10|default:"?"}-->
+<!--{assign var="d11" value=$smarty.get.d11|default:"?"}-->
+<!--{assign var="dnum" value=$d1|cat:$d2|cat:$d3|cat:$d4|cat:$d5|cat:$d6|cat:$d7|cat:$d8|cat:$d9|cat:$d10|cat:$d11}-->
+ <!--{assign var="selected" value=$selected|cat:'<a href="'|cat:$numburl|cat:'">按位：'|cat:$dnum|cat:'<i></i></a>'}-->
+<!--{/if}-->
+
+
+
+<!--{foreach from=$webpc item=newview name=foo key=keytop}-->
+<!--{if $smarty.get.$keytop!=null and $newview.typei=='multi'}--><!--{assign var="explodevalue" value="|"|explode:$smarty.get.$keytop}--><!--{/if}-->
+<tr <!--{if $newview.hiden==1}--> style=" display:none;"<!--{/if}-->><th><!--{$newview.name}--><!--{if $newview.name}-->：<!--{/if}--></th><td style="line-height:200%;">
+<!--{if !$newview.hideall}--><a class='<!--{if $smarty.get.$keytop==''}-->selected<!--{/if}-->'  href='<!--{$newview.allurl|default:$newview.url}-->'><!--{$weblang.top_all_select}--></a><!--{/if}-->
+ <!--{foreach from=$newview.keyvalue item=newviewed name=fooed key=key}-->
+<a class='
+<!--{if $smarty.get.$keytop!=null and $newview.typei!='multi' and $smarty.get.$keytop==$key}-->
+selected
+<!--{if !$newview.hideall}-->
+<!--{assign var="delurl" value=$newview.url}-->
+<!--{assign var="selected" value=$selected|cat:'<a href="'|cat:$newview.url|cat:'">'|cat:$newviewed.0|cat:'<i></i></a>'}-->
+<!--{/if}-->
+<!--{/if}-->
+
+
+<!--{if $smarty.get.$keytop!=null and $newview.typei=='multi'}-->
+<!--{assign var="explodevalue" value="|"|explode:$smarty.get.$keytop}-->
+<!--{if $key|replace:'|':''|in_array:$explodevalue}-->
+selected
+<!--{assign var="mulurl" value=$newview.url}-->
+<!--{assign var="mulurl" value=$mulurl|replace:$key:''}-->
+<!--{assign var="delurl" value=$mulurl}-->
+<!--{assign var="selected" value=$selected|cat:'<a href="'|cat:$mulurl|cat:'">'|cat:$newviewed.0|cat:'<i></i></a>'}-->
+<!--{/if}-->
+<!--{/if}-->
+' href='<!--{$delurl|default:$newviewed.url}-->'><!--{$newviewed.0}--><!--{if $delurl}--><i style="color:#FC862E;">&times;</i><!--{/if}--><!--{assign var="delurl" value=""}--></a> <!--{/foreach}--><!--{$newview.addhtml}--></td></tr>
+<!--{/foreach}-->
+</table>
+<div class="currentItem"><span>已选条件：</span><!--{$selected}--><a href='<!--{$root}-->/pcmobile.php?' class='sel_clr'>清空选项</a> <span class="bigfont" style="color:Red;">备注：筛选条件太多会导致部分号码无法显示，如果没有合适的号码，请适当减少筛选条件。</span></div>
+
+
+</div>
+<!--号码筛选 end-->
+<div class="margintop5"></div>
+<!--靓号 begin-->
+<div>
+<!--begin-->
+
+<div class="so-titBar">
+
+
+<a <!--{if $orderby==''}-->class="cur"<!--{/if}--> href="<!--{$defat}-->">默认排序</a> <a <!--{if $orderby==2}-->class="cur"<!--{/if}--> href="<!--{$defat}-->&orderby=2">价格由低至高</a> <a <!--{if $orderby==1}-->class="cur"<!--{/if}--> href="<!--{$defat}-->&orderby=1">价格由高至低</a> <a <!--{if $orderby==3}-->class="cur"<!--{/if}--> href="<!--{$defat}-->&orderby=3">按号码升序</a> <a <!--{if $orderby==4}-->class="cur"<!--{/if}--> href="<!--{$defat}-->&orderby=4">按号码降序</a> <a <!--{if $orderby==5}-->class="cur"<!--{/if}--> href="<!--{$defat}-->&orderby=5">按更新时间</a>
+</div>
+
+
+<!--{insert assign="artvalue" name="mobRes"  showpage=1}-->
+<div class="topNum">
+<ul class="TBmobileData" style="border-right:0;">
+<!--{include file=$disk|cat:"/webse/common/moblist.html" parm=$artvalue.data showerror=1 fixborder=5}-->
+</ul>
+</div>
+<ul class="pagination"><!--{$artvalue.btpage}--></ul>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+	  $("form.pricesub").submit(function(e){
+	    e.preventDefault();
+		action="<!--{$priceurl}-->";
+		price1_min=$(this).find('input[name="price1_min"]').val();
+		price1_min=(price1_min=="")?0:price1_min;
+		price1_max=$(this).find('input[name="price1_max"]').val();
+		price1_max=(price1_max=="")?0:price1_max;
+		pricebet=price1_min+"-"+price1_max;
+		location.href=action+"&pricebet="+pricebet;
+	  });
+	
+	
+	  $("form.numsub").submit(function(e){
+        e.preventDefault();
+		that=this;
+        action=$(that).attr("action");
+		$.each($(that).find("input:text,input:checkbox:checked,input:radio:checked"),function(i, item){
+           if($(this).val().trim()) action=action+"&"+$(this).attr('name')+"="+$(this).val();
+	    });
+	 
+	    location.href=action;
+	  });
+	  
+	  
+	  $(".btnCancel").click(function () {
+	    that=$(this).parents("form");
+		action=$(that).attr("action");
+        $.each($(that).find("input:text,input:checkbox:checked"),function(i, item){     
+           $(this).val('');
+		   $(this).prop("checked",false);
+	    });
+       location.href=action;
+    })
+	
+$(".cancellist").click(function () {
+ $('#firstcan').trigger("click");
+});
+
+
+
+
+
+
+
+
+	
+$("#searchNum").find("input").keyup(function(event){
+
+            switch(event.which){
+
+                case 8://back
+                $(this).parents("li").prev().find("input:not(.layui-disabled)").focus();break;
+
+                case 37://left
+                $(this).parents("li").prev().find("input:not(.layui-disabled)").focus();break;
+
+
+                case 39://right
+                $(this).parents("li").next().find("input").focus();break;
+
+                default:
+
+                    var t=$(this).val();
+
+                    var reg=/[\d]/g;
+
+                    if (reg.test(t)){
+                        $(this).parents("li").next().find("input").focus();
+
+                        $("#txtKeyword").val('');
+
+                    }
+
+                    else{
+
+                        t=t.replace(/[^\d]/g,'');
+
+                        $(this).val(t);
+
+                    }
+
+                    break;
+
+            }
+
+});
+
+
+
+	  
+	  
+	});
+
+
+</script>
+<!--{include file="webse/common/bottom.html"}-->
+
+</body>
+
+</html>

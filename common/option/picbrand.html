@@ -1,0 +1,7 @@
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top:15px;">
+<!--{section name=loop5 loop=$option}-->
+<!--{if $smarty.section.loop5.index is div by 2}--><tr><!--{/if}-->
+<td height="22"><a href="<!--{$option[loop5].url}-->"><!--{$option[loop5].val}--></a></td>
+<!--{if $smarty.section.loop5.index_next is div by 2 or $smarty.section.loop5.last}--></tr><!--{/if}-->
+<!--{/section}-->
+</table>

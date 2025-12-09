@@ -1,0 +1,91 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML xmlns="http://www.w3.org/1999/xhtml">
+<HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+<script language="javascript" src="../include/fckeditor/fckeditor.js"></script>
+<script language="javascript" src="js/jquery-1.83.js"></script>
+
+</HEAD>
+<BODY>
+
+<div class="col-xs-12 col-lg-10">
+<TABLE WIDTH=98% BORDER=0 ALIGN=CENTER CELLPADDING=0 CELLSPACING=0>
+<TR>
+    <TD HEIGHT=6></TD>
+  </TR>
+</TABLE>
+
+<!--{if $act=="list"}-->
+
+<img src="images/share_phone.jpg" /><Br /><Br />
+<div class="alert alert-danger">
+注意事项：<BR />
+1)：使用该功能时，请确认该服务号已经成功认证；<br />
+2)：该页面的操作设置，请由服务商进行，非专业人员请勿操作；<Br />
+</div>
+
+
+
+<form id="defaultForm" name="setupsave" method="post" action="share.php?act=setupsave" enctype="multipart/form-data">
+<div class="panel panel-default">
+<div class="panel-heading">手机分享</div>
+<div class="panel-body">
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">启用：</label>
+<div class="col-sm-9 col-xs-12">
+<select name="sha_actvie"  class="form-control" id="sha_actvie">
+<option value="1" <!--{if $edit.sha_actvie==1}-->selected="selected"<!--{/if}-->>是</option>
+<option value="0" <!--{if $edit.sha_actvie==0}-->selected="selected"<!--{/if}-->>否</option>
+</select>
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">默认图标：</label>
+<!--{include file="model/uploadfile.html" offset="sha_logo" showpic=true}-->
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">公众号APPID：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="sha_appid" type="text" class="form-control" id="sha_appid" value="<!--{$edit.sha_appid}-->" data-rule-required="true" data-msg-required="公众号APPID" />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+<div class="form-group" id="account">
+<label class="col-xs-12 col-sm-3 col-md-2 control-label">公众号APPSECRET：</label>
+<div class="col-sm-9 col-xs-12">
+<input name="sha_appsecret" type="text" class="form-control" id="sha_appsecret" value="<!--{$edit.sha_appsecret}-->" data-rule-required="true" data-msg-required="公众号APPSECRET" />
+<span class="help-block"></span>
+</div>
+</div>
+
+
+
+
+
+</div></div>
+<div class="form-group">
+<input type="submit" name="submit" value="提交" class="btn btn-primary col-lg-1" />
+<input type="reset" class="btn btn-danger" value="重置" /> 
+</div>
+</form>	
+
+
+
+
+<!--{/if}-->
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>

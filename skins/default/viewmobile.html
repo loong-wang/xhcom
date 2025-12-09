@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="renderer" content="webkit" />
+<title><!--{$view.mobile}-->-<!--{if $shucity}--><!--{$shucity}--><!--{/if}--><!--{$subroot.truename|default:$setup.name}--></title>
+<meta name="keywords" content="<!--{$view.seo_keyword|default:$minfo.seo_keyword|default:$setup.key}-->" />
+<meta name="description" content="<!--{$view.seo_desc|default:$minfo.seo_desc|default:$setup.other}-->"/>
+<link href="<!--{$root}-->/webse/fontawesome/css/fontawesome.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/fontawesome/css/all.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/webse/statics/style/global.css" rel="stylesheet" type="text/css" />
+<link href="<!--{$root}-->/scssapi/?tar=webse/scss/commons.scss" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/jquery.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/public.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/tab.js"></script>
+<link href="<!--{$root}-->/webse/statics/style/Fytx_Tips.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/Fytx_Tips_Config.js"></script>
+<script type="text/javascript" src="<!--{$root}-->/webse/statics/js/Fytx_Tips.js"></script>
+<meta name="robots" contect="all"/>
+<!--{if $setup.sha_actvie}--><!--{include file="moudel/system/wxshare.html" defpic=$root|cat:'/upload/system/'|cat:$setup.sha_logo}--><!--{/if}-->
+</head>
+
+<body>
+<!--{include file="webse/common/top.html"}-->
+<!--{if $act=='list'}--><!--{include assign="content" file=$minfo.extend}--><!--{/if}-->
+<!--{if $act=='page'}--><!--{include assign="content" file=$minfo.pagepage}--><!--{/if}-->
+
+<div class="c-main">
+<div class="cBox">
+<div class="mainpage">
+
+<div class="c-right">
+<!--{include file="webse/common/here.html" static=$weblang.mob_detail}--><Br />
+<table class="table tbe1" border="0" width="100%" cellspacing="0" cellpadding="6">
+          <thead>
+            <tr>
+              <td width="80px"><strong><!--{$weblang.mob_haoma}--></strong></td>
+              <td class="mobdetail"><!--{$view.mobilespan}--></td>
+              <td colspan="2">
+<!--{if $view.issale}-->
+<!--{else}-->
+			  <input id="buynow"  type="button" value="立即预定" class="buynow" onclick="TscrollTo('#formele');" /><input id="addcart"  type="button" value="加入购物车" class="addcart" />
+<!--{/if}--></td>
+              
+            </tr>
+            <tr>
+              <td><strong><!--{$weblang.mob_cardfei}--></strong></td>
+              <td><span class="h-s"><!--{if $view.face}--><font color="#FF0000"><strong><!--{$weblang.mob_face}--></strong></font>
+			  <!--{else}-->
+			  <!--{$view.price1}--> <!--{$weblang.yuan}--></span><!--{/if}--></td>
+              <td><strong><!--{$weblang.huafei}-->：</strong> <!--{$view.price3}--> <!--{$weblang.yuan}--></td>
+              <td></td>
+ 
+            </tr>
+			
+
+
+
+								
+								
+								
+            <tr>
+              <td><strong><!--{$weblang.mob_area}--></strong></td>
+              <td><!--{$view.area}--></td>
+              <td colspan="2"><strong><!--{$weblang.mob_company}--></strong> <!--{$view.company}--></td>
+             
+             
+            </tr>
+            <tr>
+              <td><strong><!--{$weblang.mob_shenming}--></strong></td>
+              <td colspan="3"><!--{$weblang.mob_shenming_info}--></td>
+             
+            </tr>
+
+            <tr>
+              <td><strong><!--{$weblang.mob_tishi}--></strong></td>
+              <td colspan="5"><font color="#0000FF"><!--{$weblang.mob_tishi_info}--></font></td>
+            </tr>
+            <tr>
+              <td><strong><!--{$weblang.mob_remark}--></strong></td>
+              <td colspan="5"><font color="#FF0000"><!--{$weblang.mob_remark_info}--></font></td>
+            </tr>
+			
+<tr>
+              <td valign="top"><strong><!--{$weblang.mob_taocan}--></strong></td>
+              <td colspan="5">
+<!--{insert assign="artvalue" name="gettags" id=0 prodir=$prodir pid=0 num=1 title_num=20 text_num=200 tags=$view.init}-->
+<!--{if $artvalue}-->
+<!--{foreach from=$artvalue item=newview name=foo}-->
+<!--{$newview.content}-->
+<!--{/foreach}-->
+<!--{else}-->
+<!--{$view.init}-->
+<!--{/if}-->
+
+</td>
+</tr>
+			
+			
+          </thead>
+        </table>
+<script language="javascript">
+  function TscrollTo(element,speed) {
+    if(!speed){
+      speed = 300;
+    }
+    if(!element){
+      $("html,body").animate({scrollTop:0},speed);
+    }else{
+      if(element.length>0){
+        $("html,body").animate({scrollTop:$(element).offset().top},speed);
+      }
+    }
+  }
+  
+$("#addcart").click(function(){
+  htmlobj=$.ajax({url:"<!--{$root}-->/addcart.php?act=addCart&id=<!--{$view.id}-->",async:false});
+  location.href="<!--{$root}-->/addcart.php";
+//  $.confirm(htmlobj.responseText,"如果想查看购物车里所有内容，请点确定。");
+//  $.isok=function(){
+//    location.href="<!--{$root}-->/addcart.php";
+//  }
+//  $.iscancel=function(){}
+
+
+
+
+
+}); 
+ 
+ 
+  
+  
+  
+</script>
+		
+<div style="margin-top: 5px;"><center><img src="<!--{$root}-->/upload/system/mobdet.png"></center></div>	
+<!--{if $view.issale}-->
+<!--{else}-->
+<!--{include file="webse/common/orderform.html" formview=1}-->
+<!--{/if}-->
+</div>
+
+<!--{include file="webse/common/left.html" mod="view"}-->
+</div>
+
+</div></div>
+
+
+
+<!--{include file="webse/common/bottom.html"}-->
+
+</body>
+
+</html>

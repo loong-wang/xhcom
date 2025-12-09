@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">
+<META content="MSHTML 6.00.2800.1106" name=GENERATOR>
+<TITLE>管理平台</TITLE>
+<!--{include file="skins/default/script.html"}-->
+</HEAD>
+<BODY BGCOLOR=#FFFFFF LEFTMARGIN=0 TOPMARGIN=0>
+
+
+<div class="container-fluid">
+				<div class="jumbotron clearfix <!--{$type|default:'alert-success'}-->">
+			<div class="row">
+				<div class="col-xs-12 col-sm-3 col-lg-2">
+					<i class="fa fa-5x fa-check-circle"></i>
+				</div>
+				<div class="col-xs-12 col-sm-8 col-md-9 col-lg-10">
+										<h2></h2>
+					<p><!--{$message}--></p>
+<p><a <!--{if $type!=''}-->target="_top"<!--{/if}--> href="<!--{$jumpurl}-->">如果你的浏览器没有自动跳转，请点击此链接</a></p>
+					<script type="text/javascript">
+						setTimeout(function () {
+<!--{if $type!=''}-->top.<!--{/if}-->location.href = "<!--{$jumpurl}-->";
+						}, 3000);
+					</script>
+									</div>
+					</div>
+		</div>
+</div>
+<!--{include file="skins/default/bottom.html"}-->
+</BODY></HTML>
